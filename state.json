@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 111.0,
      "24K": 124.0
     },
-    "usdt_usd": 0.99914354
+    "usdt_usd": 0.99923625
    }
   },
   "sptoday": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "date": "2026-12-06",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-06",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-07T03:23:09+00:00"
+    "generated_at": "2026-12-07T04:23:50+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "date": "2026-12-07",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,31 +278,31 @@
    }
   },
   "weather": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
-    "now": 10.1,
+    "now": 9.9,
     "days": [
      {
       "date": "2026-12-07",
-      "max": 12.5,
-      "min": 6.2,
+      "max": 12.2,
+      "min": 6.8,
       "rain": 1.3,
       "prob": 73,
       "code": 80
      },
      {
       "date": "2026-12-08",
-      "max": 9.2,
-      "min": 0.8,
+      "max": 9.4,
+      "min": 1.1,
       "rain": 0.0,
-      "prob": 10,
+      "prob": 5,
       "code": 3
      }
     ]
    }
   },
   "pma": {
-   "at": "2026-12-07T06:23+03:00",
+   "at": "2026-12-07T07:23+03:00",
    "data": {
     "at": "2026-12-06 08:02:42",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3776.22998
+    "ounce": 3769.610107
    }
   }
  },
@@ -433,122 +433,12 @@
   "gold21": 16900.0
  },
  "basket": {
-  "stamp": "[2011-04-15T00:00:00 TO 2026-11-15T23:59:59]|2026-11-22T09:23:50.379432",
+  "stamp": "[2011-04-15T00:00:00 TO 2026-11-15T23:59:59]|2026-12-06T09:21:46.594282",
   "months": {
    "2026-10-15": {
-    "Bread (bakery)": [
-     "1.1 KG",
-     45.0,
-     "cereals and tubers"
-    ],
-    "Bread (shop)": [
-     "1.1 KG",
-     128.59,
-     "cereals and tubers"
-    ],
-    "Bulgur": [
-     "KG",
-     100.26,
-     "cereals and tubers"
-    ],
-    "Noodles (instant, indomie)": [
-     "Packet",
-     45.0,
-     "cereals and tubers"
-    ],
-    "Pasta (spaghetti)": [
-     "KG",
-     129.1,
-     "cereals and tubers"
-    ],
-    "Potatoes": [
-     "KG",
-     80.13,
-     "cereals and tubers"
-    ],
-    "Rice": [
-     "KG",
-     131.92,
-     "cereals and tubers"
-    ],
-    "Wheat flour": [
-     "KG",
-     88.21,
-     "cereals and tubers"
-    ],
-    "Eggs": [
-     "30 pcs",
-     389.23,
-     "meat, fish and eggs"
-    ],
-    "Fish (tuna, canned)": [
-     "160 G",
-     162.31,
-     "meat, fish and eggs"
-    ],
-    "Livestock (sheep, two-year-old male)": [
-     "Head",
-     66974.36,
-     "meat, fish and eggs"
-    ],
-    "Meat (beef, minced)": [
-     "KG",
-     1814.1,
-     "meat, fish and eggs"
-    ],
-    "Meat (chicken, legs)": [
-     "KG",
-     254.87,
-     "meat, fish and eggs"
-    ],
-    "Meat (chicken, plucked)": [
-     "KG",
-     288.98,
-     "meat, fish and eggs"
-    ],
-    "Cheese": [
-     "KG",
-     328.71,
-     "milk and dairy"
-    ],
-    "Yogurt": [
-     "KG",
-     120.13,
-     "milk and dairy"
-    ],
-    "Salt (iodised)": [
-     "KG",
-     56.02,
-     "miscellaneous food"
-    ],
-    "Sugar": [
-     "KG",
-     107.82,
-     "miscellaneous food"
-    ],
-    "Bleach (chlorine)": [
-     "L",
-     103.33,
-     "non-food"
-    ],
-    "Diapers": [
-     "28 pcs",
-     361.54,
-     "non-food"
-    ],
-    "Dishwashing liquid": [
-     "900 ML",
-     243.85,
-     "non-food"
-    ],
     "Fuel (diesel)": [
      "L",
      175.0,
-     "non-food"
-    ],
-    "Fuel (diesel, transport, parallel market)": [
-     "L",
-     195.0,
      "non-food"
     ],
     "Fuel (gas)": [
@@ -556,221 +446,16 @@
      1800.0,
      "non-food"
     ],
-    "Fuel (gas, parallel market)": [
-     "25 KG",
-     2742.31,
-     "non-food"
-    ],
     "Internet bundle": [
      "1 GB",
      240.0,
      "non-food"
-    ],
-    "Multipurpose soap": [
-     "Bar",
-     33.33,
-     "non-food"
-    ],
-    "Sanitary pads": [
-     "10 pcs",
-     152.44,
-     "non-food"
-    ],
-    "Toothpaste": [
-     "100 ML",
-     156.67,
-     "non-food"
-    ],
-    "Wage (non-qualified labour)": [
-     "Day",
-     964.1,
-     "non-food"
-    ],
-    "Water (drinking)": [
-     "1.5 L",
-     54.49,
-     "non-food"
-    ],
-    "Oil": [
-     "L",
-     292.05,
-     "oil and fats"
-    ],
-    "Beans (white)": [
-     "KG",
-     210.0,
-     "pulses and nuts"
-    ],
-    "Chickpeas": [
-     "KG",
-     148.33,
-     "pulses and nuts"
-    ],
-    "Lentils": [
-     "KG",
-     153.71,
-     "pulses and nuts"
-    ],
-    "Apples": [
-     "KG",
-     93.33,
-     "vegetables and fruits"
-    ],
-    "Bananas": [
-     "KG",
-     148.21,
-     "vegetables and fruits"
-    ],
-    "Carrots": [
-     "KG",
-     73.46,
-     "vegetables and fruits"
-    ],
-    "Cucumbers": [
-     "KG",
-     61.54,
-     "vegetables and fruits"
-    ],
-    "Dates": [
-     "KG",
-     284.1,
-     "vegetables and fruits"
-    ],
-    "Eggplants": [
-     "KG",
-     39.23,
-     "vegetables and fruits"
-    ],
-    "Onions": [
-     "KG",
-     40.77,
-     "vegetables and fruits"
-    ],
-    "Parsley": [
-     "Packet",
-     11.79,
-     "vegetables and fruits"
-    ],
-    "Tomatoes": [
-     "KG",
-     30.0,
-     "vegetables and fruits"
     ]
    },
    "2026-11-15": {
-    "Bread (bakery)": [
-     "1.1 KG",
-     45.0,
-     "cereals and tubers"
-    ],
-    "Bread (shop)": [
-     "1.1 KG",
-     125.0,
-     "cereals and tubers"
-    ],
-    "Bulgur": [
-     "KG",
-     96.67,
-     "cereals and tubers"
-    ],
-    "Noodles (instant, indomie)": [
-     "Packet",
-     45.0,
-     "cereals and tubers"
-    ],
-    "Pasta (spaghetti)": [
-     "KG",
-     130.0,
-     "cereals and tubers"
-    ],
-    "Potatoes": [
-     "KG",
-     78.33,
-     "cereals and tubers"
-    ],
-    "Rice": [
-     "KG",
-     128.33,
-     "cereals and tubers"
-    ],
-    "Wheat flour": [
-     "KG",
-     90.0,
-     "cereals and tubers"
-    ],
-    "Eggs": [
-     "30 pcs",
-     376.67,
-     "meat, fish and eggs"
-    ],
-    "Fish (tuna, canned)": [
-     "160 G",
-     153.33,
-     "meat, fish and eggs"
-    ],
-    "Livestock (sheep, two-year-old male)": [
-     "Head",
-     66283.33,
-     "meat, fish and eggs"
-    ],
-    "Meat (beef, minced)": [
-     "KG",
-     1733.33,
-     "meat, fish and eggs"
-    ],
-    "Meat (chicken, legs)": [
-     "KG",
-     256.67,
-     "meat, fish and eggs"
-    ],
-    "Meat (chicken, plucked)": [
-     "KG",
-     280.0,
-     "meat, fish and eggs"
-    ],
-    "Cheese": [
-     "KG",
-     323.33,
-     "milk and dairy"
-    ],
-    "Yogurt": [
-     "KG",
-     118.33,
-     "milk and dairy"
-    ],
-    "Salt (iodised)": [
-     "KG",
-     53.33,
-     "miscellaneous food"
-    ],
-    "Sugar": [
-     "KG",
-     103.33,
-     "miscellaneous food"
-    ],
-    "Bleach (chlorine)": [
-     "L",
-     103.33,
-     "non-food"
-    ],
-    "Diapers": [
-     "28 pcs",
-     363.33,
-     "non-food"
-    ],
-    "Dishwashing liquid": [
-     "900 ML",
-     236.67,
-     "non-food"
-    ],
     "Fuel (diesel)": [
      "L",
      175.0,
-     "non-food"
-    ],
-    "Fuel (diesel, transport, parallel market)": [
-     "L",
-     195.0,
      "non-food"
     ],
     "Fuel (gas)": [
@@ -778,114 +463,19 @@
      1800.0,
      "non-food"
     ],
-    "Fuel (gas, parallel market)": [
-     "25 KG",
-     2500.0,
-     "non-food"
-    ],
     "Internet bundle": [
      "1 GB",
      240.0,
      "non-food"
-    ],
-    "Multipurpose soap": [
-     "Bar",
-     33.33,
-     "non-food"
-    ],
-    "Sanitary pads": [
-     "10 pcs",
-     141.67,
-     "non-food"
-    ],
-    "Toothpaste": [
-     "100 ML",
-     156.67,
-     "non-food"
-    ],
-    "Wage (non-qualified labour)": [
-     "Day",
-     1000.0,
-     "non-food"
-    ],
-    "Water (drinking)": [
-     "1.5 L",
-     50.0,
-     "non-food"
-    ],
-    "Oil": [
-     "L",
-     286.67,
-     "oil and fats"
-    ],
-    "Beans (white)": [
-     "KG",
-     210.0,
-     "pulses and nuts"
-    ],
-    "Chickpeas": [
-     "KG",
-     136.67,
-     "pulses and nuts"
-    ],
-    "Lentils": [
-     "KG",
-     148.33,
-     "pulses and nuts"
-    ],
-    "Apples": [
-     "KG",
-     93.33,
-     "vegetables and fruits"
-    ],
-    "Bananas": [
-     "KG",
-     150.0,
-     "vegetables and fruits"
-    ],
-    "Carrots": [
-     "KG",
-     83.33,
-     "vegetables and fruits"
-    ],
-    "Cucumbers": [
-     "KG",
-     75.0,
-     "vegetables and fruits"
-    ],
-    "Dates": [
-     "KG",
-     273.33,
-     "vegetables and fruits"
-    ],
-    "Eggplants": [
-     "KG",
-     38.33,
-     "vegetables and fruits"
-    ],
-    "Onions": [
-     "KG",
-     41.67,
-     "vegetables and fruits"
-    ],
-    "Parsley": [
-     "Packet",
-     10.0,
-     "vegetables and fruits"
-    ],
-    "Tomatoes": [
-     "KG",
-     30.0,
-     "vegetables and fruits"
     ]
    }
   },
-  "checked": "2026-12-06"
+  "checked": "2026-12-07"
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-06",
+ "bulletin": "2026-12-07",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -1065,7 +655,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-07T06:23:04+03:00",
+ "last_run": "2026-12-07T07:23:45+03:00",
  "news": {
   "tg": {
    "bunatmoad": 541,
@@ -1171,7 +761,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2653188",
     "https://sana.sy/?p=2653156",
     "https://sana.sy/?p=2653180",
     "https://sana.sy/?p=2653163",
@@ -1770,7 +1359,8 @@
     "https://sana.sy/?p=2656595",
     "https://sana.sy/?p=2656560",
     "https://sana.sy/?p=2656611",
-    "https://sana.sy/?p=2656610"
+    "https://sana.sy/?p=2656610",
+    "https://sana.sy/?p=2656618"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2953,7 +2543,7 @@
   "silver_buy": 240.0,
   "platinum_sell": 7200.0,
   "platinum_buy": 6700.0,
-  "ounce_usd": 3776.22998
+  "ounce_usd": 3769.610107
  },
  "extract": {
   "queue": [],
@@ -3006,7 +2596,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-06",
+ "directory_day": "2026-12-07",
  "radar": {
   "pending": {
    "3": {
@@ -3068,6 +2658,30 @@
     "via_url": "https://t.me/syrsmot/11880",
     "desc": "",
     "shown": 1
+   },
+   "9": {
+    "key": "site:pdftolink.app",
+    "kind": "site",
+    "value": "pdftolink.app",
+    "name": "PDF to Link Converter - مشاركة ملفات PDF مجاناً عبر الإنترنت",
+    "field": "أخرى",
+    "link": "https://pdftolink.app/ar",
+    "via": "ذكره خبرٌ من غرفة صناعة حماة",
+    "via_url": "https://t.me/HamaChamberOfIndustry/2150",
+    "desc": "",
+    "shown": 0
+   },
+   "10": {
+    "key": "site:rawdaeye.pythonanywhere.com",
+    "kind": "site",
+    "value": "rawdaeye.pythonanywhere.com",
+    "name": "مركز الروضه لطب العيون",
+    "field": "صحّة",
+    "link": "https://rawdaeye.pythonanywhere.com/",
+    "via": "ذكره خبرٌ من سانا",
+    "via_url": "https://sana.sy/health/2656459/",
+    "desc": "",
+    "shown": 0
    }
   },
   "later": {
@@ -3112,10 +2726,11 @@
    "ksu-hub.zoom.us": "2026-12-03",
    "mohe.gov.sy-ar-media-center-details-825‏": "2026-12-03",
    "ee.kobo.spc.sy": "2026-12-04",
-   "dropbox.com": "2026-12-05"
+   "dropbox.com": "2026-12-05",
+   "mohe-admission.syriantec.com": "2026-12-07"
   },
   "bodies": [],
-  "news_ts": 1796532604,
+  "news_ts": 1796616784,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4615,6 +4230,7 @@
    "parliament.gov.sy",
    "paymera.net",
    "pcb-bank.sy",
+   "pdftolink.app",
    "perc.gov.sy",
    "petde.gov.sy",
    "picalica.com",
@@ -4635,6 +4251,7 @@
    "radyf.com",
    "rakeez-llc.com",
    "raqqa.syriantec.com",
+   "rawdaeye.pythonanywhere.com",
    "rd.gov.sy",
    "reb.sy",
    "redlight-store.com",
@@ -4937,12 +4554,12 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-06",
+  "day": "2026-12-07",
   "week": "2026-W49",
   "monthly_last": "2026-11-27",
   "inbox_done": [
    "2026-11-27"
   ],
-  "next_num": 9
+  "next_num": 11
  }
 }
