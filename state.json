@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 111.0,
      "24K": 124.0
     },
-    "usdt_usd": 0.99935095
+    "usdt_usd": 0.99912876
    }
   },
   "sptoday": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "date": "2026-12-07",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-06",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-08T03:18:29+00:00"
+    "generated_at": "2026-12-08T04:19:17+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "date": "2026-12-08",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
-    "now": 4.3,
+    "now": 3.8,
     "days": [
      {
       "date": "2026-12-08",
@@ -295,14 +295,14 @@
       "max": 11.9,
       "min": 0.3,
       "rain": 0.0,
-      "prob": 6,
+      "prob": 18,
       "code": 3
      }
     ]
    }
   },
   "pma": {
-   "at": "2026-12-08T06:18+03:00",
+   "at": "2026-12-08T07:19+03:00",
    "data": {
     "at": "2026-12-07 09:18:20",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3781.360107
+    "ounce": 3775.159912
    }
   }
  },
@@ -470,12 +470,12 @@
     ]
    }
   },
-  "checked": "2026-12-07"
+  "checked": "2026-12-08"
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-07",
+ "bulletin": "2026-12-08",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -667,7 +667,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-08T06:18:23+03:00",
+ "last_run": "2026-12-08T07:19:11+03:00",
  "news": {
   "tg": {
    "bunatmoad": 541,
@@ -686,7 +686,7 @@
    "damascusgov1": 16765,
    "deirezzorgov1": 16033,
    "rdamascusgov1": 19155,
-   "tartusgov1": 26387,
+   "tartusgov1": 26388,
    "homsculture": 955,
    "mhd_alskaf": 167,
    "moisyriaspox": 1128,
@@ -722,9 +722,9 @@
    "syrmofj": 3928,
    "syrmoff": 10392,
    "syrsmot": 11901,
-   "alekhbariahsy": 244224,
-   "sana_gov": 194244,
-   "alsouriyatv": 13502,
+   "alekhbariahsy": 244237,
+   "sana_gov": 194249,
+   "alsouriyatv": 13503,
    "sypresidency": 2916,
    "sy_defense": 2284,
    "z_hama_z": 4336,
@@ -776,8 +776,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2654238",
-    "https://sana.sy/?p=2654186",
     "https://sana.sy/?p=2654217",
     "https://sana.sy/?p=2654223",
     "https://sana.sy/?p=2654202",
@@ -1375,7 +1373,9 @@
     "https://sana.sy/?p=2657951",
     "https://sana.sy/?p=2657942",
     "https://sana.sy/?p=2657976",
-    "https://sana.sy/?p=2657974"
+    "https://sana.sy/?p=2657974",
+    "https://sana.sy/?p=2657983",
+    "https://sana.sy/?p=2657980"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2607,7 +2607,7 @@
   "silver_buy": 240.0,
   "platinum_sell": 7200.0,
   "platinum_buy": 6700.0,
-  "ounce_usd": 3781.360107
+  "ounce_usd": 3775.159912
  },
  "extract": {
   "queue": [],
@@ -2660,7 +2660,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-07",
+ "directory_day": "2026-12-08",
  "radar": {
   "pending": {
    "3": {
@@ -2746,6 +2746,18 @@
     "via_url": "https://sana.sy/health/2656459/",
     "desc": "",
     "shown": 0
+   },
+   "11": {
+    "key": "site:national-day.momc.sy",
+    "kind": "site",
+    "value": "national-day.momc.sy",
+    "name": "لوحة التحكم — منصة الاستمارات",
+    "field": "أخرى",
+    "link": "https://national-day.momc.sy/admin",
+    "via": "ذكره خبرٌ من وزارة الإعلام",
+    "via_url": "https://t.me/symoigov/71148",
+    "desc": "",
+    "shown": 0
    }
   },
   "later": {
@@ -2794,7 +2806,7 @@
    "mohe-admission.syriantec.com": "2026-12-07"
   },
   "bodies": [],
-  "news_ts": 1796616784,
+  "news_ts": 1796703196,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4232,6 +4244,7 @@
    "moh.gov.sy",
    "mohalahmad.com",
    "mohammad-khayata.sy",
+   "mohe-admission.syriantec.com",
    "mohe.gov.sy",
    "mohe.gov.sy-ar-media-center-details-825‏",
    "moi-mis.gov.sy",
@@ -4267,6 +4280,7 @@
    "nans.gov.sy",
    "nans.gov.sy،",
    "naqshat.net",
+   "national-day.momc.sy",
    "nazemalkoudsi.com",
    "nccd.gov.sy",
    "ncmp.gov.sy",
@@ -4618,12 +4632,12 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-07",
+  "day": "2026-12-08",
   "week": "2026-W49",
   "monthly_last": "2026-11-27",
   "inbox_done": [
    "2026-11-27"
   ],
-  "next_num": 11
+  "next_num": 12
  }
 }
