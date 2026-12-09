@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 15
     # لا يتداخل تشغيلان. (القيد على هذه المهمّة وحدها، حتّى لا يحجز انتظارُ مهمّة wake النبضةَ التالية.)
     concurrency:
-      group: syriabot
+      group: syriawatch
       cancel-in-progress: false
     outputs:
       ready: ${{ steps.check.outputs.ready }}
@@ -68,7 +68,7 @@ jobs:
 
       - name: الفحص
         if: steps.check.outputs.ready == 'true'
-        run: python3 syriabot.py ${{ inputs.send_basket == true && '--basket-now' || '' }} ${{ inputs.send_bulletin == true && '--bulletin-now' || '' }}
+        run: python3 syriawatch.py ${{ inputs.send_basket == true && '--basket-now' || '' }} ${{ inputs.send_bulletin == true && '--bulletin-now' || '' }}
 
       - name: نبضة حياة
         if: success() && steps.check.outputs.ready == 'true'
@@ -80,7 +80,7 @@ jobs:
           fi
 
       # إن فشل الفحص نُبّه تيليغرام مرّةً واحدة (العلامة run_failing في state.json تمنع التكرار)،
-      # وأوّل تشغيلٍ ناجح بعدها يرسل «عاد بوت سوريا يعمل» ويمحوها.
+      # وأوّل تشغيلٍ ناجح بعدها يرسل «عاد مراقب سوريا يعمل» ويمحوها.
       - name: تنبيه عند فشل الفحص
         if: failure() && steps.check.outputs.ready == 'true'
         run: |
@@ -93,7 +93,7 @@ jobs:
           if s.get('run_failing'):
               print('سبق التنبيه بهذا التعطّل.')
               raise SystemExit
-          text = ('⚠️ تعذّر تشغيل بوت سوريا في هذه النبضة. تُعاد المحاولة كلّ ساعة، وسأخبرك حين يعود. '
+          text = ('⚠️ تعذّر تشغيل مراقب سوريا في هذه النبضة. تُعاد المحاولة كلّ ساعة، وسأخبرك حين يعود. '
                   'التفاصيل في تبويب Actions من المستودع.')
           data = urllib.parse.urlencode({'chat_id': os.environ['TELEGRAM_CHAT_ID'], 'text': text}).encode()
           try:

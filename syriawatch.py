@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""بوت سوريا — المرحلة الأولى: الأرقام، واللوحة المثبّتة، ونشرة الصباح، وتنبيه التغيّر.
+"""مراقب سوريا (SyriaWatch) — المرحلة الأولى: الأرقام، واللوحة المثبّتة، ونشرة الصباح، وتنبيه التغيّر.
 
 يعمل كلّ ساعة على GitHub Actions بمكتبة بايثون القياسيّة وحدها. يقرأ:
   السوق:     ليراسكوب (واجهته العامّة) ويقابله بصفحة «الليرة اليوم».
@@ -10,10 +10,10 @@
   الطقس والمواقيت: Open-Meteo و AlAdhan بإحداثيّات المدينة.
 ثمّ يحدّث لوحةً مثبّتة بصمت، ويرسل نشرةً واحدة في الصباح، وينبّه حين يتغيّر رقمٌ فعلًا.
 
-  python syriabot.py                 فحص عاديّ (يحتاج TELEGRAM_TOKEN و TELEGRAM_CHAT_ID)
-  python syriabot.py --dry DIR       بلا تيليغرام: يكتب الرسائل والحالة في DIR
-  python syriabot.py --bulletin-now  يرسل نشرة الصباح الآن ولو أُرسلت اليوم
-  python syriabot.py --basket-now    يرسل سلّة المدينة الآن
+  python syriawatch.py               فحص عاديّ (يحتاج TELEGRAM_TOKEN و TELEGRAM_CHAT_ID)
+  python syriawatch.py --dry DIR     بلا تيليغرام: يكتب الرسائل والحالة في DIR
+  python syriawatch.py --bulletin-now  يرسل نشرة الصباح الآن ولو أُرسلت اليوم
+  python syriawatch.py --basket-now  يرسل سلّة المدينة الآن
 """
 import csv, html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -86,7 +86,7 @@ SRC_NAMES = {'lirascope': 'ليراسكوب', 'sptoday': 'الليرة اليو�
 
 
 def now():
-    fixed = os.environ.get('SYRIABOT_NOW')
+    fixed = os.environ.get('SYRIAWATCH_NOW')
     return datetime.fromisoformat(fixed).astimezone(TZ) if fixed else datetime.now(TZ)
 
 
@@ -844,13 +844,13 @@ def run(dry=None, bulletin_now=False, basket_now=False):
         if b:
             tg.send(b, silent=True)
     if first and ok:
-        tg.send('✅ <b>بدأ بوت سوريا.</b>\nاللوحة المثبّتة أعلى المحادثة تتحدّث كلّ ساعة بلا إشعار. تصلك نشرةٌ واحدة كلّ صباح، '
+        tg.send('✅ <b>بدأ مراقب سوريا.</b>\nاللوحة المثبّتة أعلى المحادثة تتحدّث كلّ ساعة بلا إشعار. تصلك نشرةٌ واحدة كلّ صباح، '
                 'وتنبيهٌ حين يتغيّر سعرٌ فعلًا.')
         b = basket_text(basket, cfg)
         if b:
             tg.send(b, silent=True)
     if state.pop('run_failing', None):                  # يكتبها ملفّ التشغيل حين يفشل تشغيلٌ وينبّه
-        tg.send('✅ عاد بوت سوريا يعمل.')
+        tg.send('✅ عاد مراقب سوريا يعمل.')
     for a in alerts:
         tg.send(a)
     today = f'{t:%Y-%m-%d}'

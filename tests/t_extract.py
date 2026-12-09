@@ -5,9 +5,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-os.environ['SYRIABOT_NOW'] = '2026-12-01T12:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T12:00:00+03:00'
 import extract, news
-import syriabot as sb
+import syriawatch as sb
 
 fails = []
 
@@ -167,11 +167,11 @@ bt = sb.board_text(dict(f, weather=None, prayer=None), cfg)
 check('news of a newer day: gold from the news with date and linked source, no alert under 2%', a == [] and f['gold_assoc_sell'] == 15900 and f['gold_assoc_buy'] == 15600
       and '(للغرام · شراء / مبيع · 1-12 · <a href="https://sana.sy/1">سانا</a>)\n🥇 عيار 21: 15,600 / 15,900' in bt and st['gold']['g18_sell'] is None, bt)
 d2 = copy.deepcopy(D); d2['sytra']['gold'] = {'g21_sell': 15900, 'g21_buy': 15600, 'date': '2026-12-01'}
-os.environ['SYRIABOT_NOW'] = '2026-12-01T13:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T13:00:00+03:00'
 a, f = step(st, d2)
 check('sytra catches up later the same day: sytra again, same price', f['gold_assoc_sell'] == 15900 and f['gold_src'] is None and a == [])
 d3 = copy.deepcopy(D); d3['sytra']['gold'] = {'g21_sell': 16300, 'g21_buy': 16000, 'date': '2026-12-01'}
-os.environ['SYRIABOT_NOW'] = '2026-12-01T15:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T15:00:00+03:00'
 a, f = step(st, d3)
 check('second bulletin of the day at sytra after the news: sytra wins, +2% alert', f['gold_assoc_sell'] == 16300 and len(a) == 1 and 'ذهب 21' in a[0], a)
 st['extracted']['gold21_sell'] = nf('gold21_sell', 16500, ts=TS + 6 * 3600)
@@ -182,7 +182,7 @@ a, f = step(st, d4)
 check('sytra of a later day beats older news', f['gold_assoc_sell'] == 16400 and f['gold_src'] is None)
 
 # ---------- أثره في القواعد: المحروقات والخبز
-os.environ['SYRIABOT_NOW'] = '2026-12-01T12:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T12:00:00+03:00'
 st = {}
 step(st, D, first=True)
 fq = {'value': 160.0, 'quote': 'وبلغ سعر ليتر المازوت 160 ليرة', 'id': 'rss:sana:2', 'ts': TS, 'day': '2026-12-01', 'name': 'سانا', 'url': 'https://sana.sy/2'}

@@ -4,7 +4,7 @@ rem مراقب سوريا: يطلب من GitHub فحصًا الآن ويعرض �
 rem البوت يعمل على GitHub Actions وحده؛ هذه النافذة لا تفحص شيئًا من هذا الحاسوب.
 setlocal
 set REPO=abomhmmod/syriawatch
-set WF=syriabot.yml
+set WF=syriawatch.yml
 title مراقب سوريا - فحص الآن على GitHub
 where gh >nul 2>&1 || (
   echo أداة GitHub ^(gh^) غير مثبّتة. ثبّتها من https://cli.github.com ثمّ نفّذ مرّةً واحدة:  gh auth login

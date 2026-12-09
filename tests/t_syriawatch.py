@@ -1,12 +1,12 @@
-"""اختبارات بوت سوريا بلا شبكة ولا تيليغرام: القارئات على صفحاتٍ محفوظة، والقواعد على بياناتٍ مصنوعة.
-  python tests/t_syriabot.py            (من مجلّد البوت)
-  python tests/t_syriabot.py --save     يحفظ نسخًا حيّة من صفحات المصادر في tests/fixtures (يحتاج الشبكة)"""
+"""اختبارات مراقب سوريا (syriawatch.py) بلا شبكة ولا تيليغرام: القارئات على صفحاتٍ محفوظة، والقواعد على بياناتٍ مصنوعة.
+  python tests/t_syriawatch.py          (من مجلّد البوت)
+  python tests/t_syriawatch.py --save   يحفظ نسخًا حيّة من صفحات المصادر في tests/fixtures (يحتاج الشبكة)"""
 import copy, json, os, shutil, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import syriabot as sb
+import syriawatch as sb
 
 FX = HERE / 'fixtures'
 fails = []
@@ -88,7 +88,7 @@ if (FX / 'pma_bulletin.json').exists():
     check('pma: the saved live answer parses', live['g21']['syp']['sell'] > 1000 and 'g18' in live and 'silver' in live, live)
 
 # ---------- القواعد
-os.environ['SYRIABOT_NOW'] = '2026-12-01T10:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T10:00:00+03:00'
 
 
 def data(**kw):
@@ -240,36 +240,36 @@ class FakeTG:
 import directory
 directory.build = lambda base: {'stub': 0}        # الأدلّة تُجلب من الشبكة؛ اختبارها في مكانٍ آخر
 sb.Telegram = FakeTG
-os.environ['SYRIABOT_NOW'] = '2026-12-01T10:00:00+03:00'
+os.environ['SYRIAWATCH_NOW'] = '2026-12-01T10:00:00+03:00'
 sb.run()
-check('first run: board, hello, basket; no bulletin, no alerts', [k for k, _, _ in sent] == ['new', 'send', 'send'] and 'بدأ بوت سوريا' in sent[1][1] and 'سلّة حماة' in sent[2][1], [k for k, _, _ in sent])
+check('first run: board, hello, basket; no bulletin, no alerts', [k for k, _, _ in sent] == ['new', 'send', 'send'] and 'بدأ مراقب سوريا' in sent[1][1] and 'سلّة حماة' in sent[2][1], [k for k, _, _ in sent])
 state = json.loads((tmp / 'state.json').read_text(encoding='utf-8'))
 check('state saved: started, board id, today snapshot', state['started'] and state['board']['id'] == 55 and state['days']['2026-12-01']['usd_sell'] == 151.0 and state['bulletin'] == '2026-12-01')
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-01T11:00:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-01T11:00:00+03:00'; sb.run()
 check('next hour: only a silent board edit', [k for k, _, _ in sent] == ['edit'])
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T06:10:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T06:10:00+03:00'; sb.run()
 check('next day before 7: no bulletin yet', [k for k, _, _ in sent] == ['edit'])
 cur['d']['lirascope']['market']['USD'] = {'buy': 151.5, 'sell': 152.0}
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T07:05:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T07:05:00+03:00'; sb.run()
 bul = sent[-1][1] if sent else ''
 check('07:05: bulletin once, with change since yesterday', [k for k, _, _ in sent] == ['edit', 'send'] and 'نشرة الأربعاء 2 كانون الأوّل' in bul and '152.00 (+0.7% عن أمس)' in bul and 'لا تغيّر في المحروقات' in bul and 'الشروق 07:20' in bul and 'غدًا' in bul, bul)
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T08:05:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T08:05:00+03:00'; sb.run()
 check('08:05: no second bulletin', [k for k, _, _ in sent] == ['edit'])
 cur['down'] = {'lirascope'}
 for h in (9, 10):
-    sent.clear(); os.environ['SYRIABOT_NOW'] = f'2026-12-02T{h:02d}:05:00+03:00'; sb.run()
+    sent.clear(); os.environ['SYRIAWATCH_NOW'] = f'2026-12-02T{h:02d}:05:00+03:00'; sb.run()
 check('source down twice: still silent, board uses the kept copy', [k for k, _, _ in sent] == ['edit'] and '151.50 / 152.00' in sent[0][1])
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T11:05:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T11:05:00+03:00'; sb.run()
 check('third failure: one warning', [k for k, _, _ in sent] == ['edit', 'send'] and 'ليراسكوب' in sent[1][1] and sent[1][1].startswith('⚠️'))
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T12:05:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T12:05:00+03:00'; sb.run()
 check('fourth failure: no repeat', [k for k, _, _ in sent] == ['edit'])
 cur['down'] = set()
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-02T13:05:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T13:05:00+03:00'; sb.run()
 check('source back: one recovery note', [k for k, _, _ in sent] == ['edit', 'send'] and sent[1][1].startswith('✅'))
 months2 = dict(months, **{'2026-12-15': {'Rice': ['KG', 140.0, 'cereals and tubers']}})
 sb.src_wfp = lambda c, known='': {'stamp': 's2', 'months': {k: months2[k] for k in sorted(months2)[-2:]}}
 cur['d']['sytra']['fuel']['prices']['diesel_1'] = 170; cur['d']['sptoday']['fuel']['diesel'] = 170
-sent.clear(); os.environ['SYRIABOT_NOW'] = '2026-12-03T07:30:00+03:00'; sb.run()
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-03T07:30:00+03:00'; sb.run()
 kinds = [k for k, _, _ in sent]
 check('new month of the basket and a fuel change: alert + bulletin with basket and the change', kinds == ['edit', 'send', 'send'] and sent[1][1].startswith('🔔') and 'سلّة حماة' in sent[2][1] and 'المازوت 150 ← 170' in sent[2][1], kinds)
 shutil.rmtree(tmp, ignore_errors=True)
