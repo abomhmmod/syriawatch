@@ -104,7 +104,8 @@ check('rank: a question with no keywords gets the newest posts', run('rank_("م�
 const state = run('getJson_(RAW + "state.json")');
 ctx.S = state;
 const facts = run('facts_(S)');
-check('facts sheet: market, official, gold, fuel, weather, prayer, basket', ['سعر السوق', 'الدولار الأمريكيّ USD', 'السعر الرسميّ', 'الذهب، ', 'بنزين 95', 'ربطة الخبز', 'طقس حماة', 'المغرب', 'مسجدك', 'سلّة حماة', 'سكّر [KG]'].every(x => facts.includes(x)), facts.slice(0, 300));
+check('facts sheet: market, official, gold, fuel, weather, prayer, basket', ['سعر السوق', 'الدولار الأمريكيّ USD', 'السعر الرسميّ', 'الذهب، ', 'بنزين 95', 'ربطة الخبز', 'طقس حماة', 'المغرب', 'مسجدك', 'سلّة حماة'].every(x => facts.includes(x))
+  && /سلّة حماة[^\n]*\n- [^\n]+ \[[^\]\n]+\]: [\d,.]+/.test(facts), facts.slice(0, 300));   // مادّةٌ مسعَّرة واحدة على الأقلّ: ما يرصده البرنامج يتبدّل من شهرٍ إلى شهر
 check('facts sheet is compact', facts.length < 9000, facts.length);
 const news = run('loadNews_(3)');
 check('news archive loads from the repository', news.length > 300 && news[0].name && news[0].ts, news.length);
@@ -348,45 +349,104 @@ check('vault: due replies are deleted on the next minute, later ones wait', call
 ctx.B4 = {key: 'k'.repeat(40), files: [], keep: ['hay.jsonl']};
 run('receive_(B4)');
 check('vault: the PC upload and its pruning never touch the vault file', store.VAULT_ID === 'id-vault.json' && !!FILES['vault.json']);
-// ---------- سؤالٌ عاديّ يجمع الخاصّ والعامّ: النموذج يقسّم نصّ السؤال فقط، والكود يبحث في القسم الخاصّ
+// ---------- سؤالٌ عاديّ يجمع الخاصّ والعامّ: النموذج يقسّم نصّ السؤال فقط، والكود يبحث في القسم الخاصّ.
+// أرقام الناس ليست في القسم (2026-12-09): طلبها يذهب إلى الجواب العاديّ ومعه سطر «مراقب الهاتف»، ولو بقي في القسم مدخلٌ قديم «هاتف …».
 ctx.B7 = {key: 'k'.repeat(40), files: [], vault: [{name: 'هاتف ابي', value: '0999000111'}, {name: 'هاتف سامر الأبيض', value: '0999000222'},
-  {name: 'حساب facebook.com · me@x.example', value: 'المستخدم: me@x.example\nكلمة السرّ: Fb-Secret-9'}, {name: 'الرقم الوطنيّ لسلمى', value: '09876543210'}]};
+  {name: 'حساب facebook.com · me@x.example', value: 'المستخدم: me@x.example\nكلمة السرّ: Fb-Secret-9'}, {name: 'الرقم الوطنيّ لسلمى', value: '09876543210'},
+  {name: 'رقم اشتراك الكهرباء لابي', value: 'EL-555-ابي'}, {name: 'رقم اشتراك الكهرباء لسامر الأبيض', value: 'EL-777-سامر'}]};
 run('receive_(B7)');
 const plans = [];
-let nextPlan = null;
+let nextPlan = null, vreads = 0;
 ctx.FAKE2 = p => { plans.push(p); return nextPlan; };
 run('gemini_ = function (p, s) { return FAKE2(p); }');
-const nAsk = () => asked2.length;
-let before = nAsk();
-nextPlan = {parts: [{kind: 'phone', terms: ['أبي', 'ابي', 'والدي'], text: 'رقم أبي'}, {kind: 'account', terms: ['facebook', 'فيسبوك'], text: 'حسابي في فيسبوك'},
+const vRead0 = ctx.V_READ;
+ctx.V_READ = names => { vreads++; return vRead0(names); };
+const nAsk = () => asked2.length, lastAsk = () => asked2[asked2.length - 1];
+const nDel = () => JSON.parse(store.VAULT_DEL || '[]').length;
+const NOTE = /أرقام جهات اتّصالك عند «مراقب الهاتف» ‎?@PhoneWatch1Bot/;
+let before = nAsk(), del0 = nDel();
+nextPlan = {parts: [{kind: 'phone', terms: [], text: 'رقم أبي'}, {kind: 'account', terms: ['facebook', 'فيسبوك'], text: 'حسابي في فيسبوك'},
   {kind: 'public', terms: [], text: 'توقّع الجوّ للغد'}]};
 out = send('أعطني رقم أبي وحسابي في فيسبوك وتوقع الجو للغد');
 const sends = calls.filter(c => c[0] === 'sendMessage');
-check('ask: one ordinary question gets its private parts from the vault and its public part the normal way', sends.length === 2 && sends[0][1].text.includes('<tg-spoiler>0999000111</tg-spoiler>')
-  && sends[0][1].text.includes('Fb-Secret-9') && nAsk() === before + 1 && asked2[asked2.length - 1] === 'توقّع الجوّ للغد', JSON.stringify(sends.map(c => c[1].text.slice(0, 80))));
-check('ask: the model saw the question only, never a name or a value of the vault', plans.length === 1 && plans[0].includes('رقم أبي') && !/0999000111|Fb-Secret|me@x[.]example|سامر|سلمى/.test(plans.join('\n')));
-check('ask: whole words only, so «أبي» does not bring «الأبيض»', !sends[0][1].text.includes('0999000222'));
-check('ask: the private reply is queued for deletion and marked as private', JSON.parse(store.VAULT_DEL).some(x => x[0] === sends[0][1].message_id || true) && /من القسم الخاصّ/.test(sends[0][1].text));
+check('ask: one ordinary question gets its account from the vault and the rest the normal way', sends.length === 2 && sends[0][1].text.includes('Fb-Secret-9') && /من القسم الخاصّ/.test(sends[0][1].text)
+  && nAsk() === before + 1 && lastAsk() === 'رقم أبي، وتوقّع الجوّ للغد', JSON.stringify(sends.map(c => c[1].text.slice(0, 80))) + ' | ' + lastAsk());
+check('ask: a person\'s number is never read from the vault, even while an old «هاتف …» item is still there', !/0999000111|0999000222|📞/.test(out), out.slice(0, 200));
+check('ask: the normal answer then carries one line that contacts\' numbers are with the phone bot', sends.length === 2 && sends[1][1].text.indexOf('جواب') === 0 && NOTE.test(sends[1][1].text)
+  && (sends[1][1].text.match(/مراقب الهاتف/g) || []).length === 1 && !NOTE.test(sends[0][1].text), sends.length === 2 ? sends[1][1].text : '');
+check('ask: the model saw the question only, never a name or a value of the vault', plans.length === 1 && plans[0].includes('رقم أبي') && !/0999000111|Fb-Secret|me@x[.]example|سامر|سلمى|EL-555/.test(plans.join('\n')));
+check('ask: only the private reply is queued for deletion', nDel() === del0 + 1);
+before = nAsk();
+nextPlan = {parts: [{kind: 'personal', terms: ['اشتراك أبي'], text: 'رقم اشتراك كهرباء أبي'}]};
+out = send('ما رقم اشتراك كهرباء أبي؟');
+check('ask: whole words only, so «أبي» does not bring «الأبيض»; a saved personal number is not a contact', out.includes('EL-555-ابي') && !out.includes('EL-777') && nAsk() === before && !NOTE.test(out), out.slice(0, 200));
 before = nAsk(); plans.length = 0;
-nextPlan = {parts: [{kind: 'phone', terms: ['الإسعاف'], text: 'ما رقم الإسعاف في حماة؟'}]};
+nextPlan = {parts: [{kind: 'public', terms: [], text: 'ما رقم الإسعاف في حماة؟'}]};
 out = send('ما رقم الإسعاف في حماة؟');
-check('ask: a number that is not in the vault goes to the normal answer', nAsk() === before + 1 && asked2[asked2.length - 1] === 'ما رقم الإسعاف في حماة؟' && calls.filter(c => c[0] === 'sendMessage').length === 1);
+check('ask: the number of a public body goes to the normal answer, with no extra line', nAsk() === before + 1 && lastAsk() === 'ما رقم الإسعاف في حماة؟' && calls.filter(c => c[0] === 'sendMessage').length === 1 && !NOTE.test(out), out);
+before = nAsk(); vreads = 0;
+nextPlan = {parts: [{kind: 'phone', terms: ['سامر'], text: 'ما رقم سامر؟'}]};
+out = send('ما رقم سامر؟');
+check('ask: a contact\'s number goes to the normal answer unchanged with the line, and the vault file is not even opened', nAsk() === before + 1 && lastAsk() === 'ما رقم سامر؟'
+  && calls.filter(c => c[0] === 'sendMessage').length === 1 && NOTE.test(out) && !/0999000/.test(out) && vreads === 0, out + ' | reads ' + vreads);
 before = nAsk();
 nextPlan = {parts: [{kind: 'personal', terms: ['وطني سلمى', 'الرقم الوطني'], text: 'الرقم الوطنيّ لسلمى'}]};
 out = send('ما الرقم الوطني لسلمى؟');
-check('ask: a question that is all private gets one covered reply and no model answer', out.includes('<tg-spoiler>09876543210</tg-spoiler>') && nAsk() === before && calls.filter(c => c[0] === 'sendMessage').length === 1, out);
+check('ask: a question that is all private gets one covered reply and no model answer', out.includes('<tg-spoiler>09876543210</tg-spoiler>') && nAsk() === before && calls.filter(c => c[0] === 'sendMessage').length === 1 && !NOTE.test(out), out);
 before = nAsk(); nextPlan = null;
-send('أعطني رقم أبي');
-check('ask: if the split fails, the question goes on unchanged', nAsk() === before + 1 && asked2[asked2.length - 1] === 'أعطني رقم أبي');
+out = send('أعطني رقم أبي');
+check('ask: if the split fails, the question goes on unchanged', nAsk() === before + 1 && lastAsk() === 'أعطني رقم أبي' && !NOTE.test(out));
 plans.length = 0; before = nAsk();
-send('كم سعر الدولار اليوم؟');
-check('ask: a question with no private word never calls the splitter', plans.length === 0 && nAsk() === before + 1);
+out = send('كم سعر الدولار اليوم؟');
+check('ask: a question with no private word never calls the splitter', plans.length === 0 && nAsk() === before + 1 && !NOTE.test(out));
 // ---------- حساب غير محفوظ يُقال عنه ذلك ولا يُسأل عنه النموذج
 before = nAsk();
-nextPlan = {parts: [{kind: 'account', terms: ['claude', 'كلود'], text: 'حسابي في claude'}, {kind: 'phone', terms: ['أبي', 'ابي'], text: 'رقم أبي'}, {kind: 'public', terms: [], text: 'موعد أذان الظهر'}]};
+nextPlan = {parts: [{kind: 'account', terms: ['claude', 'كلود'], text: 'حسابي في claude'}, {kind: 'phone', terms: [], text: 'رقم أبي'}, {kind: 'public', terms: [], text: 'موعد أذان الظهر'}]};
 out = send('أعطني حسابي في claude ورقم أبي وموعد أذان الظهر');
-check('ask: an account that is not saved is reported as missing, not sent to the model', /ليس في القسم الخاصّ: «حسابي في claude»/.test(out) && out.includes('0999000111') && nAsk() === before + 1
-  && asked2[asked2.length - 1] === 'موعد أذان الظهر', out.slice(0, 300));
+check('ask: an account that is not saved is reported as missing, not sent to the model', /ليس في القسم الخاصّ: «حسابي في claude»/.test(out) && !/0999000111/.test(out) && nAsk() === before + 1
+  && lastAsk() === 'رقم أبي، وموعد أذان الظهر' && NOTE.test(out), out.slice(0, 300));
+ctx.V_READ = vRead0;
+// ---------- إخراج أرقام الناس من القسم الخاصّ (vaultDropPhones، من المحرّر): نسخةٌ من الملفّ أوّلًا، ثمّ تُحذف مداخل «هاتف …» وحدها
+ctx.B8 = {key: 'k'.repeat(40), files: [], vault: [{name: 'هَاتِف أمّي', value: '0999000333'}, {name: 'هاتف', value: '0999000444'},
+  {name: 'هاتفي القديم في العمل', value: 'W-1-قديم'}, {name: 'رقم هاتف المصرف', value: 'B-2-مصرف'}]};
+run('receive_(B8)');
+const dump = () => JSON.parse(run('(function () { var v = vaultOpen_(); return JSON.stringify(v.index.map(function (x) { return [x[0], x[1], x[2], unbox_(v, v.vals[x[0]])]; })); })()'));
+const isPhone = name => /^هاتف( |$)/.test(name.replace(/[ً-ْ]/g, ''));
+const all0 = dump(), keep0 = all0.filter(x => !isPhone(x[1])), raw0 = FILES['vault.json'], boxes0 = JSON.parse(raw0).vals;
+const logs = [], log0 = ctx.Logger.log;
+ctx.Logger.log = s => { logs.push(String(s)); };
+const backups = () => Object.keys(FILES).filter(n => /^vault-backup-\d{8}-\d{6}\.json$/.test(n));
+check('drop phones: the vault holds four «هاتف» items among hundreds before the run', all0.length - keep0.length === 4 && keep0.length > 600 && backups().length === 0, all0.length + ' ' + keep0.length);
+const d1 = run('vaultDropPhones()');
+const bk = backups();
+check('drop phones: a copy of the file as it was is written first, beside it', bk.length === 1 && FILES[bk[0]] === raw0 && d1.backup === bk[0], bk.join());
+const all1 = dump(), f1 = JSON.parse(FILES['vault.json']);
+check('drop phones: every item whose name starts with the word «هاتف» is removed, and only those', d1.before === all0.length && d1.removed === 4 && d1.after === keep0.length && all1.length === keep0.length
+  && !all1.some(x => isPhone(x[1])) && all1.some(x => x[1] === 'هاتفي القديم في العمل') && all1.some(x => x[1] === 'رقم هاتف المصرف'), JSON.stringify(d1));
+check('drop phones: the other items are identical after decryption (id, name, date, value, order)', JSON.stringify(all1) === JSON.stringify(keep0));
+check('drop phones: their stored boxes are untouched, the index is sealed anew, nothing readable in the file', f1.v === 3 && Object.keys(f1.vals).length === keep0.length
+  && keep0.every(x => JSON.stringify(f1.vals[x[0]]) === JSON.stringify(boxes0[x[0]])) && f1.i.n !== JSON.parse(raw0).i.n && !/0999000|هاتف|W-1/.test(FILES['vault.json']));
+check('drop phones: the log gives counts and the backup name, never an item name or a value', logs.length === 1 && logs[0].includes('حُذف 4') && logs[0].includes('بقي ' + keep0.length) && logs[0].includes(bk[0])
+  && !all0.some(x => (x[1].length > 5 && logs[0].includes(x[1])) || (x[3].length > 5 && logs[0].includes(x[3]))), logs.join(' | '));
+const raw1 = FILES['vault.json'], nFiles = Object.keys(FILES).length;
+const d2 = run('vaultDropPhones()');
+check('drop phones: a second run changes nothing and writes no new backup', d2.removed === 0 && d2.before === d1.after && d2.after === d1.after && d2.backup === '' && FILES['vault.json'] === raw1
+  && Object.keys(FILES).length === nFiles && /لم يتغيّر شيء/.test(logs[1] || ''), JSON.stringify(d2) + ' ' + logs[1]);
+check('drop phones: afterwards the vault answers its other items as before', !/0999000/.test(send('خاص هاتف')) && send('خاص هاتف').includes('B-2-مصرف') && send('خاص وطني سلمى').includes('09876543210')
+  && send('خاص facebook').includes('Fb-Secret-9'));
+run('receive_({key: "k".repeat(40), files: [], vault: [{name: "هاتف تجربة", value: "0999000555"}]})');
+const raw2 = FILES['vault.json'], put0 = ctx.V_PUT;
+ctx.V_PUT = (name, text) => put0(name, /^vault-backup/.test(name) ? text.slice(0, -5) : text);         // نسخةٌ ناقصة
+let threw = '';
+try { run('vaultDropPhones()'); } catch (e) { threw = String(e && e.message || e); }
+ctx.V_PUT = put0;
+check('drop phones: if the backup does not read back as written, nothing is removed', /لم يُحذف شيء/.test(threw) && FILES['vault.json'] === raw2 && dump().some(x => x[1] === 'هاتف تجربة'), threw);
+const lock0 = ctx.LockService;
+ctx.LockService = {getScriptLock: () => ({tryLock: () => false, releaseLock: () => {}})};
+check('drop phones: while the minute timer holds the lock it does nothing', run('vaultDropPhones()') === null && FILES['vault.json'] === raw2);
+ctx.LockService = lock0;
+ctx.Logger.log = log0;
+check('drop phones: the PC upload cannot bring contacts back by itself (the importer has no phone source)', !/from_phone|--contacts|com\.android\.contacts/.test(fs.readFileSync(path.join(__dirname, '..', 'tools', 'vault_import.py'), 'utf8')));
 // ---------- متانة الاتّصال بالنموذج: إعادة المحاولة، وعدم الرفض بلا محاولة، وسبب التعذّر
 run('gemini_ = realGemini');
 const realFetch = ctx.UrlFetchApp.fetch;

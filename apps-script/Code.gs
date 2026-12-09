@@ -180,6 +180,8 @@ function folder_() {
   if (id) {
     try { if (JSON.parse(drive_('get', DRIVE + '/' + id + '?fields=id,trashed').getContentText()).trashed === false) return id; } catch (e) {}
   }
+  // الاسم القديم «SyriaBot-private» يبقى عمدًا: المجلّد القائم يُعرف بمعرّفه (PRIV_FOLDER) لا باسمه، وتغيير الاسم هنا لا يعيد
+  // تسمية القائم، ولا يُراد للبيانات الخاصّة مجلّدٌ ثانٍ.
   var r = drive_('post', DRIVE, {contentType: 'application/json',
     payload: JSON.stringify({name: 'SyriaBot-private', mimeType: 'application/vnd.google-apps.folder'})});
   if (r.getResponseCode() !== 200) throw new Error('Drive: تعذّر إنشاء المجلّد (' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 120) + ')');
@@ -274,6 +276,7 @@ function handle_(token, chat, m) {
     if (!html) {
       tg_(token, 'sendChatAction', {chat_id: chat, action: 'typing'});
       var pub = ASK[q] || q;
+      PHONE_ASKED = false;
       if (!ASK[q] && VAULT_HINT.test(norm_(q))) {             // سؤالٌ عاديّ قد يطلب شيئًا من القسم الخاصّ: يُجاب خاصُّه بالكود، ويبقى عامُّه
         try { pub = vaultAsk_(token, chat, q); } catch (e) { pub = q; }
         if (!pub) return;
@@ -286,6 +289,7 @@ function handle_(token, chat, m) {
       } catch (e) {
         html = 'تعذّر الجواب الآن (' + esc_(String(e && e.message || e).slice(0, 120)) + '). أعد السؤال بعد دقيقة.';
       }
+      if (PHONE_ASKED) html += '\n\n' + PHONE_NOTE;           // طلب رقم شخص: جهات الاتّصال ليست هنا (سطرٌ واحد بعد الجواب العاديّ)
     }
   }
   var base = merge_({chat_id: chat, reply_parameters: {message_id: m.message_id}, link_preview_options: {is_disabled: true}}, extra);
@@ -299,7 +303,12 @@ function handle_(token, chat, m) {
 // بمفتاحٍ عشوائيّ يُحفظ في خصائص السكربت (VAULT_KEY): فهرس الأسماء مشفّر وحده، وكلّ قيمةٍ مشفّرة وحدها (فلا يُفكّ عند
 // السؤال إلّا الفهرس وما طابق)، بتدفّق مفاتيح من HMAC-SHA512 بعدّاد وختم HMAC-SHA256. فالملفّ وحده لا يُقرأ، ومن يملك حساب
 // جوجل هذا يملكه. رسالة الحفظ تُحذف فورًا (فيها المعلومة)، والجواب يُرسل مغطًّى ويُحذف بعد VAULT_TTL ثانية.
+// أرقام هواتف الناس ليست فيه (قرار صاحبه 2026-12-09): يجيب عنها بوته «مراقب الهاتف» من جهات اتّصال هاتفه الحيّة. فطلبُ
+// رقم شخصٍ في سؤالٍ عاديّ يذهب إلى الجواب العامّ (لعلّه رقم جهةٍ أو من دليل الحيّ) ويُلحق به السطر PHONE_NOTE، وما استورده
+// الحاسوب قديمًا بأسماء «هاتف …» يحذفه vaultDropPhones() من المحرّر.
 var VAULT_TTL = 120, VAULT_SHOW = 12, VAULT_LIST = 40;
+var PHONE_ASKED = false;
+var PHONE_NOTE = '<i>📇 أرقام جهات اتّصالك عند «مراقب الهاتف» ‎@PhoneWatch1Bot: اسأله «ما رقم فلان؟».</i>';
 var VAULT_USAGE = '<b>تسجيل معلومة</b>\n<code>احفظ: بريد العمل = name@mail.com</code>\n\n'
   + '<b>السؤال</b> (بكلمةٍ أو أكثر من الاسم)\n<code>خاصّ بريد</code>\n\n'
   + '<b>قائمة الأسماء</b>\n<code>خاصّ</code>\n\n'
@@ -344,15 +353,15 @@ function unbox_(v, b) {
 }
 
 /** يفتح القسم: {K, index: [[المعرّف، الاسم، التاريخ]], vals: {المعرّف: قيمةٌ مشفّرة}, map: {الاسم الموحَّد: المعرّف}}.
- *  إن لم يُنشأ بعد يعيد قسمًا فارغًا بمفتاحٍ جديد يُحفظ عند أوّل كتابة. */
-function vaultOpen_() {
+ *  إن لم يُنشأ بعد يعيد قسمًا فارغًا بمفتاحٍ جديد يُحفظ عند أوّل كتابة. text (اختياريّ): نصّ الملفّ إن كان قد قُرئ. */
+function vaultOpen_(text) {
   var P = PropertiesService.getScriptProperties(), id = P.getProperty('VAULT_ID'), key = P.getProperty('VAULT_KEY');
   var v = {index: [], vals: {}, map: {}, fresh: !id || !key};
   v.K = v.fresh ? rand16_().concat(rand16_()) : Utilities.base64Decode(key);
   v.ke = hmac_(v.K, bytes_('enc5'));
   v.km = hmac_(v.K, bytes_('mac'));
   if (v.fresh) return v;
-  var raw = privRead_(['vault.json'], {'vault.json': id})['vault.json'];
+  var raw = text || privRead_(['vault.json'], {'vault.json': id})['vault.json'];
   if (!raw) throw new Error('تعذّرت قراءة ملفّ القسم الخاصّ من Drive');
   var f = JSON.parse(raw);
   if (f.v === 3) {
@@ -403,15 +412,53 @@ function vaultImport_(items) {
   return {added: add, updated: upd, total: v.index.length};
 }
 
+/** يُشغَّل من المحرّر (مرّةً واحدة؛ وإعادته لا تغيّر شيئًا). قرار صاحب البوت 2026-12-09: أرقام هواتف الناس تخرج من القسم
+ *  الخاصّ، فهي عند بوته «مراقب الهاتف». يكتب أوّلًا نسخةً من vault.json كما هو في مجلّد البوت نفسه في Drive
+ *  (vault-backup-<التاريخ>-<الوقت>.json، تُفتح بمفتاح القسم نفسه) ويتحقّق أنّها تُقرأ كما كُتبت، ثمّ يحذف كلّ مدخلٍ يبدأ
+ *  اسمه بكلمة «هاتف» ويكتب الفهرس مختومًا من جديد. قيم المداخل الباقية لا تُفكّ ولا تُمسّ. يطبع الأعداد واسم النسخة
+ *  فقط، لا اسم مدخلٍ ولا قيمة. والنسخة تبقى في المجلّد حتّى يحذفها صاحبه بيده. */
+function vaultDropPhones() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) { Logger.log('السكربت مشغول الآن (مؤقّت الدقيقة)؛ أعد التشغيل بعد قليل. لم يتغيّر شيء.'); return null; }
+  try {
+    var P = PropertiesService.getScriptProperties(), id = P.getProperty('VAULT_ID'), out = {before: 0, removed: 0, after: 0, backup: ''};
+    if (!id || !P.getProperty('VAULT_KEY')) { Logger.log('القسم الخاصّ لم يُنشأ بعد؛ لا شيء يُحذف.'); return out; }
+    var raw = privRead_(['vault.json'], {'vault.json': id})['vault.json'];
+    if (!raw) throw new Error('تعذّرت قراءة ملفّ القسم الخاصّ من Drive؛ لم يتغيّر شيء');
+    var v = vaultOpen_(raw), gone = {};
+    out.before = out.after = v.index.length;
+    v.index.forEach(function (x) { if ((' ' + norm_(x[1]) + ' ').indexOf(' هاتف ') === 0) gone[x[0]] = 1; });
+    out.removed = Object.keys(gone).length;
+    if (!out.removed) { Logger.log('القسم الخاصّ: ' + out.before + ' معلومة، ولا مدخل يبدأ اسمه بـ«هاتف». لم يتغيّر شيء.'); return out; }
+    out.backup = 'vault-backup-' + new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15) + '.json';
+    var idx = {};
+    idx[out.backup] = privPut_(out.backup, raw, {});
+    if (privRead_([out.backup], idx)[out.backup] !== raw) throw new Error('النسخة الاحتياطيّة لم تُقرأ كما كُتبت؛ لم يُحذف شيء');
+    v.index = v.index.filter(function (x) {
+      if (!gone[x[0]]) return true;
+      delete v.vals[x[0]];
+      delete v.map[norm_(x[1])];
+      return false;
+    });
+    vaultSave_(v);
+    out.after = v.index.length;
+    Logger.log('القسم الخاصّ: كان ' + out.before + ' معلومة؛ حُذف ' + out.removed + ' يبدأ اسمه بـ«هاتف»؛ بقي ' + out.after
+      + '. النسخة السابقة في مجلّد البوت في Drive: ' + out.backup);
+    return out;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 var VAULT_HINT = /(^| )(?:و|ب|ل|ف)?(?:ال)?(رقم|رقمه|رقمها|ارقام|هاتف|جوال|موبايل|تلفون|حساب|حسابي|حسابات|حساباتي|كلمه|باسورد|باسوورد|بريد|بريدي|ايميل|ايميلي|يوزر|مستخدم|وطني|جواز|password|email|account)( |$)/;
 var VAULT_PLAN = 'قسّم سؤال المستخدم إلى طلباته ولا تُجب عن شيء. لكلّ طلب:\n'
   + '- kind: «phone» إن أراد رقم هاتف شخصٍ يعرفه (قريب، صديق، اسم علم، لقب). «account» إن أراد حسابه أو بريده أو اسم مستخدمه أو كلمة سرّه في موقعٍ أو تطبيق. '
   + '«personal» إن أراد معلومةً شخصيّة محفوظة عنده (رقم وطنيّ، رقم حساب مصرفيّ، رقم جواز، رقم اشتراك…) له أو لأحد أهله. «public» لكلّ ما سوى ذلك: الأسعار، الطقس، المواقيت، '
   + 'الأخبار، وأرقام الجهات العامّة (إسعاف، شرطة، مشفى، دائرة، شركة، مركز).\n'
-  + '- terms: للطلب غير العامّ فقط: كلمات البحث عنه، من الأرجح إلى الأبعد. للهاتف: صيغ الاسم كما قد يُحفظ في جهات الاتّصال (أبي ← ["أبي","ابي","والدي","الوالد","بابا"]؛ '
-  + 'أحمد ← ["أحمد","احمد"]). للحساب: اسم الموقع بالإنجليزيّة ثمّ بالعربيّة (فيسبوك ← ["facebook","فيسبوك","fb"]). للمعلومة الشخصيّة: كلمات اسمها (["وطني أحمد","الرقم الوطني"]).\n'
+  + '- terms: للحساب والمعلومة الشخصيّة فقط (ولغيرهما قائمةٌ فارغة): كلمات البحث عنه، من الأرجح إلى الأبعد. للحساب: اسم الموقع بالإنجليزيّة ثمّ بالعربيّة '
+  + '(فيسبوك ← ["facebook","فيسبوك","fb"]). للمعلومة الشخصيّة: كلمات اسمها (["وطني أحمد","الرقم الوطني"]).\n'
   + '- text: نصّ الطلب كما كتبه، جملةً مفهومة وحدها.\n\nالسؤال: ';
-var VAULT_KIND = {phone: '📞', account: '👤', personal: '🪪'};
+var VAULT_KIND = {account: '👤', personal: '🪪'};        // «phone» يُصنَّف ليُعرف أنّه طلب رقم شخص، ولا يُبحث عنه هنا
 
 /** هل في الاسم (موحَّدًا ومحاطًا بمسافتين) هذه الكلمة كاملةً؟ تُهمل أداة التعريف وحروف الجرّ والعطف الملتصقة («لسلمى»، «الوطني»). */
 function wordHit_(padded, tok) {
@@ -420,7 +467,8 @@ function wordHit_(padded, tok) {
 }
 
 /** سؤالٌ عاديّ فيه ما يُطلب من القسم الخاصّ. النموذج يقسّم نصّ السؤال فقط (لا يرى شيئًا من القسم)، ثمّ يبحث الكود في
- *  أسماء القسم ويرسل ما وجده مغطًّى ويُحذف بعد دقيقتين. يعيد ما بقي من السؤال للجواب العاديّ ('' إن لم يبقَ شيء). */
+ *  أسماء القسم ويرسل ما وجده مغطًّى ويُحذف بعد دقيقتين. يعيد ما بقي من السؤال للجواب العاديّ ('' إن لم يبقَ شيء).
+ *  طلب رقم شخصٍ لا يُبحث عنه في القسم أبدًا: يبقى للجواب العاديّ ويُرفع PHONE_ASKED ليُلحق به سطر «مراقب الهاتف». */
 function vaultAsk_(token, chat, q) {
   var P = PropertiesService.getScriptProperties();
   if (!P.getProperty('VAULT_ID')) return q;
@@ -428,27 +476,25 @@ function vaultAsk_(token, chat, q) {
     kind: {type: 'string', enum: ['phone', 'account', 'personal', 'public']}, terms: {type: 'array', items: {type: 'string'}}, text: {type: 'string'}},
     required: ['kind', 'terms', 'text']}}}, required: ['parts']});
   if (!plan || !plan.parts || !plan.parts.length) return q;                 // تعذّر التقسيم: الطريق العاديّ كما هو
-  var v = vaultOpen_(), blocks = [], rest = [], missing = [];
-  var words = v.index.map(function (x) { return [x, ' ' + norm_(x[1]) + ' ']; });
+  var v = null, words = null, blocks = [], rest = [], missing = [];
   plan.parts.forEach(function (p) {
+    if (p.kind === 'phone') { PHONE_ASKED = true; rest.push(p.text); return; }      // جهات الاتّصال عند «مراقب الهاتف»
     if (p.kind === 'public' || !VAULT_KIND[p.kind]) { rest.push(p.text); return; }
+    if (!v) {                                                // القسم يُفتح عند أوّل طلبٍ خاصّ فقط
+      v = vaultOpen_();
+      words = v.index.map(function (x) { return [x, ' ' + norm_(x[1]) + ' ']; });
+    }
     var hits = [];
-    // جهات الاتّصال المستوردة أسماؤها «هاتف …»: يُبحث فيها لطلب الهاتف وفي غيرها لسواه، ثمّ في الباقي إن لم يوجد شيء
-    [true, false].some(function (first) {
-      return (p.terms || []).slice(0, 8).some(function (term) {       // أوّل صيغةٍ تجد شيئًا تكفي
-        var toks = norm_(term).split(' ').filter(function (t) { return t; });
-        if (!toks.length) return false;
-        hits = words.filter(function (w) {
-          var phone = w[1].indexOf(' هاتف ') === 0;
-          if ((p.kind === 'phone') === phone ? !first : first) return false;
-          return toks.every(function (t) { return wordHit_(w[1], t); });                        // كلماتٌ كاملة لا أجزاء كلمات
-        }).map(function (w) { return w[0]; });
-        return hits.length > 0;
-      });
+    (p.terms || []).slice(0, 8).some(function (term) {       // أوّل صيغةٍ تجد شيئًا تكفي
+      var toks = norm_(term).split(' ').filter(function (t) { return t; });
+      if (!toks.length) return false;
+      hits = words.filter(function (w) {
+        return toks.every(function (t) { return wordHit_(w[1], t); });                          // كلماتٌ كاملة لا أجزاء كلمات
+      }).map(function (w) { return w[0]; });
+      return hits.length > 0;
     });
     if (!hits.length) {
-      if (p.kind === 'phone') rest.push(p.text);             // ليس في جهات الاتّصال: لعلّه رقم جهةٍ عامّة (الإسعاف…)
-      else missing.push(p.text);                             // حسابٌ أو معلومةٌ شخصيّة غير محفوظة: يُقال ذلك، ولا يُسأل عنها النموذج
+      missing.push(p.text);                                  // حسابٌ أو معلومةٌ شخصيّة غير محفوظة: يُقال ذلك، ولا يُسأل عنها النموذج
       return;
     }
     hits.sort(function (a, b) { return a[1].length - b[1].length; });
@@ -531,7 +577,7 @@ function vault_(token, chat, m, q) {
         names.forEach(function (n) { var g = n.split(' ')[0]; groups[g] = (groups[g] || 0) + 1; });
         body = Object.keys(groups).sort(function (a, b) { return groups[b] - groups[a]; }).slice(0, 8).map(function (g) {
           return '• ' + esc_(g) + '…: ' + groups[g];
-        }).join('\n') + '\n\nالأسماء كثيرة؛ اكتب <code>خاصّ</code> مع كلمةٍ من الاسم (مثل <code>خاصّ facebook</code> أو <code>خاصّ هاتف أحمد</code>).';
+        }).join('\n') + '\n\nالأسماء كثيرة؛ اكتب <code>خاصّ</code> مع كلمةٍ من الاسم (مثل <code>خاصّ facebook</code> أو <code>خاصّ وطني</code>).';
       }
       return say('🔐 <b>القسم الخاصّ · ' + names.length + ' معلومة</b>\n' + body + '\n\n' + VAULT_USAGE, true);
     }
@@ -753,7 +799,8 @@ var HELP_PAGE = '📖 <b>طريقة الاستعمال</b>\n\n'
   + '• <code>احفظ: الاسم = القيمة</code> — وتُحذف رسالتك فورًا\n'
   + '• <code>خاصّ كلمة</code> — الجواب مغطًّى ويُحذف بعد دقيقتين؛ و<code>خاصّ</code> وحدها تعرض الأسماء\n'
   + '• <code>احذف: الاسم</code>\n'
-  + '• وسؤالٌ عاديّ فيه «رقم» أو «حساب» أو «كلمة» يُجاب خاصُّه من هنا وعامُّه من المصادر\n\n'
+  + '• وسؤالٌ عاديّ فيه «حساب» أو «كلمة سرّ» أو «رقم وطنيّ» يُجاب خاصُّه من هنا وعامُّه من المصادر\n'
+  + '• أرقام جهات اتّصالك ليست هنا: اسأل «مراقب الهاتف» ‎@PhoneWatch1Bot «ما رقم فلان؟»\n\n'
   + '🛰 <b>رادار المصادر</b>: رسالةٌ كلّ جمعة بالجهات الرسميّة الجديدة؛ ردّ على المرقّم «أضف 2 و5» أو «تجاهل 3».\n\n'
   + '<b>الأوامر</b>: /start الأزرار · /help هذه الصفحة · /status حال البوت';
 

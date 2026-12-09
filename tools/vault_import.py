@@ -4,21 +4,20 @@
 
   - كلمات السرّ من ملفّات تصدير المتصفّحات (CSV من كروم أو إيدج أو فايرفوكس):
         الاسم «حساب <الموقع> · <المستخدم>»، والقيمة المستخدم وكلمة السرّ والموقع.
-  - أرقام الهاتف من جهات اتّصال الهاتف الموصول بالكبل (adb):
-        الاسم «هاتف <الاسم>»، والقيمة أرقامه.
+
+أرقام جهات الاتّصال لا تُستورد إلى القسم الخاصّ (قرار صاحبه 2026-12-09): يجيب عنها بوته «مراقب الهاتف» من جهات اتّصال
+هاتفه الحيّة، وما استُورد منها قديمًا يحذفه vaultDropPhones() في Code.gs.
 
   pythonw tools/vault_import.py                 نافذة لاختيار ملفّات CSV، ثمّ تعرض الأعداد وتعرض حذف الملفّات
   python tools/vault_import.py --csv A.csv B.csv
-  python tools/vault_import.py --contacts       جهات اتّصال الهاتف الموصول
   أضف --dry ليَعدّ ولا يرفع.
 
 العنوان والمفتاح في local/push.json (هما عنوان الرفع ومفتاحه نفسهما).
 """
-import csv, json, re, subprocess, sys, urllib.parse, urllib.request
+import csv, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-AR = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 COLS = {'url': ('url', 'origin', 'website', 'login_uri', 'web site', 'uri'), 'user': ('username', 'login', 'user', 'login_username', 'user name', 'email'),
         'password': ('password', 'login_password', 'pass'), 'name': ('name', 'title'), 'note': ('note', 'notes', 'comments', 'extra')}
 
@@ -54,26 +53,6 @@ def from_csv(paths):
                 value = (f'المستخدم: {user}\n' if user else '') + f'كلمة السرّ: {pw}' + (f'\nالموقع: {url}' if url else '') + (f'\nملاحظة: {get("note").strip()}' if get('note').strip() else '')
                 out.append({'name': name[:200], 'value': value[:3000]})
     return out, rows
-
-
-def from_phone():
-    """جهات اتّصال الهاتف الموصول: اسمٌ ← أرقامه."""
-    r = subprocess.run(['adb', 'shell', 'content query --uri content://com.android.contacts/data/phones --projection display_name:data1'],
-                       capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180, creationflags=0x08000000)
-    people, rows = {}, 0
-    for line in r.stdout.splitlines():
-        m = re.search(r'display_name=(.*), data1=(.*)$', line)
-        if not m:
-            continue
-        rows += 1
-        name = re.sub(r'\s+', ' ', m.group(1)).strip()
-        num = re.sub(r'[^\d+]', '', m.group(2).translate(AR))
-        if not name or name == 'NULL' or len(re.sub(r'\D', '', num)) < 5:
-            continue
-        nums = people.setdefault(name, [])
-        if not any(re.sub(r'\D', '', x)[-9:] == re.sub(r'\D', '', num)[-9:] for x in nums):
-            nums.append(num)
-    return [{'name': f'هاتف {name}'[:200], 'value': '\n'.join(nums)} for name, nums in sorted(people.items())], rows
 
 
 def upload(items):
@@ -126,13 +105,9 @@ def main(argv):
     if not argv:
         return gui()
     items, rows = [], 0
-    if '--contacts' in argv:
-        got, n = from_phone()
-        items, rows = items + got, rows + n
     if '--csv' in argv:
         paths = [a for a in argv[argv.index('--csv') + 1:] if not a.startswith('--')]
-        got, n = from_csv(paths)
-        items, rows = items + got, rows + n
+        items, rows = from_csv(paths)
     print(f'قُرئ {rows} سطرًا ← {len(items)} معلومة.')
     if '--dry' in argv or not items:
         return
