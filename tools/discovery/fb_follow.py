@@ -3,7 +3,7 @@ import json, random, sys
 from pathlib import Path
 
 sys.path.insert(0, r"D:\Work\Bots\SocialWatch")
-import socialwatch as sw
+from sw import api as sw
 
 OUT = Path(sys.argv[1])
 SLUGS = ["profile.php?id=100069162221290", "hama.gov.sy", "HamaCityCouncil", "profile.php?id=61574527671962", "profile.php?id=61573391271016",

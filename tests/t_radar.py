@@ -159,7 +159,8 @@ CHANS.update({'monthly_ok': {'title': 'مديرية المياه في حماة',
 inbox = {'runs': [{'id': '2026-11-30', 'tg_seen': 420, 'fb_seen': 900,
                    'tg': [{'id': 'Monthly_OK', 'proof': 3, 'via': 'موثّقة في تيليغرام'}, {'id': 'monthly_weak', 'proof': 1},
                           {'id': 'monthly_iraq', 'proof': 3}, {'id': 'known_chan', 'proof': 3}],
-                   'fb': [{'name': 'مديرية صحة حماة', 'url': 'https://www.facebook.com/hama.health'}]}]}
+                   'fb': [{'name': 'مديرية صحة حماة', 'url': 'https://www.facebook.com/hama.health'}],
+                   'note': 'فيسبوك: تعطّل فحص الصفحات (fb_search.py: AttributeError)'}]}
 (tmp / radar.INBOX).write_text(json.dumps(inbox, ensure_ascii=False), encoding='utf-8')
 n_tg = len(srcs['telegram'])
 radar.daily(tmp, state, srcs, T2, crt=crt, tg_lookup=tg_lookup, site_lookup=site_lookup)
@@ -176,6 +177,8 @@ check('inbox: a run is read once', len(srcs['telegram']) == before and R['inbox_
 FRI2 = datetime(2027, 1, 8, 9, 0, tzinfo=TZ)
 w = radar.weekly(state, srcs, tmp, cfg, FRI2)
 check('weekly: the monthly search line, then it is cleared', 'البحث الشهريّ داخل تيليغرام وفيسبوك' in w and 'تابع 1 صفحة' in w and 'monthly' not in R, w)
+check('weekly: a Facebook tool that broke during the monthly search is said on that line',
+      any('البحث الشهريّ داخل' in l and 'تعطّل فحص الصفحات (fb_search.py: AttributeError)' in l for l in w.split('\n')), w)
 w = radar.weekly(state, srcs, tmp, cfg, datetime(2027, 1, 15, 9, 0, tzinfo=TZ))
 check('weekly: a monthly search 40+ days late is flagged', 'لم يعمل منذ 2026-11-30' in w, w)
 w = radar.weekly(state, srcs, tmp, cfg, datetime(2026, 12, 25, 9, 0, tzinfo=TZ))

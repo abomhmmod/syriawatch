@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote, urlparse, parse_qs
 
 sys.path.insert(0, r"D:\Work\Bots\SocialWatch")
-import socialwatch as sw
+from sw import api as sw
 
 MODE, OUT = sys.argv[1], Path(sys.argv[2])
 QUERIES = ["الشركة العامة لكهرباء حماة", "كهرباء حماة", "مديرية التجارة الداخلية وحماية المستهلك حماة", "حماية المستهلك حماة", "نشرة أسعار حماة",

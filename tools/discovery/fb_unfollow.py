@@ -5,7 +5,7 @@ import json, random, re, sys
 from pathlib import Path
 
 sys.path.insert(0, r"D:\Work\Bots\SocialWatch")
-import socialwatch as sw
+from sw import api as sw
 
 OUT = Path(sys.argv[1])
 SLUGS = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))

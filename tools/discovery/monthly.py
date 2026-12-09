@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""البحث الشهريّ عن مصادر بوت سوريا داخل تيليغرام وفيسبوك، على هذا الحاسوب: بحثٌ بحسابين لا تصل إليهما GitHub
+"""البحث الشهريّ عن مصادر مراقب سوريا داخل تيليغرام وفيسبوك، على هذا الحاسوب: بحثٌ بحسابين لا تصل إليهما GitHub
 (جلسة MsgKeeper في تيليغرام، وحساب SocialWatch في فيسبوك). قرار صاحبه 2026-11-27: شهريًّا، تلقائيًّا متى كان الحاسوب يعمل،
 والواضح الرسميّ يُضاف بلا سؤال.
 
@@ -140,6 +140,22 @@ def fb(cmd_args, timeout=5400):
     return 2, 'lock busy'
 
 
+BROKEN = re.compile(r'\b(ModuleNotFoundError|ImportError|AttributeError|NameError|SyntaxError|TypeError|FileNotFoundError)\b')
+
+
+def tool_error(rc, out):
+    """اسم الخطأ إن انتهت أداةٌ بخطأ بايثون (آخر ما ذُكر في مخرجها)، وإلّا رمز خروجها. لا شيء من نصّ المخرج نفسه: ما يُعاد يُرفع إلى مستودعٍ عامّ."""
+    names = re.findall(r'^(\w+(?:\.\w+)*(?:Error|Exception))\b', out or '', re.M)
+    return names[-1].split('.')[-1] if names else f'رمز الخروج {rc}'
+
+
+def fb_failed(R, what, tool, rc, out):
+    """أداة فيسبوك لم تُتمّ عملها: يُكتب في السجلّ بمخرجها، ويُذكر في ملاحظات الجولة فيظهر في سطر البحث الشهريّ من رسالة الجمعة.
+    (كانت الأداة المعطّلة تمرّ صامتة: تُعاد أربع مرّات ثمّ تُحسب الدفعة تامّة، فتنتهي الجولة «بلا صفحات» ولا يعلم أحد.)"""
+    R['notes'].append(f'فيسبوك: {what} ({tool}: {tool_error(rc, out)})')
+    log(f'fb FAILED: {tool} rc={rc}: {(out or "").strip()[-600:]}')
+
+
 def slug_keys(slug):
     m = re.match(r'profile\.php\?id=(\d+)', slug)
     return {slug.lower(), m.group(1)} if m else {slug.lower()}
@@ -228,6 +244,9 @@ def stage_search(R, d, st):
                 return False
             if all(q in load(out, {}).get('search', {}) for q in ch):
                 break
+            if attempt == 3 or (rc != 0 and BROKEN.search(txt)):      # لم تتمّ بعد أربع محاولات، أو خطأٌ في الأداة نفسها لا تصلحه الإعادة
+                fb_failed(R, 'تعطّل البحث', 'fb_search.py', rc, txt)
+                return False
             log(f'fb search chunk {k + 1} incomplete (rc {rc}), retrying: {txt[-200:]}')
             time.sleep(120)
         log(f'fb search chunk {k + 1}/{len(chunks)} done')
@@ -315,6 +334,12 @@ def stage_pages(R, d, st):
                 return False
             if all(u in load(out, {}).get('pages', {}) for u in part):
                 break
+            if attempt == 3 or (rc != 0 and BROKEN.search(txt)):
+                fb_failed(R, 'تعطّل فحص الصفحات', 'fb_search.py', rc, txt)
+                for u in load(out, {}).get('pages', {}):          # ما زِير قبل التعطّل لا يُزار ثانيةً
+                    st['fb_visited'][u] = R['id']
+                return False
+            log(f'fb pages chunk {k // PAGE_CHUNK + 1} incomplete (rc {rc}), retrying: {txt[-200:]}')
             time.sleep(120)
     for u in load(out, {}).get('pages', {}):
         st['fb_visited'][u] = R['id']
@@ -355,6 +380,9 @@ def stage_follow(R, d, st):
         if stop:
             R['notes'].append('فيسبوك: توقّفت المتابعة (' + stop.replace('STOPPED: ', '') + ')')
             log('fb follow stopped: ' + stop)
+            break
+        if rc != 0 or not all(s in load(out, {}).get('pages', {}) for s in part):      # الأداة لم تكتب نتيجة ما طُلب منها
+            fb_failed(R, 'تعطّلت متابعة الصفحات', 'fb_follow.py', rc, txt)
             break
     res = load(out, {}).get('pages', {})
     R['fb'] = [{'name': (res[c['slug']].get('name') or c['name']).strip(), 'url': c['url']}
