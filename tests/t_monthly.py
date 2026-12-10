@@ -125,6 +125,46 @@ monthly.fb = followed
 monthly.stage_follow(R, d, {})
 check('follow: a tool that did its work leaves no note', R['notes'] == [] and [x['url'] for x in R['fb']] == ['https://www.facebook.com/s1'], (R['notes'], R.get('fb')))
 
+# ---------- صفحةٌ لم تُفتح (انقطاع الخطّ في وسط المتابعة): تُعاد وحدها، ولا تُحسب معالَجة (جولة 2026-12-10: خمسٌ ضاعت هكذا)
+def follow_tool(opens_on):
+    def tool(args, timeout=3600):
+        out, asked = Path(args[1]), json.loads(Path(args[2]).read_text(encoding='utf-8'))
+        calls.append(asked)
+        res = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {'pages': {}, 'notes': []}
+        for s in asked:
+            down = s == 's2' and len(calls) < opens_on
+            res['pages'][s] = {'status': 'error: Error' if down else 'followed', 'name': ''}
+        res['notes'].append('finished')
+        out.write_text(json.dumps(res, ensure_ascii=False), encoding='utf-8')
+        return 0, ''
+    return tool
+
+
+TWO = [{'slug': f's{i}', 'url': f'https://www.facebook.com/s{i}', 'name': f'مديرية {i}'} for i in (1, 2)]
+R, d = fresh('follow_retry')
+R['to_follow'] = TWO
+st = {'fb_visited': {c['url']: R['id'] for c in TWO}}
+monthly.fb = follow_tool(opens_on=2)
+monthly.stage_follow(R, d, st)
+check('follow: a page that did not open is tried again alone, and then counted', calls == [['s1', 's2'], ['s2']] and 120 in slept
+      and [x['name'] for x in R['fb']] == ['مديرية 1', 'مديرية 2'] and R['notes'] == [] and len(st['fb_visited']) == 2, (calls, slept, R.get('fb'), R['notes']))
+R, d = fresh('follow_lost')
+R['to_follow'] = TWO
+st = {'fb_visited': {c['url']: R['id'] for c in TWO}}
+monthly.fb = follow_tool(opens_on=99)
+monthly.stage_follow(R, d, st)
+check('follow: a page that never opens is tried three times, not claimed, said in the notes, and left to the next round',
+      calls == [['s1', 's2'], ['s2'], ['s2']] and [x['url'] for x in R['fb']] == ['https://www.facebook.com/s1']
+      and R['notes'] == ['1 صفحة رسميّة لم تُفتح للمتابعة (انقطاع)، تُعاد في الجولة القادمة'] and list(st['fb_visited']) == ['https://www.facebook.com/s1'],
+      (calls, R.get('fb'), R['notes'], st))
+monthly.stage_follow(R, d, st)
+check('follow: the note is written once when the stage runs again', len(R['notes']) == 1, R['notes'])
+real_sw, monthly.SW = monthly.SW, tmp
+(tmp / 'follow-done.json').write_text(json.dumps({'Done1': 'followed', 'old': 'unfollowed', 'nobtn': 'no button', 'Lost1': 'error: Error'}), encoding='utf-8')
+check('pages: a page whose follow ended in an error is a candidate again; every other verdict stays dealt with',
+      monthly.followed_before() == {'done1', 'old', 'nobtn'}, monthly.followed_before())
+monthly.SW = real_sw
+
 # ---------- ما يُرفع إلى المستودع العامّ: اسم الخطأ وحده، لا نصّ المخرج
 check('notes: the error is named, the output text never copied', monthly.tool_error(1, TRACE) == 'AttributeError'
       and monthly.tool_error(1, 'C:\\Users\\x\\secret.txt: boom') == 'رمز الخروج 1' and monthly.tool_error(0, '') == 'رمز الخروج 0')

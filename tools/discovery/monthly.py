@@ -12,7 +12,8 @@
             (3 موثّقة أو في وصفها gov.sy: تُضاف · 2 أعادت نشرها قناةٌ رسميّة: تُضاف غير موثّقة إن وصفت نفسها بالرسميّة · 1 مرجَّحة: تُعرض عليه برقم)
   search    fb_search.py deep: 120 عبارة في الشهر بالتناوب، دفعات 20 تحت قفل SocialWatch، وفحصٌ له بين كلّ دفعتين
   pages     fb_search.py pages: نشاط المرشّحين (fb_rank.rank مع الجهات الوطنيّة، ونطاق الرادار: لا ريف حماة ولا محافظةٌ أخرى ولا خاصّ ولا أجنبيّ)
-  follow    fb_follow.py: ما نشر في 45 يومًا وصنّفه فيسبوك جهةً حكوميّة واسمه اسم جهة؛ حتّى 40 في الشهر، دفعات 20
+  follow    fb_follow.py: ما نشر في 45 يومًا وصنّفه فيسبوك جهةً حكوميّة واسمه اسم جهة؛ حتّى 40 في الشهر، دفعات 20.
+            وما لم تُفتح صفحته (انقطاع الخطّ) يُعاد وحده مرّتين، فإن بقي عاد مرشّحًا في الجولة القادمة وذُكر في ملاحظاتها
   topic     sw_add_names.py: أسماؤها في تبويب «سوريا» في SocialWatch (بعد نسخةٍ احتياطيّة من إعداده)
   inbox     radar_inbox.json في المستودع ورفعه؛ يقرؤه الرادار في تشغيله اليوميّ ويذكر الجولة في رسالة الجمعة
 
@@ -288,6 +289,12 @@ def refresh_sources(d):
     return SOURCES
 
 
+def followed_before():
+    """ما عولج من قبل في سجلّ متابعة SocialWatch (follow-done.json). وما انتهى بخطأ (صفحةٌ لم تُفتح) ليس منه: يعود مرشّحًا،
+    كما يعيده SocialWatch نفسه في متابعته."""
+    return {k.lower() for k, v in load(SW / 'follow-done.json', {}).items() if not str(v).startswith('error')}
+
+
 def stage_pages(R, d, st):
     if 'fb_visited' not in st:                    # بذرة: ما زارته جولات 2026-11-23/24
         st['fb_visited'] = {u: '2026-11-23' for f in ('fb4_pages.json', 'fb7_pages.json', 'fb10_pages.json') for u in load(HERE / f, {}).get('pages', {})}
@@ -298,7 +305,7 @@ def stage_pages(R, d, st):
         for f in (HERE / 'fb12_unfollow.json', NEVER):
             for s in load(f, []):
                 never |= slug_keys(s)
-        done = {k.lower() for k in load(SW / 'follow-done.json', {})}
+        done = followed_before()
         cands, tg_names = [], on_telegram()
         for e in fb_rank.rank([str(d / 'search.json')], 500, national=True):
             slug = e['href'].replace('https://www.facebook.com/', '').strip('/')
@@ -346,6 +353,14 @@ def stage_pages(R, d, st):
     return True
 
 
+UNOPENED = 'لم تُفتح للمتابعة (انقطاع)، تُعاد في الجولة القادمة'
+
+
+def unopened(row):
+    """صفحةٌ كتبت لها fb_follow.py خطأً (لم تُفتح أو انقطع الخطّ عندها)، لا حكمًا من فيسبوك."""
+    return str((row or {}).get('status', '')).startswith('error')
+
+
 def stage_follow(R, d, st):
     if 'to_follow' not in R:
         rows = {r['url']: r for r in fb_pages_report.report(d / 'pages.json', 45)} if (d / 'pages.json').exists() else {}
@@ -373,10 +388,17 @@ def stage_follow(R, d, st):
             gap()
         first = False
         sf = d / f'slugs_{k // FOLLOW_CHUNK}.json'
-        save(sf, part)
-        rc, txt = fb(['fb_follow.py', out, sf], timeout=3600)
-        notes = load(out, {}).get('notes', [])
-        stop = next((n for n in reversed(notes) if n.startswith('STOPPED') or n == 'lock busy'), None)
+        todo = part
+        for attempt in range(3):                   # الخطّ ينقطع أحيانًا: ما لم تُفتح صفحته يُعاد وحده، مرّتين
+            save(sf, todo)
+            rc, txt = fb(['fb_follow.py', out, sf], timeout=3600)
+            notes = load(out, {}).get('notes', [])
+            stop = next((n for n in reversed(notes) if n.startswith('STOPPED') or n == 'lock busy'), None)
+            todo = [s for s in todo if unopened(load(out, {}).get('pages', {}).get(s))]
+            if stop or rc != 0 or not todo or attempt == 2:
+                break
+            log(f'fb follow: {len(todo)} pages did not open, trying them again')
+            time.sleep(120)
         if stop:
             R['notes'].append('فيسبوك: توقّفت المتابعة (' + stop.replace('STOPPED: ', '') + ')')
             log('fb follow stopped: ' + stop)
@@ -387,7 +409,13 @@ def stage_follow(R, d, st):
     res = load(out, {}).get('pages', {})
     R['fb'] = [{'name': (res[c['slug']].get('name') or c['name']).strip(), 'url': c['url']}
                for c in R['to_follow'] if res.get(c['slug'], {}).get('status') in ('followed', 'already')]
-    log(f'fb: {len(R["fb"])} followed')
+    lost = [c for c in R['to_follow'] if unopened(res.get(c['slug']))]
+    R['notes'] = [n for n in R['notes'] if not n.endswith(UNOPENED)]
+    if lost:
+        for c in lost:                                # ليست «مزارة»: تعود مرشّحةً في الجولة القادمة
+            st.get('fb_visited', {}).pop(c['url'], None)
+        R['notes'].append(f'{len(lost)} صفحة رسميّة {UNOPENED}')
+    log(f'fb: {len(R["fb"])} followed' + (f', {len(lost)} did not open' if lost else ''))
     return True
 
 

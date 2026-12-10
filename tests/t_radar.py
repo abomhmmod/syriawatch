@@ -30,7 +30,9 @@ check('host: sub-site of gov.sy reduced to the site', radar.base_of('portal.pma.
 check('field: statistics, transport, education', radar.field_of('الهيئة العامة للإحصاء') == 'إحصاء وبيانات'
       and radar.field_of('الهيئة العامة للطيران المدني') == 'نقل' and radar.field_of('المنصة التربوية السورية') == 'تعليم وجامعات')
 for t, want in (('مديرية تربية حلب', 'جهة محافظةٍ أخرى'), ('مجلس مدينة مصياف', 'ناحيةٌ من ريف حماة'), ('وزارة الداخلية العراقية', 'ليس سوريًّا'),
-                ('جامعة الشمال الخاصة', 'جهةٌ خاصّة'), ('جامعة دمشق', None), ('مديرية التربية في حماة', None), ('وزارة الاقتصاد - دمشق', None)):
+                ('جامعة الشمال الخاصة', 'جهةٌ خاصّة'), ('جامعة دمشق', None), ('مديرية التربية في حماة', None), ('وزارة الاقتصاد - دمشق', None),
+                ('الهيئة السيبرانية لإقليم الساحل السوري', 'جهة محافظةٍ أخرى'), ('المؤسسة العامة للنقل البحري في الساحل السوري', None),
+                ('هيئة التخطيط والإحصاء السورية', None)):
     check(f'scope: {t} → {want}', radar.scope(t) == want, radar.scope(t))
 check('junk: default pages, logins, bare host, coming soon',
       all(radar.junk(x, 'a.gov.sy') for x in ('Domain Default page', 'a.gov.sy', 'قريباً | مطار', 'Login', 'ITTC', ''))
