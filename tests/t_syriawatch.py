@@ -55,6 +55,20 @@ check('basket: one item a line, grouped, units, rises and falls first',
                             '⬆️ <b>ارتفع عن الشهر السابق</b>\n• رزّ: 120 ← <b>132</b> (+10.0%)', '⬇️ <b>انخفض</b>\n• سكّر: 110 ← <b>100</b> (-9.1%)',
                             'تشرين الثاني 2026', 'الأسعار كلّها · 4 مادّة')) and bt.index('ارتفع') < bt.index('<blockquote expandable>') < bt.index('حبوب') < bt.index('</blockquote>')
       and bt.count('<blockquote') == bt.count('</blockquote>') == 1, bt)
+check('wfp: more months on request', sorted(sb.parse_wfp(csv_lines, 'Hama', keep=6)) == ['2026-09-15', '2026-10-15', '2026-11-15'])
+rich = {'2026-10-15': {f'Food{i}': ['KG', 50.0 + i, 'cereals and tubers'] for i in range(10)}, '2026-11-15': {f'Food{i}': ['KG', 60.0 + i, 'cereals and tubers'] for i in range(10)}}
+lean = {d: {'Food0': ['KG', 99.0, 'cereals and tubers']} for d in ('2026-09-15', '2026-10-15', '2026-11-15')}      # الملفّ أُعيد نشره بلا معظم موادّه
+kept = sb.pick_months(rich, lean)
+check('wfp: a month republished thinner keeps what it had, and takes the new values', sorted(kept) == ['2026-10-15', '2026-11-15'] and len(kept['2026-11-15']) == 10
+      and kept['2026-11-15']['Food0'][1] == 99 and kept['2026-11-15']['Food9'][1] == 69 and len(rich['2026-11-15']) == 10 and rich['2026-11-15']['Food0'][1] == 60, kept)
+kept = sb.pick_months(rich, dict(lean, **{'2026-12-15': {'Food0': ['KG', 70.0, 'cereals and tubers']}}))
+check('wfp: a thin new month is not a basket', sorted(kept) == ['2026-10-15', '2026-11-15'], sorted(kept))
+kept = sb.pick_months(rich, {'2026-12-15': {f'Food{i}': ['KG', 70.0, 'cereals and tubers'] for i in range(9)}})
+check('wfp: a full new month is adopted', sorted(kept) == ['2026-11-15', '2026-12-15'], sorted(kept))
+check('wfp: nothing stored yet, thin months of the file skipped', sorted(sb.pick_months(None, dict(rich, **{'2026-12-15': lean['2026-11-15']}))) == ['2026-10-15', '2026-11-15'])
+bn = sb.basket_text({'months': rich, 'thin': '2026-12-15'}, cfg)
+check('basket: says so when the newest month is incomplete at the source', 'بيانات كانون الأوّل 2026 عند المصدر ناقصة' in bn and 'ناقصة' not in sb.basket_text({'months': rich, 'thin': ''}, cfg)
+      and 'ناقصة' not in sb.basket_text({'months': rich, 'thin': '2026-11-15'}, cfg), bn[-300:])
 many = {'2026-10-15': {f'Item{i}': ['KG', 100.0, 'non-food'] for i in range(9)}, '2026-11-15': {f'Item{i}': ['KG', 100.0 + 10 * (i + 1), 'non-food'] for i in range(9)}}
 bm = sb.basket_text({'months': many}, cfg)
 check('basket: at most six changes shown, the rest counted, biggest first', bm.count('←') == 6 and 'و3 أخرى في القائمة' in bm and bm.index('Item8: 100 ←') < bm.index('Item3: 100 ←'), bm[:600])
@@ -266,7 +280,7 @@ check('fourth failure: no repeat', [k for k, _, _ in sent] == ['edit'])
 cur['down'] = set()
 sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T13:05:00+03:00'; sb.run()
 check('source back: one recovery note', [k for k, _, _ in sent] == ['edit', 'send'] and sent[1][1].startswith('✅'))
-months2 = dict(months, **{'2026-12-15': {'Rice': ['KG', 140.0, 'cereals and tubers']}})
+months2 = dict(months, **{'2026-12-15': {'Rice': ['KG', 140.0, 'cereals and tubers'], 'Sugar': ['KG', 100.0, 'miscellaneous food']}})
 sb.src_wfp = lambda c, known='': {'stamp': 's2', 'months': {k: months2[k] for k in sorted(months2)[-2:]}}
 cur['d']['sytra']['fuel']['prices']['diesel_1'] = 170; cur['d']['sptoday']['fuel']['diesel'] = 170
 sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-03T07:30:00+03:00'; sb.run()

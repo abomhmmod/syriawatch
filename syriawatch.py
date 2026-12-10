@@ -276,8 +276,8 @@ def src_prayer(cfg):
 HDX = 'https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-syrian-arab-republic'
 
 
-def parse_wfp(lines, market):
-    """آخر شهرين لسوق المدينة من ملفّ برنامج الأغذية العالميّ: {التاريخ: {المادّة: [الوحدة، السعر، الفئة]}}."""
+def parse_wfp(lines, market, keep=2):
+    """آخر الأشهر لسوق المدينة من ملفّ برنامج الأغذية العالميّ: {التاريخ: {المادّة: [الوحدة، السعر، الفئة]}}."""
     by = {}
     for r in csv.DictReader(lines):
         if r.get('market') == market and r.get('currency') == 'SYP' and r.get('price'):
@@ -285,8 +285,23 @@ def parse_wfp(lines, market):
                 by.setdefault(r['date'], {})[r['commodity']] = [r['unit'], float(r['price']), r.get('category', '')]
             except ValueError:
                 pass
-    dates = sorted(by)[-2:]
+    dates = sorted(by)[-keep:]
     return {d: by[d] for d in dates}
+
+
+def pick_months(stored, fresh):
+    """آخر شهرين كاملين ممّا حُفظ وممّا في الملفّ.
+
+    الملفّ يُعاد نشره أحيانًا أنحف ممّا كان: في 2026-12-06 سقطت منه أسعار الغذاء من أيلول فصاعدًا في البلد كلّه وبقيت ثلاث موادّ
+    (مازوت وغاز وباقة نت)، فصارت السلّة ثلاثة أسطر. فالشهر المحفوظ يبقى على أغناه (الجديد يحدّث ما فيه ولا يحذف ما ليس فيه)،
+    والشهر الذي لم يبلغ نصف أغنى الأشهر ليس سلّة: لا يُعرض ولا يُعلن.
+    """
+    merged = {d: dict(v) for d, v in (stored or {}).items()}
+    for d, items in fresh.items():
+        merged.setdefault(d, {}).update(items)
+    top = max(len(v) for v in merged.values())
+    full = sorted(d for d, v in merged.items() if len(v) * 2 >= top)
+    return {d: merged[d] for d in full[-2:]}
 
 
 def src_wfp(cfg, known=''):
@@ -297,7 +312,7 @@ def src_wfp(cfg, known=''):
         return None
     url = next(r['url'] for r in res['resources'] if r['url'].endswith('.csv') and 'qc' not in r['name'].lower())
     with fetch(url, timeout=180, raw=True) as r:
-        months = parse_wfp(io.TextIOWrapper(r, encoding='utf-8', errors='replace'), cfg.get('wfp_market', 'Hama'))
+        months = parse_wfp(io.TextIOWrapper(r, encoding='utf-8', errors='replace'), cfg.get('wfp_market', 'Hama'), keep=6)
     if not months:
         raise RuntimeError('wfp: لا صفوف لسوق المدينة')
     return {'stamp': stamp, 'months': months}
@@ -621,6 +636,9 @@ def basket_text(basket, cfg):
     L.append(f'<blockquote expandable>📋 <b>الأسعار كلّها · {len(cur)} مادّة</b>\n<i>بالليرة الجديدة، وللكيلو ما لم تُذكر وحدة.</i>\n\n'
              + '\n\n'.join(groups) + '</blockquote>')
     L.append('<i>متوسّط ثلاثة باعة في سوق المدينة. المصدر: برنامج الأغذية العالميّ.</i>')
+    thin = basket.get('thin') or ''
+    if thin > dates[-1]:
+        L.append(f'<i>بيانات {MONTHS[int(thin[5:7]) - 1]} {thin[:4]} عند المصدر ناقصة (بلا أسعار الغذاء)، فهذه آخر سلّةٍ كاملة.</i>')
     return '\n\n'.join(L)
 
 
@@ -817,8 +835,10 @@ def run(dry=None, bulletin_now=False, basket_now=False):
         try:
             got = src_wfp(cfg, basket.get('stamp', ''))
             if got:
-                new_basket = bool(basket.get('months')) and max(got['months']) != max(basket['months'])
-                basket.update(got)
+                months = pick_months(basket.get('months'), got['months'])
+                new_basket = bool(basket.get('months')) and max(months) != max(basket['months'])
+                newest = max(got['months'])               # شهرٌ أحدث في الملفّ لم يُعدّ سلّة لنقصه
+                basket.update(stamp=got['stamp'], months=months, thin=newest if newest > max(months) else '')
             basket['checked'] = f'{t:%Y-%m-%d}'
             state['fail']['wfp'] = 0
         except Exception as ex:
