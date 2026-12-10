@@ -180,10 +180,10 @@ function folder_() {
   if (id) {
     try { if (JSON.parse(drive_('get', DRIVE + '/' + id + '?fields=id,trashed').getContentText()).trashed === false) return id; } catch (e) {}
   }
-  // الاسم القديم «SyriaBot-private» يبقى عمدًا: المجلّد القائم يُعرف بمعرّفه (PRIV_FOLDER) لا باسمه، وتغيير الاسم هنا لا يعيد
-  // تسمية القائم، ولا يُراد للبيانات الخاصّة مجلّدٌ ثانٍ.
+  // المجلّد القائم يُعرف بمعرّفه (PRIV_FOLDER) لا باسمه (كان اسمه «SyriaBot-private» حتّى 2026-12-10 وأُعيدت تسميته في Drive)؛
+  // والاسم هنا لما يُنشأ من جديد فقط، ولا يُراد للبيانات الخاصّة مجلّدٌ ثانٍ.
   var r = drive_('post', DRIVE, {contentType: 'application/json',
-    payload: JSON.stringify({name: 'SyriaBot-private', mimeType: 'application/vnd.google-apps.folder'})});
+    payload: JSON.stringify({name: 'SyriaWatch-private', mimeType: 'application/vnd.google-apps.folder'})});
   if (r.getResponseCode() !== 200) throw new Error('Drive: تعذّر إنشاء المجلّد (' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 120) + ')');
   id = JSON.parse(r.getContentText()).id;
   P.setProperty('PRIV_FOLDER', id);

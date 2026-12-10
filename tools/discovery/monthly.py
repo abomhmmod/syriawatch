@@ -13,7 +13,7 @@
   search    fb_search.py deep: 120 عبارة في الشهر بالتناوب، دفعات 20 تحت قفل SocialWatch، وفحصٌ له بين كلّ دفعتين
   pages     fb_search.py pages: نشاط المرشّحين (fb_rank.rank مع الجهات الوطنيّة، ونطاق الرادار: لا ريف حماة ولا محافظةٌ أخرى ولا خاصّ ولا أجنبيّ)
   follow    fb_follow.py: ما نشر في 45 يومًا وصنّفه فيسبوك جهةً حكوميّة واسمه اسم جهة؛ حتّى 40 في الشهر، دفعات 20
-  topic     sw_add_names.py: أسماؤها في موضوع «سوريا» في SocialWatch (بعد نسخةٍ احتياطيّة من إعداده)
+  topic     sw_add_names.py: أسماؤها في تبويب «سوريا» في SocialWatch (بعد نسخةٍ احتياطيّة من إعداده)
   inbox     radar_inbox.json في المستودع ورفعه؛ يقرؤه الرادار في تشغيله اليوميّ ويذكر الجولة في رسالة الجمعة
 
   pyw -3 monthly.py           (المهمّة المجدولة)
@@ -262,7 +262,7 @@ def core(name):
 
 
 def on_telegram():
-    """أسماء الجهات التي يقرأ البوت قناتها على تيليغرام: صفحتها الوطنيّة على فيسبوك تكرارٌ في موضوع «سوريا»."""
+    """أسماء الجهات التي يقرأ البوت قناتها على تيليغرام: صفحتها الوطنيّة على فيسبوك تكرارٌ في تبويب «سوريا»."""
     return {c for c in (core(s['name']) for s in load(SOURCES, {}).get('telegram', [])) if len(c) >= 8}
 
 
@@ -402,7 +402,7 @@ def stage_topic(R, d, st):
     rc, out = run([PY, HERE / 'sw_add_names.py', nf], timeout=120)
     log(f'topic names: rc={rc} {out.strip()[-200:]}')
     if rc != 0:
-        R['notes'].append('لم تُضف أسماء الصفحات إلى موضوع «سوريا» في SocialWatch')
+        R['notes'].append('لم تُضف أسماء الصفحات إلى تبويب «سوريا» في SocialWatch')
     return True
 
 
