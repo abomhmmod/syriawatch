@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 111.0,
      "24K": 123.5
     },
-    "usdt_usd": 0.99950878
+    "usdt_usd": 0.99951045
    }
   },
   "sptoday": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "date": "2026-12-09",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-07",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-10T07:45:44+00:00"
+    "generated_at": "2026-12-10T08:46:37+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "date": "2026-12-10",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
-    "now": 8.8,
+    "now": 9.0,
     "days": [
      {
       "date": "2026-12-10",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-10T10:45+03:00",
+   "at": "2026-12-10T11:46+03:00",
    "data": {
     "at": "2026-12-10 07:24:48",
     "g24": {
@@ -1102,7 +1102,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-10T10:45:39+03:00",
+ "last_run": "2026-12-10T11:46:30+03:00",
  "news": {
   "tg": {
    "bunatmoad": 553,
@@ -1118,10 +1118,10 @@
    "hamagov1": 25815,
    "homsgov1": 9041,
    "daraagov1": 10958,
-   "damascusgov1": 16935,
+   "damascusgov1": 16936,
    "deirezzorgov1": 16096,
-   "rdamascusgov1": 19235,
-   "tartusgov1": 26544,
+   "rdamascusgov1": 19241,
+   "tartusgov1": 26553,
    "homsculture": 965,
    "mhd_alskaf": 168,
    "moisyriaspox": 1129,
@@ -1139,7 +1139,7 @@
    "syrianlagov": 6959,
    "gsvsbshsn": 394,
    "mopwah": 2172,
-   "symofe": 11648,
+   "symofe": 11652,
    "symolaae": 15817,
    "symoigov": 71163,
    "symoeai": 8593,
@@ -1147,19 +1147,19 @@
    "symoheasr": 14207,
    "symoad": 10084,
    "syrsmoc": 5364,
-   "syrianmoi": 32048,
+   "syrianmoi": 32049,
    "syrmofa": 6601,
    "sysmoft": 2031,
    "symosaal": 9359,
    "syrmofh": 17634,
-   "syrmofe": 13149,
+   "syrmofe": 13150,
    "symoeadm": 10087,
    "syrmofj": 3951,
    "syrmoff": 10394,
    "syrsmot": 11910,
-   "alekhbariahsy": 244807,
-   "sana_gov": 195008,
-   "alsouriyatv": 13757,
+   "alekhbariahsy": 244811,
+   "sana_gov": 195013,
+   "alsouriyatv": 13759,
    "sypresidency": 2955,
    "sy_defense": 2302,
    "z_hama_z": 4336,
@@ -1175,14 +1175,14 @@
    "damascus122021": 4593,
    "syriapam": 9674,
    "syrianGASP": 298,
-   "SecSyria": 1086,
+   "SecSyria": 1091,
    "gdca_sy": 845,
-   "fedaa7": 101242,
+   "fedaa7": 101248,
    "mashf_alwatani_hama": 1855,
    "CivilAffairsSy": 580,
    "SyrianVirtualUniversity": 1282,
    "syriatel": 9426,
-   "syncftj": 1411,
+   "syncftj": 1413,
    "MasyafGov1": 3753,
    "alsuwria_lilhubub_hama": 198,
    "symocait": 8272,
@@ -1203,7 +1203,7 @@
    "kahraba_hama": 2111,
    "barid_hama": 108,
    "darbaltahrir": 32,
-   "spc_syr": 1835,
+   "spc_syr": 1843,
    "alnaql_hama": 505,
    "altejara_aldakhilia_hama": 2062,
    "qasr_adli_hama": 408,
@@ -1211,15 +1211,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2656856",
-    "https://sana.sy/?p=2656888",
-    "https://sana.sy/?p=2656890",
-    "https://sana.sy/?p=2656892",
-    "https://sana.sy/?p=2656875",
-    "https://sana.sy/?p=2656873",
-    "https://sana.sy/?p=2656879",
-    "https://sana.sy/?p=2656864",
-    "https://sana.sy/?p=2657005",
     "https://sana.sy/?p=2657030",
     "https://sana.sy/?p=2657047",
     "https://sana.sy/?p=2647092",
@@ -1810,7 +1801,16 @@
     "https://sana.sy/?p=2660814",
     "https://sana.sy/?p=2660793",
     "https://sana.sy/?p=2660776",
-    "https://sana.sy/?p=2660754"
+    "https://sana.sy/?p=2660754",
+    "https://sana.sy/?p=2660873",
+    "https://sana.sy/?p=2660844",
+    "https://sana.sy/?p=2660856",
+    "https://sana.sy/?p=2660824",
+    "https://sana.sy/?p=2660850",
+    "https://sana.sy/?p=2660847",
+    "https://sana.sy/?p=2660828",
+    "https://sana.sy/?p=2660827",
+    "https://sana.sy/?p=2660837"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2010,12 +2010,11 @@
     "https://fedaa.alwehda.gov.sy/?p=132910",
     "https://fedaa.alwehda.gov.sy/?p=132907",
     "https://fedaa.alwehda.gov.sy/?p=132923",
-    "https://fedaa.alwehda.gov.sy/?p=132920"
+    "https://fedaa.alwehda.gov.sy/?p=132920",
+    "https://fedaa.alwehda.gov.sy/?p=132930",
+    "https://fedaa.alwehda.gov.sy/?p=132926"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2490674",
-    "https://alwatan.sy/?p=2490671",
-    "https://alwatan.sy/?p=2490669",
     "https://alwatan.sy/?p=2490680",
     "https://alwatan.sy/?p=2490678",
     "https://alwatan.sy/?p=2490693",
@@ -2612,7 +2611,10 @@
     "https://alwatan.sy/?p=2492925",
     "https://alwatan.sy/?p=2492929",
     "https://alwatan.sy/?p=2492940",
-    "https://alwatan.sy/?p=2492933"
+    "https://alwatan.sy/?p=2492933",
+    "https://alwatan.sy/?p=2492952",
+    "https://alwatan.sy/?p=2492948",
+    "https://alwatan.sy/?p=2492944"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
@@ -3085,7 +3087,10 @@
     "https://alsouriya.tv/?p=19922",
     "https://alsouriya.tv/?p=19924",
     "https://alsouriya.tv/?p=19916",
-    "https://alsouriya.tv/?p=19933"
+    "https://alsouriya.tv/?p=19933",
+    "https://alsouriya.tv/?p=19947",
+    "https://alsouriya.tv/?p=19944",
+    "https://alsouriya.tv/?p=19936"
    ]
   },
   "fail": {},
@@ -3162,39 +3167,39 @@
  "extracted": {
   "gold21_sell": {
    "value": 16650.0,
-   "quote": "بلغ سعر غرام الذهب عيار 21 قيراطا 16,650 ليرة للمبيع، مقابل 16,350 ليرة للشراء.",
-   "id": "rss:alsouriya:5826d3d79f59",
-   "ts": 1796816994,
-   "day": "2026-12-09",
-   "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
-   "url": "https://alsouriya.tv/slight-drop-gold-prices-syrian-local-market-wednesday/"
+   "quote": "بلغ سعر غرام الذهب عيار 21 قيراطا 16650 ليرة سورية للمبيع، و16350 ليرة للشراء.",
+   "id": "rss:sana:4fa57d44ac01",
+   "ts": 1796888955,
+   "day": "2026-12-10",
+   "name": "سانا",
+   "url": "https://sana.sy/economy/syrian-economy/2660837/"
   },
   "gold21_buy": {
    "value": 16350.0,
    "quote": "بلغ سعر غرام الذهب عيار 21 قيراطا 16650 ليرة سورية للمبيع، و16350 ليرة للشراء.",
-   "id": "rss:sana:e7d04540ecc4",
-   "ts": 1796803184,
-   "day": "2026-12-09",
+   "id": "rss:sana:4fa57d44ac01",
+   "ts": 1796888955,
+   "day": "2026-12-10",
    "name": "سانا",
-   "url": "https://sana.sy/economy/syrian-economy/2659824/"
+   "url": "https://sana.sy/economy/syrian-economy/2660837/"
   },
   "gold18_sell": {
    "value": 14250.0,
-   "quote": "كما سجل غرام الذهب عيار 18 قيراطا 14,250 ليرة للمبيع، و13,950 ليرة للشراء.",
-   "id": "rss:alsouriya:5826d3d79f59",
-   "ts": 1796816994,
-   "day": "2026-12-09",
-   "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
-   "url": "https://alsouriya.tv/slight-drop-gold-prices-syrian-local-market-wednesday/"
+   "quote": "وسجل غرام الذهب عيار 18 قيراطا سعر 14250 ليرة سورية للمبيع، و13950 ليرة للشراء.",
+   "id": "rss:sana:4fa57d44ac01",
+   "ts": 1796888955,
+   "day": "2026-12-10",
+   "name": "سانا",
+   "url": "https://sana.sy/economy/syrian-economy/2660837/"
   },
   "gold18_buy": {
    "value": 13950.0,
-   "quote": "كما سجل غرام الذهب عيار 18 قيراطا 14,250 ليرة للمبيع، و13,950 ليرة للشراء.",
-   "id": "rss:alsouriya:5826d3d79f59",
-   "ts": 1796816994,
-   "day": "2026-12-09",
-   "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
-   "url": "https://alsouriya.tv/slight-drop-gold-prices-syrian-local-market-wednesday/"
+   "quote": "وسجل غرام الذهب عيار 18 قيراطا سعر 14250 ليرة سورية للمبيع، و13950 ليرة للشراء.",
+   "id": "rss:sana:4fa57d44ac01",
+   "ts": 1796888955,
+   "day": "2026-12-10",
+   "name": "سانا",
+   "url": "https://sana.sy/economy/syrian-economy/2660837/"
   },
   "diesel_heating": {
    "value": 115.0,
