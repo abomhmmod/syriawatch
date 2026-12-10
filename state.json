@@ -436,9 +436,119 @@
   "stamp": "[2011-04-15T00:00:00 TO 2026-11-15T23:59:59]|2026-12-06T09:21:46.594282",
   "months": {
    "2026-10-15": {
+    "Bread (bakery)": [
+     "1.1 KG",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Bread (shop)": [
+     "1.1 KG",
+     128.59,
+     "cereals and tubers"
+    ],
+    "Bulgur": [
+     "KG",
+     100.26,
+     "cereals and tubers"
+    ],
+    "Noodles (instant, indomie)": [
+     "Packet",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Pasta (spaghetti)": [
+     "KG",
+     129.1,
+     "cereals and tubers"
+    ],
+    "Potatoes": [
+     "KG",
+     80.13,
+     "cereals and tubers"
+    ],
+    "Rice": [
+     "KG",
+     131.92,
+     "cereals and tubers"
+    ],
+    "Wheat flour": [
+     "KG",
+     88.21,
+     "cereals and tubers"
+    ],
+    "Eggs": [
+     "30 pcs",
+     389.23,
+     "meat, fish and eggs"
+    ],
+    "Fish (tuna, canned)": [
+     "160 G",
+     162.31,
+     "meat, fish and eggs"
+    ],
+    "Livestock (sheep, two-year-old male)": [
+     "Head",
+     66974.36,
+     "meat, fish and eggs"
+    ],
+    "Meat (beef, minced)": [
+     "KG",
+     1814.1,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, legs)": [
+     "KG",
+     254.87,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, plucked)": [
+     "KG",
+     288.98,
+     "meat, fish and eggs"
+    ],
+    "Cheese": [
+     "KG",
+     328.71,
+     "milk and dairy"
+    ],
+    "Yogurt": [
+     "KG",
+     120.13,
+     "milk and dairy"
+    ],
+    "Salt (iodised)": [
+     "KG",
+     56.02,
+     "miscellaneous food"
+    ],
+    "Sugar": [
+     "KG",
+     107.82,
+     "miscellaneous food"
+    ],
+    "Bleach (chlorine)": [
+     "L",
+     103.33,
+     "non-food"
+    ],
+    "Diapers": [
+     "28 pcs",
+     361.54,
+     "non-food"
+    ],
+    "Dishwashing liquid": [
+     "900 ML",
+     243.85,
+     "non-food"
+    ],
     "Fuel (diesel)": [
      "L",
      175.0,
+     "non-food"
+    ],
+    "Fuel (diesel, transport, parallel market)": [
+     "L",
+     195.0,
      "non-food"
     ],
     "Fuel (gas)": [
@@ -446,16 +556,221 @@
      1800.0,
      "non-food"
     ],
+    "Fuel (gas, parallel market)": [
+     "25 KG",
+     2742.31,
+     "non-food"
+    ],
     "Internet bundle": [
      "1 GB",
      240.0,
      "non-food"
+    ],
+    "Multipurpose soap": [
+     "Bar",
+     33.33,
+     "non-food"
+    ],
+    "Sanitary pads": [
+     "10 pcs",
+     152.44,
+     "non-food"
+    ],
+    "Toothpaste": [
+     "100 ML",
+     156.67,
+     "non-food"
+    ],
+    "Wage (non-qualified labour)": [
+     "Day",
+     964.1,
+     "non-food"
+    ],
+    "Water (drinking)": [
+     "1.5 L",
+     54.49,
+     "non-food"
+    ],
+    "Oil": [
+     "L",
+     292.05,
+     "oil and fats"
+    ],
+    "Beans (white)": [
+     "KG",
+     210.0,
+     "pulses and nuts"
+    ],
+    "Chickpeas": [
+     "KG",
+     148.33,
+     "pulses and nuts"
+    ],
+    "Lentils": [
+     "KG",
+     153.71,
+     "pulses and nuts"
+    ],
+    "Apples": [
+     "KG",
+     93.33,
+     "vegetables and fruits"
+    ],
+    "Bananas": [
+     "KG",
+     148.21,
+     "vegetables and fruits"
+    ],
+    "Carrots": [
+     "KG",
+     73.46,
+     "vegetables and fruits"
+    ],
+    "Cucumbers": [
+     "KG",
+     61.54,
+     "vegetables and fruits"
+    ],
+    "Dates": [
+     "KG",
+     284.1,
+     "vegetables and fruits"
+    ],
+    "Eggplants": [
+     "KG",
+     39.23,
+     "vegetables and fruits"
+    ],
+    "Onions": [
+     "KG",
+     40.77,
+     "vegetables and fruits"
+    ],
+    "Parsley": [
+     "Packet",
+     11.79,
+     "vegetables and fruits"
+    ],
+    "Tomatoes": [
+     "KG",
+     30.0,
+     "vegetables and fruits"
     ]
    },
    "2026-11-15": {
+    "Bread (bakery)": [
+     "1.1 KG",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Bread (shop)": [
+     "1.1 KG",
+     125.0,
+     "cereals and tubers"
+    ],
+    "Bulgur": [
+     "KG",
+     96.67,
+     "cereals and tubers"
+    ],
+    "Noodles (instant, indomie)": [
+     "Packet",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Pasta (spaghetti)": [
+     "KG",
+     130.0,
+     "cereals and tubers"
+    ],
+    "Potatoes": [
+     "KG",
+     78.33,
+     "cereals and tubers"
+    ],
+    "Rice": [
+     "KG",
+     128.33,
+     "cereals and tubers"
+    ],
+    "Wheat flour": [
+     "KG",
+     90.0,
+     "cereals and tubers"
+    ],
+    "Eggs": [
+     "30 pcs",
+     376.67,
+     "meat, fish and eggs"
+    ],
+    "Fish (tuna, canned)": [
+     "160 G",
+     153.33,
+     "meat, fish and eggs"
+    ],
+    "Livestock (sheep, two-year-old male)": [
+     "Head",
+     66283.33,
+     "meat, fish and eggs"
+    ],
+    "Meat (beef, minced)": [
+     "KG",
+     1733.33,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, legs)": [
+     "KG",
+     256.67,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, plucked)": [
+     "KG",
+     280.0,
+     "meat, fish and eggs"
+    ],
+    "Cheese": [
+     "KG",
+     323.33,
+     "milk and dairy"
+    ],
+    "Yogurt": [
+     "KG",
+     118.33,
+     "milk and dairy"
+    ],
+    "Salt (iodised)": [
+     "KG",
+     53.33,
+     "miscellaneous food"
+    ],
+    "Sugar": [
+     "KG",
+     103.33,
+     "miscellaneous food"
+    ],
+    "Bleach (chlorine)": [
+     "L",
+     103.33,
+     "non-food"
+    ],
+    "Diapers": [
+     "28 pcs",
+     363.33,
+     "non-food"
+    ],
+    "Dishwashing liquid": [
+     "900 ML",
+     236.67,
+     "non-food"
+    ],
     "Fuel (diesel)": [
      "L",
      175.0,
+     "non-food"
+    ],
+    "Fuel (diesel, transport, parallel market)": [
+     "L",
+     195.0,
      "non-food"
     ],
     "Fuel (gas)": [
@@ -463,14 +778,110 @@
      1800.0,
      "non-food"
     ],
+    "Fuel (gas, parallel market)": [
+     "25 KG",
+     2500.0,
+     "non-food"
+    ],
     "Internet bundle": [
      "1 GB",
      240.0,
      "non-food"
+    ],
+    "Multipurpose soap": [
+     "Bar",
+     33.33,
+     "non-food"
+    ],
+    "Sanitary pads": [
+     "10 pcs",
+     141.67,
+     "non-food"
+    ],
+    "Toothpaste": [
+     "100 ML",
+     156.67,
+     "non-food"
+    ],
+    "Wage (non-qualified labour)": [
+     "Day",
+     1000.0,
+     "non-food"
+    ],
+    "Water (drinking)": [
+     "1.5 L",
+     50.0,
+     "non-food"
+    ],
+    "Oil": [
+     "L",
+     286.67,
+     "oil and fats"
+    ],
+    "Beans (white)": [
+     "KG",
+     210.0,
+     "pulses and nuts"
+    ],
+    "Chickpeas": [
+     "KG",
+     136.67,
+     "pulses and nuts"
+    ],
+    "Lentils": [
+     "KG",
+     148.33,
+     "pulses and nuts"
+    ],
+    "Apples": [
+     "KG",
+     93.33,
+     "vegetables and fruits"
+    ],
+    "Bananas": [
+     "KG",
+     150.0,
+     "vegetables and fruits"
+    ],
+    "Carrots": [
+     "KG",
+     83.33,
+     "vegetables and fruits"
+    ],
+    "Cucumbers": [
+     "KG",
+     75.0,
+     "vegetables and fruits"
+    ],
+    "Dates": [
+     "KG",
+     273.33,
+     "vegetables and fruits"
+    ],
+    "Eggplants": [
+     "KG",
+     38.33,
+     "vegetables and fruits"
+    ],
+    "Onions": [
+     "KG",
+     41.67,
+     "vegetables and fruits"
+    ],
+    "Parsley": [
+     "Packet",
+     10.0,
+     "vegetables and fruits"
+    ],
+    "Tomatoes": [
+     "KG",
+     30.0,
+     "vegetables and fruits"
     ]
    }
   },
-  "checked": "2026-12-09"
+  "checked": "2026-12-09",
+  "thin": ""
  },
  "board": {
   "id": 2
