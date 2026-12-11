@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
     "market": {
      "AED": {
@@ -157,14 +157,14 @@
      "14K": 68.0,
      "18K": 92.0,
      "21K": 107.5,
-     "22K": 107.0,
+     "22K": 108.0,
      "24K": 123.5
     },
-    "usdt_usd": 0.99907749
+    "usdt_usd": 0.99919224
    }
   },
   "sptoday": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
     "market": {
      "USD": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-10",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-11T03:58:19+00:00"
+    "generated_at": "2026-12-11T04:59:36+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
     "date": "2026-12-11",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -272,22 +272,22 @@
    }
   },
   "weather": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
-    "now": 5.0,
+    "now": 4.8,
     "days": [
      {
       "date": "2026-12-11",
-      "max": 10.6,
-      "min": 4.5,
-      "rain": 0.4,
+      "max": 10.5,
+      "min": 4.4,
+      "rain": 0.5,
       "prob": 43,
       "code": 61
      },
      {
       "date": "2026-12-12",
-      "max": 11.8,
-      "min": 4.6,
+      "max": 12.2,
+      "min": 5.3,
       "rain": 0.0,
       "prob": 5,
       "code": 45
@@ -296,7 +296,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-11T06:58+03:00",
+   "at": "2026-12-11T07:59+03:00",
    "data": {
     "at": "2026-12-10 07:24:48",
     "g24": {
@@ -369,14 +369,14 @@
       "sell_old": 46.0
      }
     },
-    "ounce": 3649.860107
+    "ounce": 3650.050049
    }
   }
  },
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 9,
+  "cbs": 10,
   "sytra": 0,
   "weather": 0,
   "prayer": 0,
@@ -874,13 +874,13 @@
     ]
    }
   },
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "thin": ""
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-10",
+ "bulletin": "2026-12-11",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -1108,7 +1108,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-11T06:58:00+03:00",
+ "last_run": "2026-12-11T07:59:17+03:00",
  "news": {
   "tg": {
    "bunatmoad": 554,
@@ -1163,7 +1163,7 @@
    "syrmofj": 3964,
    "syrmoff": 10399,
    "syrsmot": 11916,
-   "alekhbariahsy": 244929,
+   "alekhbariahsy": 244931,
    "sana_gov": 195119,
    "alsouriyatv": 13813,
    "sypresidency": 2955,
@@ -1217,7 +1217,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2658114",
     "https://sana.sy/?p=2658171",
     "https://sana.sy/?p=2658170",
     "https://sana.sy/?p=2658179",
@@ -1816,7 +1815,8 @@
     "https://sana.sy/?p=2661847",
     "https://sana.sy/?p=2661859",
     "https://sana.sy/?p=2661867",
-    "https://sana.sy/?p=2661863"
+    "https://sana.sy/?p=2661863",
+    "https://sana.sy/?p=2661874"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3209,7 +3209,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7000.0,
   "platinum_buy": 6500.0,
-  "ounce_usd": 3649.860107
+  "ounce_usd": 3650.050049
  },
  "extract": {
   "queue": [],
@@ -3262,7 +3262,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-10",
+ "directory_day": "2026-12-11",
  "radar": {
   "pending": {
    "3": {
@@ -3275,7 +3275,7 @@
     "via": "ذكره خبرٌ من صحيفة الفداء (حماة)",
     "via_url": "https://t.me/fedaa7/100142",
     "desc": "",
-    "shown": 1
+    "shown": 2
    },
    "4": {
     "key": "site:syriacelebrate.com",
@@ -3287,7 +3287,7 @@
     "via": "ذكره خبرٌ من غرفة صناعة حماة",
     "via_url": "https://t.me/HamaChamberOfIndustry/2139",
     "desc": "",
-    "shown": 1
+    "shown": 2
    },
    "5": {
     "key": "tg:syriannationalday",
@@ -3299,7 +3299,7 @@
     "via": "ذكرته صحيفة الفداء (حماة)",
     "via_url": "https://t.me/fedaa7/100162",
     "desc": "الحساب الرسمي لليوم الوطني السوري | عيد التحرير ٨ كانون الأول نحفظ ذاكرة الثورة، نحتفي بالنصر، ونبني معاً وطناً لجميع السوريين. syriannationalday.sy",
-    "shown": 1
+    "shown": 2
    },
    "7": {
     "key": "site:darb-altahrir.org",
@@ -3311,7 +3311,7 @@
     "via": "ذكره خبرٌ من محافظة حمص",
     "via_url": "https://t.me/homsgov1/8962",
     "desc": "",
-    "shown": 1
+    "shown": 2
    },
    "8": {
     "key": "site:move-syria.org",
@@ -3323,7 +3323,7 @@
     "via": "ذكره خبرٌ من وزارة النقل",
     "via_url": "https://t.me/syrsmot/11880",
     "desc": "",
-    "shown": 1
+    "shown": 2
    },
    "9": {
     "key": "site:pdftolink.app",
@@ -3335,7 +3335,7 @@
     "via": "ذكره خبرٌ من غرفة صناعة حماة",
     "via_url": "https://t.me/HamaChamberOfIndustry/2150",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "10": {
     "key": "site:rawdaeye.pythonanywhere.com",
@@ -3347,7 +3347,7 @@
     "via": "ذكره خبرٌ من سانا",
     "via_url": "https://sana.sy/health/2656459/",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "11": {
     "key": "site:national-day.momc.sy",
@@ -3359,7 +3359,7 @@
     "via": "ذكره خبرٌ من وزارة الإعلام",
     "via_url": "https://t.me/symoigov/71148",
     "desc": "",
-    "shown": 0
+    "shown": 1
    },
    "12": {
     "key": "site:syriaexport.net",
@@ -3371,44 +3371,34 @@
     "via": "ذكره خبرٌ من غرفة صناعة حماة",
     "via_url": "https://t.me/HamaChamberOfIndustry/2156",
     "desc": "",
-    "shown": 0
+    "shown": 1
+   },
+   "13": {
+    "key": "tg:almftshea",
+    "kind": "tg",
+    "value": "almftshea",
+    "name": "المديرية العامة للتفتيش العسكري",
+    "field": "ثقافة وإعلام وسياحة",
+    "link": "https://t.me/almftshea",
+    "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
+    "via_url": "https://t.me/almftshea",
+    "desc": "المنصة الإعلامية الرسمية للمديرية العامة للتفتيش العسكري - هيئة الحشد الشعبي قناة تعنى بتوثيق ونشر أخبار ونشاطات المديرية.",
+    "shown": 1
+   },
+   "14": {
+    "key": "tg:geologyteam",
+    "kind": "tg",
+    "value": "geologyteam",
+    "name": "المؤسسة العامة للجيولوجيا والثروة المعدنية",
+    "field": "أخرى",
+    "link": "https://t.me/geologyteam",
+    "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
+    "via_url": "https://t.me/geologyteam",
+    "desc": "القناة الرسمية للمؤسسة العامة للجيولوجيا والثروة المعدنية على تلغرام",
+    "shown": 1
    }
   },
   "later": {
-   "auh.edu.sy": "2026-11-27",
-   "borders.gov.sy": "2026-11-27",
-   "civilaffair-moi.gov.sy": "2026-11-27",
-   "damasopera.gov.sy": "2026-11-27",
-   "dars-training.edu.sy": "2026-11-27",
-   "esh.gov.sy": "2026-11-27",
-   "gaf.gov.sy": "2026-11-27",
-   "gdp.gov.sy": "2026-11-27",
-   "hiast.edu.sy": "2026-11-27",
-   "hji.gov.sy": "2026-11-27",
-   "homscitycouncil.gov.sy": "2026-11-27",
-   "idlib.gov.sy": "2026-11-27",
-   "investhoms.gov.sy": "2026-11-27",
-   "ittc-uoa.edu.sy": "2026-11-27",
-   "moedm.gov.sy": "2026-11-27",
-   "mofsyr.gov.sy": "2026-11-27",
-   "moi-mis.gov.sy": "2026-11-27",
-   "moi-nc.gov.sy": "2026-11-27",
-   "moid.gov.sy": "2026-11-27",
-   "mola.gov.sy": "2026-11-27",
-   "mopmr.gov.sy": "2026-11-27",
-   "pm.gov.sy": "2026-11-27",
-   "pministry.gov.sy": "2026-11-27",
-   "qamishliairport.gov.sy": "2026-11-27",
-   "rd.gov.sy": "2026-11-27",
-   "sana.gov.sy": "2026-11-27",
-   "sem.edu.sy": "2026-11-27",
-   "skills.gov.sy": "2026-11-27",
-   "sytra.gov.sy": "2026-11-27",
-   "tartousindust.gov.sy": "2026-11-27",
-   "telecom.gov.sy": "2026-11-27",
-   "xmpp.gov.sy": "2026-11-27",
-   "yqu.edu.sy": "2026-11-27",
-   "ziu.edu.sy": "2026-11-27",
    "children-hospital.edu.sy": "2026-11-30",
    "hadi-alkrde.edu.sy": "2026-11-30",
    "tishreen.edu.sy": "2026-11-30",
@@ -3417,10 +3407,11 @@
    "mohe.gov.sy-ar-media-center-details-825‏": "2026-12-03",
    "ee.kobo.spc.sy": "2026-12-04",
    "dropbox.com": "2026-12-05",
-   "mohe-admission.syriantec.com": "2026-12-07"
+   "mohe-admission.syriantec.com": "2026-12-07",
+   "digil.ink": "2026-12-11"
   },
   "bodies": [],
-  "news_ts": 1796876116,
+  "news_ts": 1796965118,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4071,6 +4062,7 @@
    "entity:mustafa-saem-al-dahr",
    "entity:mustafa-zakia",
    "entity:muzna-mamdouh-al-atrash",
+   "entity:nada-aswad",
    "entity:nahla-osman",
    "entity:naits",
    "entity:nasr-al-khalaf",
@@ -4532,32 +4524,7 @@
    "site:zman-alosl-6de70265",
    "site:zyton-adab3a74"
   ],
-  "added": [
-   {
-    "name": "المديرية العامة للنقل في حماة",
-    "field": "نقل",
-    "link": "https://t.me/alnaql_hama",
-    "via": "بموافقتك",
-    "day": "2026-12-04",
-    "what": "قناة تيليغرام"
-   },
-   {
-    "name": "موقع قناة السورية الرسمي الذي يقدم محتوى اعلامي وطني جامع",
-    "field": "تعليم وجامعات",
-    "link": "https://alsouriya.tv/",
-    "via": "بموافقتك",
-    "day": "2026-12-04",
-    "what": "موقع"
-   },
-   {
-    "name": "دليل العروض المقبولة | اتحاد غرف التجارة السورية",
-    "field": "اتّصالات ودليل",
-    "link": "https://fscc-liberation-day.vercel.app/",
-    "via": "بموافقتك",
-    "day": "2026-12-04",
-    "what": "موقع"
-   }
-  ],
+  "added": [],
   "needs_reader": [],
   "seen_hosts": [
    "14.digital",
@@ -5139,6 +5106,7 @@
    "alekhbariahsy",
    "aleppogov1",
    "almawarid_almayiya_hama",
+   "almftshea",
    "alnaql_hama",
    "alriyada_hama",
    "alsiyaha_hama",
@@ -5162,6 +5130,7 @@
    "free_daraa_city",
    "gdca_sy",
    "generalcommissionfortaxesandfees",
+   "geologyteam",
    "gsvsbshsn",
    "haamamd",
    "hamachamber",
@@ -5249,12 +5218,13 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-10",
-  "week": "2026-W49",
-  "monthly_last": "2026-11-27",
+  "day": "2026-12-11",
+  "week": "2026-W50",
+  "monthly_last": "2026-12-10",
   "inbox_done": [
-   "2026-11-27"
+   "2026-11-27",
+   "2026-12-10"
   ],
-  "next_num": 13
+  "next_num": 15
  }
 }
