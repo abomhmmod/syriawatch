@@ -787,6 +787,15 @@
    "hama": true,
    "radar": "2026-12-04",
    "unverified": true
+  },
+  {
+   "id": "geologyteam",
+   "name": "المؤسسة العامة للجيولوجيا والثروة المعدنية",
+   "kind": "جهة رسميّة",
+   "tier": 1,
+   "hama": false,
+   "radar": "2026-12-11",
+   "unverified": true
   }
  ],
  "rss": [

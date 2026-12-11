@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-11T08:46+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
     "market": {
      "AED": {
@@ -154,17 +154,17 @@
      "USD": 134.5
     },
     "gold_usd": {
-     "14K": 68.0,
+     "14K": 69.0,
      "18K": 92.0,
      "21K": 107.5,
      "22K": 108.0,
      "24K": 123.5
     },
-    "usdt_usd": 0.9991936
+    "usdt_usd": 0.9991447
    }
   },
   "sptoday": {
-   "at": "2026-12-11T08:46+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
     "market": {
      "USD": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-11T08:47+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-10",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-11T05:47:12+00:00"
+    "generated_at": "2026-12-11T06:48:29+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-11T08:47+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
     "date": "2026-12-11",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -266,19 +266,19 @@
     "Fajr": "06:00",
     "Sunrise": "07:31",
     "Dhuhr": "12:26",
-    "Asr": "15:03",
+    "Asr": "15:04",
     "Maghrib": "17:26",
     "Isha": "18:52"
    }
   },
   "weather": {
-   "at": "2026-12-11T08:47+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
-    "now": 5.1,
+    "now": 5.8,
     "days": [
      {
       "date": "2026-12-11",
-      "max": 10.5,
+      "max": 10.7,
       "min": 4.4,
       "rain": 0.5,
       "prob": 43,
@@ -287,7 +287,7 @@
      {
       "date": "2026-12-12",
       "max": 12.2,
-      "min": 5.3,
+      "min": 5.6,
       "rain": 0.0,
       "prob": 5,
       "code": 45
@@ -296,7 +296,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-11T08:47+03:00",
+   "at": "2026-12-11T09:48+03:00",
    "data": {
     "at": "2026-12-10 07:24:48",
     "g24": {
@@ -369,14 +369,14 @@
       "sell_old": 46.0
      }
     },
-    "ounce": 3653.840088
+    "ounce": 3652.040039
    }
   }
  },
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 11,
+  "cbs": 12,
   "sytra": 0,
   "weather": 0,
   "prayer": 0,
@@ -1108,7 +1108,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-11T08:46:53+03:00",
+ "last_run": "2026-12-11T09:48:10+03:00",
  "news": {
   "tg": {
    "bunatmoad": 554,
@@ -1163,9 +1163,9 @@
    "syrmofj": 3964,
    "syrmoff": 10399,
    "syrsmot": 11916,
-   "alekhbariahsy": 244931,
-   "sana_gov": 195119,
-   "alsouriyatv": 13813,
+   "alekhbariahsy": 244933,
+   "sana_gov": 195122,
+   "alsouriyatv": 13814,
    "sypresidency": 2955,
    "sy_defense": 2304,
    "z_hama_z": 4336,
@@ -1183,7 +1183,7 @@
    "syrianGASP": 299,
    "SecSyria": 1096,
    "gdca_sy": 845,
-   "fedaa7": 101321,
+   "fedaa7": 101323,
    "mashf_alwatani_hama": 1855,
    "CivilAffairsSy": 580,
    "SyrianVirtualUniversity": 1283,
@@ -1217,12 +1217,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2658330",
-    "https://sana.sy/?p=2658299",
-    "https://sana.sy/?p=2658315",
-    "https://sana.sy/?p=2658314",
-    "https://sana.sy/?p=2658282",
-    "https://sana.sy/?p=2658255",
     "https://sana.sy/?p=2658264",
     "https://sana.sy/?p=2658261",
     "https://sana.sy/?p=2658263",
@@ -1816,7 +1810,13 @@
     "https://sana.sy/?p=2661887",
     "https://sana.sy/?p=2661884",
     "https://sana.sy/?p=2661880",
-    "https://sana.sy/?p=2661877"
+    "https://sana.sy/?p=2661877",
+    "https://sana.sy/?p=2661911",
+    "https://sana.sy/?p=2661915",
+    "https://sana.sy/?p=2661908",
+    "https://sana.sy/?p=2661905",
+    "https://sana.sy/?p=2661897",
+    "https://sana.sy/?p=2661896"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3209,7 +3209,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7000.0,
   "platinum_buy": 6500.0,
-  "ounce_usd": 3653.840088
+  "ounce_usd": 3652.040039
  },
  "extract": {
   "queue": [],
@@ -3301,30 +3301,6 @@
     "desc": "الحساب الرسمي لليوم الوطني السوري | عيد التحرير ٨ كانون الأول نحفظ ذاكرة الثورة، نحتفي بالنصر، ونبني معاً وطناً لجميع السوريين. syriannationalday.sy",
     "shown": 2
    },
-   "7": {
-    "key": "site:darb-altahrir.org",
-    "kind": "site",
-    "value": "darb-altahrir.org",
-    "name": "مسير درب التحرير ٢٠٢٦ | اليوم الوطني السوري — الذكرى الثانية لتحرير سوريا",
-    "field": "أخرى",
-    "link": "https://darb-altahrir.org/",
-    "via": "ذكره خبرٌ من محافظة حمص",
-    "via_url": "https://t.me/homsgov1/8962",
-    "desc": "",
-    "shown": 2
-   },
-   "8": {
-    "key": "site:move-syria.org",
-    "kind": "site",
-    "value": "move-syria.org",
-    "name": "MOVE | منتدى ريادة الأعمال في رقميات النقل",
-    "field": "اتّصالات ودليل",
-    "link": "https://move-syria.org/",
-    "via": "ذكره خبرٌ من وزارة النقل",
-    "via_url": "https://t.me/syrsmot/11880",
-    "desc": "",
-    "shown": 2
-   },
    "9": {
     "key": "site:pdftolink.app",
     "kind": "site",
@@ -3361,18 +3337,6 @@
     "desc": "",
     "shown": 1
    },
-   "12": {
-    "key": "site:syriaexport.net",
-    "kind": "site",
-    "value": "syriaexport.net",
-    "name": "Syria Export | معرض المنتجات السورية - أربيل 2027",
-    "field": "نقل",
-    "link": "https://www.syriaexport.net/",
-    "via": "ذكره خبرٌ من غرفة صناعة حماة",
-    "via_url": "https://t.me/HamaChamberOfIndustry/2156",
-    "desc": "",
-    "shown": 1
-   },
    "13": {
     "key": "tg:almftshea",
     "kind": "tg",
@@ -3383,18 +3347,6 @@
     "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
     "via_url": "https://t.me/almftshea",
     "desc": "المنصة الإعلامية الرسمية للمديرية العامة للتفتيش العسكري - هيئة الحشد الشعبي قناة تعنى بتوثيق ونشر أخبار ونشاطات المديرية.",
-    "shown": 1
-   },
-   "14": {
-    "key": "tg:geologyteam",
-    "kind": "tg",
-    "value": "geologyteam",
-    "name": "المؤسسة العامة للجيولوجيا والثروة المعدنية",
-    "field": "أخرى",
-    "link": "https://t.me/geologyteam",
-    "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
-    "via_url": "https://t.me/geologyteam",
-    "desc": "القناة الرسمية للمؤسسة العامة للجيولوجيا والثروة المعدنية على تلغرام",
     "shown": 1
    }
   },
@@ -4524,7 +4476,40 @@
    "site:zman-alosl-6de70265",
    "site:zyton-adab3a74"
   ],
-  "added": [],
+  "added": [
+   {
+    "name": "MOVE | منتدى ريادة الأعمال في رقميات النقل",
+    "field": "اتّصالات ودليل",
+    "link": "https://move-syria.org/",
+    "via": "بموافقتك",
+    "day": "2026-12-11",
+    "what": "موقع"
+   },
+   {
+    "name": "Syria Export | معرض المنتجات السورية - أربيل 2027",
+    "field": "نقل",
+    "link": "https://www.syriaexport.net/",
+    "via": "بموافقتك",
+    "day": "2026-12-11",
+    "what": "موقع"
+   },
+   {
+    "name": "مسير درب التحرير ٢٠٢٦ | اليوم الوطني السوري — الذكرى الثانية لتحرير سوريا",
+    "field": "أخرى",
+    "link": "https://darb-altahrir.org/",
+    "via": "بموافقتك",
+    "day": "2026-12-11",
+    "what": "موقع"
+   },
+   {
+    "name": "المؤسسة العامة للجيولوجيا والثروة المعدنية",
+    "field": "أخرى",
+    "link": "https://t.me/geologyteam",
+    "via": "بموافقتك",
+    "day": "2026-12-11",
+    "what": "قناة تيليغرام"
+   }
+  ],
   "needs_reader": [],
   "seen_hosts": [
    "14.digital",
