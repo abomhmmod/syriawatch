@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 110.0,
      "24K": 122.0
     },
-    "usdt_usd": 0.99931165
+    "usdt_usd": 0.99927011
    }
   },
   "sptoday": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "date": "2026-12-10",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-10",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-13T19:24:37+00:00"
+    "generated_at": "2026-12-13T20:25:33+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "date": "2026-12-13",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
-    "now": 7.1,
+    "now": 6.9,
     "days": [
      {
       "date": "2026-12-13",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-13T22:24+03:00",
+   "at": "2026-12-13T23:25+03:00",
    "data": {
     "at": "2026-12-13 07:37:25",
     "g24": {
@@ -1138,14 +1138,14 @@
   }
  },
  "started": true,
- "last_run": "2026-12-13T22:24:32+03:00",
+ "last_run": "2026-12-13T23:25:29+03:00",
  "news": {
   "tg": {
-   "bunatmoad": 559,
+   "bunatmoad": 566,
    "hamaendowments": 2287,
    "syrararmy": 734,
    "idlibgov1": 34586,
-   "hasakahmd": 17350,
+   "hasakahmd": 17356,
    "raqqaagov1": 3788,
    "sweidagov1": 13114,
    "quneitragov1": 6313,
@@ -1157,45 +1157,45 @@
    "damascusgov1": 16975,
    "deirezzorgov1": 16149,
    "rdamascusgov1": 19308,
-   "tartusgov1": 26594,
+   "tartusgov1": 26605,
    "homsculture": 974,
    "mhd_alskaf": 168,
    "moisyriaspox": 1131,
    "qtdmoisy": 1107,
    "dedmoisy": 890,
    "symoiitacp": 825,
-   "syrianairlinesgo": 526,
+   "syrianairlinesgo": 527,
    "syhioc": 78,
-   "syrgaca": 4382,
+   "syrgaca": 4383,
    "syrgabc": 5915,
    "sycofcai": 2271,
    "ecleansy": 9997,
-   "hamahelth": 8176,
+   "hamahelth": 8182,
    "sycbos": 5796,
    "syrianlagov": 6962,
    "gsvsbshsn": 395,
-   "mopwah": 2189,
+   "mopwah": 2191,
    "symofe": 11692,
    "symolaae": 15842,
    "symoigov": 71166,
    "symoeai": 8602,
    "syrmoegov": 2412,
-   "symoheasr": 14283,
+   "symoheasr": 14290,
    "symoad": 10094,
-   "syrsmoc": 5442,
+   "syrsmoc": 5452,
    "syrianmoi": 32071,
    "syrmofa": 6619,
    "sysmoft": 2031,
    "symosaal": 9376,
-   "syrmofh": 17663,
-   "syrmofe": 13264,
+   "syrmofh": 17664,
+   "syrmofe": 13282,
    "symoeadm": 10100,
    "syrmofj": 3967,
    "syrmoff": 10400,
-   "syrsmot": 11939,
-   "alekhbariahsy": 245271,
-   "sana_gov": 195417,
-   "alsouriyatv": 13968,
+   "syrsmot": 11940,
+   "alekhbariahsy": 245284,
+   "sana_gov": 195428,
+   "alsouriyatv": 13969,
    "sypresidency": 2962,
    "sy_defense": 2305,
    "z_hama_z": 4336,
@@ -1203,7 +1203,7 @@
    "HamaEmergency": 1227,
    "alriyada_hama": 206,
    "makhabiz_hama": 172,
-   "HamaUniversity2014": 1374,
+   "HamaUniversity2014": 1377,
    "hamah_medical_association": 2237,
    "HamaChamberOfIndustry": 2164,
    "jewelers2021": 1916,
@@ -1213,7 +1213,7 @@
    "syrianGASP": 301,
    "SecSyria": 1104,
    "gdca_sy": 849,
-   "fedaa7": 101495,
+   "fedaa7": 101506,
    "mashf_alwatani_hama": 1863,
    "CivilAffairsSy": 580,
    "SyrianVirtualUniversity": 1285,
@@ -1225,7 +1225,7 @@
    "syria_hajj": 3763,
    "HamaEngineersSyndicate": 561,
    "sycaffc": 628,
-   "syrianmofaex1": 4212,
+   "syrianmofaex1": 4217,
    "altarbia_hama": 2151,
    "generalcommissionfortaxesandfees": 372,
    "alsiyaha_hama": 735,
@@ -1248,13 +1248,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2660850",
-    "https://sana.sy/?p=2660847",
-    "https://sana.sy/?p=2660828",
-    "https://sana.sy/?p=2660827",
-    "https://sana.sy/?p=2660837",
-    "https://sana.sy/?p=2660914",
-    "https://sana.sy/?p=2660915",
     "https://sana.sy/?p=2660882",
     "https://sana.sy/?p=2660902",
     "https://sana.sy/?p=2660894",
@@ -1847,7 +1840,14 @@
     "https://sana.sy/?p=2664044",
     "https://sana.sy/?p=2664029",
     "https://sana.sy/?p=2664034",
-    "https://sana.sy/?p=2664020"
+    "https://sana.sy/?p=2664020",
+    "https://sana.sy/?p=2664104",
+    "https://sana.sy/?p=2664097",
+    "https://sana.sy/?p=2664092",
+    "https://sana.sy/?p=2664081",
+    "https://sana.sy/?p=2664093",
+    "https://sana.sy/?p=2664085",
+    "https://sana.sy/?p=2664082"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2070,9 +2070,6 @@
     "https://fedaa.alwehda.gov.sy/?p=133021"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2491171",
-    "https://alwatan.sy/?p=2491175",
-    "https://alwatan.sy/?p=2491173",
     "https://alwatan.sy/?p=2491216",
     "https://alwatan.sy/?p=2491212",
     "https://alwatan.sy/?p=2491208",
@@ -2669,7 +2666,10 @@
     "https://alwatan.sy/?p=2493474",
     "https://alwatan.sy/?p=2493504",
     "https://alwatan.sy/?p=2493499",
-    "https://alwatan.sy/?p=2493491"
+    "https://alwatan.sy/?p=2493491",
+    "https://alwatan.sy/?p=2493512",
+    "https://alwatan.sy/?p=2493509",
+    "https://alwatan.sy/?p=2493507"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
@@ -3090,7 +3090,9 @@
     "https://www.enabbaladi.net/?p=838099",
     "https://www.enabbaladi.net/?p=838077",
     "https://www.enabbaladi.net/?p=837717",
-    "https://www.enabbaladi.net/?p=838108"
+    "https://www.enabbaladi.net/?p=838108",
+    "https://www.enabbaladi.net/?p=838121",
+    "https://www.enabbaladi.net/?p=838115"
    ],
    "alsouriya": [
     "https://alsouriya.tv/?p=19410",
