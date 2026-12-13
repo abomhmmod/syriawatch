@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-13T19:21+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 110.0,
      "24K": 122.0
     },
-    "usdt_usd": 0.99960081
+    "usdt_usd": 0.99948213
    }
   },
   "sptoday": {
-   "at": "2026-12-13T19:21+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-13T19:21+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "date": "2026-12-10",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-13T19:21+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-10",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-13T16:21:57+00:00"
+    "generated_at": "2026-12-13T17:22:51+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-13T19:22+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "date": "2026-12-13",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,13 +278,13 @@
    }
   },
   "weather": {
-   "at": "2026-12-13T19:22+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
-    "now": 9.8,
+    "now": 8.1,
     "days": [
      {
       "date": "2026-12-13",
-      "max": 12.7,
+      "max": 12.4,
       "min": 5.7,
       "rain": 0.0,
       "prob": 0,
@@ -292,9 +292,9 @@
      },
      {
       "date": "2026-12-14",
-      "max": 12.8,
-      "min": 6.7,
-      "rain": 0.3,
+      "max": 12.1,
+      "min": 6.9,
+      "rain": 0.2,
       "prob": 38,
       "code": 61
      }
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-13T19:22+03:00",
+   "at": "2026-12-13T20:22+03:00",
    "data": {
     "at": "2026-12-13 07:37:25",
     "g24": {
@@ -1138,25 +1138,25 @@
   }
  },
  "started": true,
- "last_run": "2026-12-13T19:21:45+03:00",
+ "last_run": "2026-12-13T20:22:49+03:00",
  "news": {
   "tg": {
    "bunatmoad": 559,
    "hamaendowments": 2287,
    "syrararmy": 734,
-   "idlibgov1": 34565,
-   "hasakahmd": 17339,
+   "idlibgov1": 34579,
+   "hasakahmd": 17345,
    "raqqaagov1": 3788,
-   "sweidagov1": 13102,
+   "sweidagov1": 13103,
    "quneitragov1": 6313,
    "latakiagov1": 21335,
    "aleppogov1": 15496,
    "hamagov1": 25841,
    "homsgov1": 9068,
-   "daraagov1": 10970,
+   "daraagov1": 10971,
    "damascusgov1": 16971,
-   "deirezzorgov1": 16139,
-   "rdamascusgov1": 19302,
+   "deirezzorgov1": 16148,
+   "rdamascusgov1": 19303,
    "tartusgov1": 26594,
    "homsculture": 974,
    "mhd_alskaf": 168,
@@ -1169,7 +1169,7 @@
    "syrgaca": 4382,
    "syrgabc": 5915,
    "sycofcai": 2264,
-   "ecleansy": 9986,
+   "ecleansy": 9997,
    "hamahelth": 8176,
    "sycbos": 5796,
    "syrianlagov": 6962,
@@ -1193,9 +1193,9 @@
    "syrmofj": 3967,
    "syrmoff": 10399,
    "syrsmot": 11939,
-   "alekhbariahsy": 245247,
-   "sana_gov": 195381,
-   "alsouriyatv": 13955,
+   "alekhbariahsy": 245255,
+   "sana_gov": 195398,
+   "alsouriyatv": 13958,
    "sypresidency": 2962,
    "sy_defense": 2305,
    "z_hama_z": 4336,
@@ -1213,7 +1213,7 @@
    "syrianGASP": 301,
    "SecSyria": 1102,
    "gdca_sy": 849,
-   "fedaa7": 101490,
+   "fedaa7": 101492,
    "mashf_alwatani_hama": 1858,
    "CivilAffairsSy": 580,
    "SyrianVirtualUniversity": 1285,
@@ -1233,13 +1233,13 @@
    "almawarid_almayiya_hama": 399,
    "HaamaMD": 2658,
    "dgam_sy": 775,
-   "synafmp": 600,
+   "synafmp": 601,
    "agrighab": 1594,
    "hamachamber": 1773,
    "kahraba_hama": 2111,
    "barid_hama": 108,
    "darbaltahrir": 32,
-   "spc_syr": 1866,
+   "spc_syr": 1870,
    "alnaql_hama": 508,
    "altejara_aldakhilia_hama": 2063,
    "qasr_adli_hama": 408,
@@ -1248,22 +1248,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2660700",
-    "https://sana.sy/?p=2660688",
-    "https://sana.sy/?p=2660678",
-    "https://sana.sy/?p=2660408",
-    "https://sana.sy/?p=2660670",
-    "https://sana.sy/?p=2660671",
-    "https://sana.sy/?p=2660658",
-    "https://sana.sy/?p=2660713",
-    "https://sana.sy/?p=2660710",
-    "https://sana.sy/?p=2660476",
-    "https://sana.sy/?p=2660553",
-    "https://sana.sy/?p=2660705",
-    "https://sana.sy/?p=2660727",
-    "https://sana.sy/?p=2660724",
-    "https://sana.sy/?p=2660736",
-    "https://sana.sy/?p=2660733",
     "https://sana.sy/?p=2660730",
     "https://sana.sy/?p=2660742",
     "https://sana.sy/?p=2660739",
@@ -1847,7 +1831,23 @@
     "https://sana.sy/?p=2663750",
     "https://sana.sy/?p=2663771",
     "https://sana.sy/?p=2663711",
-    "https://sana.sy/?p=2663733"
+    "https://sana.sy/?p=2663733",
+    "https://sana.sy/?p=2663899",
+    "https://sana.sy/?p=2663820",
+    "https://sana.sy/?p=2663897",
+    "https://sana.sy/?p=2663887",
+    "https://sana.sy/?p=2663882",
+    "https://sana.sy/?p=2663884",
+    "https://sana.sy/?p=2663883",
+    "https://sana.sy/?p=2663859",
+    "https://sana.sy/?p=2663870",
+    "https://sana.sy/?p=2663868",
+    "https://sana.sy/?p=2663862",
+    "https://sana.sy/?p=2663847",
+    "https://sana.sy/?p=2663782",
+    "https://sana.sy/?p=2663842",
+    "https://sana.sy/?p=2663836",
+    "https://sana.sy/?p=2663839"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2070,7 +2070,6 @@
     "https://fedaa.alwehda.gov.sy/?p=133021"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2491161",
     "https://alwatan.sy/?p=2491158",
     "https://alwatan.sy/?p=2491200",
     "https://alwatan.sy/?p=2491195",
@@ -2669,7 +2668,8 @@
     "https://alwatan.sy/?p=2493466",
     "https://alwatan.sy/?p=2493462",
     "https://alwatan.sy/?p=2493458",
-    "https://alwatan.sy/?p=2493456"
+    "https://alwatan.sy/?p=2493456",
+    "https://alwatan.sy/?p=2493470"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
@@ -3284,7 +3284,12 @@
     "https://alsouriya.tv/?p=20231",
     "https://alsouriya.tv/?p=20227",
     "https://alsouriya.tv/?p=20235",
-    "https://alsouriya.tv/?p=20242"
+    "https://alsouriya.tv/?p=20242",
+    "https://alsouriya.tv/?p=20260",
+    "https://alsouriya.tv/?p=20264",
+    "https://alsouriya.tv/?p=20259",
+    "https://alsouriya.tv/?p=20252",
+    "https://alsouriya.tv/?p=20245"
    ]
   },
   "fail": {},
