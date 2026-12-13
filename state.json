@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:25+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 110.0,
      "24K": 122.0
     },
-    "usdt_usd": 0.99951316
+    "usdt_usd": 0.99954622
    }
   },
   "sptoday": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:25+03:00",
    "data": {
     "market": {
      "USD": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:28+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-10",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-13T03:24:54+00:00"
+    "generated_at": "2026-12-13T04:28:25+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:28+03:00",
    "data": {
     "date": "2026-12-13",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:28+03:00",
    "data": {
-    "now": 5.9,
+    "now": 6.0,
     "days": [
      {
       "date": "2026-12-13",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-13T06:24+03:00",
+   "at": "2026-12-13T07:28+03:00",
    "data": {
     "at": "2026-12-12 07:18:39",
     "g24": {
@@ -382,7 +382,7 @@
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 53,
+  "cbs": 54,
   "sytra": 0,
   "weather": 0,
   "prayer": 0,
@@ -880,13 +880,13 @@
     ]
    }
   },
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "thin": ""
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-12",
+ "bulletin": "2026-12-13",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -1138,7 +1138,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-13T06:24:23+03:00",
+ "last_run": "2026-12-13T07:25:49+03:00",
  "news": {
   "tg": {
    "bunatmoad": 559,
@@ -1248,7 +1248,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2660211",
     "https://sana.sy/?p=2660198",
     "https://sana.sy/?p=2660200",
     "https://sana.sy/?p=2660201",
@@ -1847,7 +1846,8 @@
     "https://sana.sy/?p=2663283",
     "https://sana.sy/?p=2663278",
     "https://sana.sy/?p=2663298",
-    "https://sana.sy/?p=2663292"
+    "https://sana.sy/?p=2663292",
+    "https://sana.sy/?p=2663301"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3351,7 +3351,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-12",
+ "directory_day": "2026-12-13",
  "radar": {
   "pending": {
    "3": {
@@ -3449,10 +3449,11 @@
    "ee.kobo.spc.sy": "2026-12-04",
    "dropbox.com": "2026-12-05",
    "mohe-admission.syriantec.com": "2026-12-07",
-   "digil.ink": "2026-12-11"
+   "digil.ink": "2026-12-11",
+   "tahadi.leo2b.com": "2026-12-13"
   },
   "bodies": [],
-  "news_ts": 1797050591,
+  "news_ts": 1797133648,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -3495,6 +3496,7 @@
    "entity:abdul-latif-dabbagh",
    "entity:abdul-monim-abdul-hafez",
    "entity:abdul-qader-husrieh",
+   "entity:abdul-qader-mohammad-tahhan",
    "entity:abdul-qader-tahan",
    "entity:abdul-rahim-atoun",
    "entity:abdul-rahim-ziyada",
@@ -3536,6 +3538,7 @@
    "entity:ahmad-mohammad-hazrouma",
    "entity:ahmad-mohammad-latouf",
    "entity:ahmad-nameer-al-sawaf",
+   "entity:ahmad-qubba-ji",
    "entity:ahmad-rawad-ramadan",
    "entity:ahmad-salama-al-zuhri",
    "entity:ahmad-sheikh-rajab",
@@ -4943,7 +4946,9 @@
    "nazemalkoudsi.com",
    "nccd.gov.sy",
    "ncmp.gov.sy",
+   "ncmp.gov.sy،",
    "nctj.gov.sy",
+   "nctj.gov.sy،",
    "ndu.edu.sy",
    "nerc.gov.sy",
    "netherlandsandyou.nl",
@@ -4969,6 +4974,7 @@
    "pcb-bank.sy",
    "pdftolink.app",
    "perc.gov.sy",
+   "perc.gov.sy،",
    "petde.gov.sy",
    "picalica.com",
    "pixelpedia.net",
@@ -5012,9 +5018,15 @@
    "satoshiat.com",
    "saving-bank.sy",
    "sawa-adv.sy",
+   "scc.gov.sy",
+   "scc.gov.sy،",
    "scfms.sy",
    "scot.gov.sy",
+   "scot.gov.sy،",
+   "scot.gov.sy؛",
    "seb.gov.sy",
+   "seb.gov.sy،",
+   "seb.gov.sy؛",
    "seife.gov.sy",
    "sem.edu.sy",
    "sep.com.sy",
@@ -5295,7 +5307,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-12",
+  "day": "2026-12-13",
   "week": "2026-W50",
   "monthly_last": "2026-12-10",
   "inbox_done": [
