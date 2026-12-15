@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:18+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 109.0,
      "24K": 121.0
     },
-    "usdt_usd": 0.99913607
+    "usdt_usd": 0.99907537
    }
   },
   "sptoday": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:18+03:00",
    "data": {
     "market": {
      "USD": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:20+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-14",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-15T03:17:16+00:00"
+    "generated_at": "2026-12-15T04:20:46+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:20+03:00",
    "data": {
     "date": "2026-12-15",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,16 +278,16 @@
    }
   },
   "weather": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:20+03:00",
    "data": {
-    "now": 6.5,
+    "now": 6.8,
     "days": [
      {
       "date": "2026-12-15",
       "max": 12.1,
       "min": 6.2,
       "rain": 0.0,
-      "prob": 18,
+      "prob": 8,
       "code": 45
      },
      {
@@ -295,14 +295,14 @@
       "max": 13.0,
       "min": 6.1,
       "rain": 0.1,
-      "prob": 10,
+      "prob": 15,
       "code": 45
      }
     ]
    }
   },
   "pma": {
-   "at": "2026-12-15T06:17+03:00",
+   "at": "2026-12-15T07:20+03:00",
    "data": {
     "at": "2026-12-14 11:00:02",
     "g24": {
@@ -375,14 +375,14 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3690.070068
+    "ounce": 3692.879883
    }
   }
  },
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 0,
+  "cbs": 1,
   "sytra": 0,
   "weather": 0,
   "prayer": 0,
@@ -880,13 +880,13 @@
     ]
    }
   },
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "thin": ""
  },
  "board": {
   "id": 2
  },
- "bulletin": "2026-12-14",
+ "bulletin": "2026-12-15",
  "days": {
   "2026-11-23": {
    "usd_sell": 152.0,
@@ -1162,7 +1162,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-15T06:17:11+03:00",
+ "last_run": "2026-12-15T07:18:10+03:00",
  "news": {
   "tg": {
    "bunatmoad": 574,
@@ -1217,7 +1217,7 @@
    "syrmofj": 3968,
    "syrmoff": 10406,
    "syrsmot": 11960,
-   "alekhbariahsy": 245481,
+   "alekhbariahsy": 245482,
    "sana_gov": 195595,
    "alsouriyatv": 14031,
    "sypresidency": 2967,
@@ -1272,9 +1272,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2662002",
-    "https://sana.sy/?p=2661998",
-    "https://sana.sy/?p=2661996",
     "https://sana.sy/?p=2661991",
     "https://sana.sy/?p=2661983",
     "https://sana.sy/?p=2661986",
@@ -1871,7 +1868,10 @@
     "https://sana.sy/?p=2665289",
     "https://sana.sy/?p=2665181",
     "https://sana.sy/?p=2665286",
-    "https://sana.sy/?p=2665283"
+    "https://sana.sy/?p=2665283",
+    "https://sana.sy/?p=2665297",
+    "https://sana.sy/?p=2665295",
+    "https://sana.sy/?p=2665292"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3450,7 +3450,7 @@
   "silver_buy": 225.0,
   "platinum_sell": 6900.0,
   "platinum_buy": 6400.0,
-  "ounce_usd": 3690.070068
+  "ounce_usd": 3692.879883
  },
  "extract": {
   "queue": [],
@@ -3503,7 +3503,7 @@
    "url": "https://t.me/alekhbariahsy/242033"
   }
  },
- "directory_day": "2026-12-14",
+ "directory_day": "2026-12-15",
  "radar": {
   "pending": {
    "3": {
@@ -3613,8 +3613,15 @@
    "digil.ink": "2026-12-11",
    "tahadi.leo2b.com": "2026-12-13"
   },
-  "bodies": [],
-  "news_ts": 1797222225,
+  "bodies": [
+   {
+    "name": "الهيئة العامة للموارد المائية بدلاً من المؤسسة العامة لاستصلاح الأراضي",
+    "url": "https://t.me/syriapam/9726",
+    "src": "مجلس الشعب السوري",
+    "day": "2026-12-15"
+   }
+  ],
+  "news_ts": 1797308102,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4484,30 +4491,16 @@
    "site:aayadat-altghthy-albrytany-9634d158",
    "site:afdny-b3657505",
    "site:akadymy-hsob-cb6715b0",
-   "site:akadymy-mkhtar-aldoly-0e46fb33",
-   "site:alakhbary-alsory-0573c0fb",
    "site:algaly-alsory-fy-fnlnda-252c4430",
-   "site:algamaa-alaftrady-alsory-888420e2",
-   "site:alghaz-almrkzy-llrkab-almaly-0a42fae6",
    "site:algmaay-alsory-lthoaky-altaaam-fdfb5e75",
    "site:algmhory-6c999dc5",
-   "site:alhyy-alaaam-alsory-llktab-75ea5b03",
-   "site:alhyy-alaaam-lltdryb-alsyahy-oalfndky-b72cf7cf",
-   "site:alhyy-almrkzy-llrkab-oaltftysh-017f1260",
-   "site:alhyy-alnathm-llatsalat-oalbryd-41f93b1b",
-   "site:alhyy-alotny-lkhdmat-tkan-almaalomat-6c6073b9",
    "site:alkhoth-albydaaa-a90b3c5f",
    "site:alks-alsory-5419d5ef",
-   "site:allgn-alaalya-lantkhabat-mgls-alshaab-b619a9c8",
    "site:allyr-alsory-alyom-0d1dea25",
    "site:almktb-alryasy-lldktor-nathm-alkdsy-97230adf",
    "site:almosoaa-aldmshky-cdcb816d",
-   "site:almoss-alaaam-llaskan-f16da1f4",
    "site:almoss-alalmany-alsory-llbhth-alaalmy-f10084e2",
-   "site:almrkz-alotny-llarsad-algoy-8a8ec435",
    "site:alngah-lltkanat-alhyoy-d0c83ce4",
-   "site:alsory-llbtrol-a1a2ae85",
-   "site:alsory-lltyran-4e11f623",
    "site:althakr-alsory-1bebd3f5",
    "site:althol-alrkmy-sorya-2d6f2a72",
    "site:aml-mn-alrkam-2dbe647b",
@@ -4549,7 +4542,6 @@
    "site:dlylk-9abb8936",
    "site:dlylo-83957ced",
    "site:dygytal-14-2ca3ed24",
-   "site:dygytal-sory-b5dea2d9",
    "site:emome-aymomy-396e214d",
    "site:evlnu-gameworks-d279788f",
    "site:fbai-tech-lab-a59b9ea3",
@@ -4558,10 +4550,6 @@
    "site:fos-bost-c2f3991a",
    "site:fryk-dokstrym-177651e6",
    "site:fryk-mlhm-alttoaay-2418f294",
-   "site:gamaa-adlb-2744ac72",
-   "site:gamaa-alfrat-acd5384d",
-   "site:gamaa-alhoash-alkhas-775fead9",
-   "site:gamaa-alyrmok-alkhas-2d63f698",
    "site:gamaaty-24fa073c",
    "site:game-sandwich-studio-7785aada",
    "site:geniusx-all-in-one-business-platform-227428e5",
@@ -4575,6 +4563,16 @@
    "site:gmaay-altalf-c280bb7a",
    "site:go360-agency-184b1eda",
    "site:gory-shat-joory-chat-fa7cf76f",
+   "site:govapp-agents",
+   "site:govapp-anjez",
+   "site:govapp-dam",
+   "site:govapp-ecsc",
+   "site:govapp-istijaba",
+   "site:govapp-masjidak",
+   "site:govapp-paymera",
+   "site:govapp-seg",
+   "site:govapp-swish",
+   "site:govapp-varx",
    "site:grd-jard-fd80b887",
    "site:gryd-msdr-7622b0e6",
    "site:hady-alahmd-53356c19",
@@ -4593,9 +4591,6 @@
    "site:hsn-alrhmon-d1d2dbc7",
    "site:hsob-io-8460b4e8",
    "site:htaf-dmshk-716deb2a",
-   "site:hyy-alastthmar-alsory-a90ff2fd",
-   "site:hyy-altak-althry-alsory-4234a0fa",
-   "site:hyy-altkhtyt-oalahsaaa-alsory-f30b7944",
    "site:imagine-927c831d",
    "site:innoveev-64466c00",
    "site:kfa-consultants-for-design-build-84f4fbc2",
@@ -4618,7 +4613,6 @@
    "site:mdon-oayl-alaaloany-054bc21a",
    "site:mdon-rdyf-f1c0c9b8",
    "site:mdon-tryfyat-9be31ced",
-   "site:mdyry-alhg-oalaamr-ef5c4859",
    "site:mdyry-aokaf-dmshk-a8fea092",
    "site:mfadl-alkbol-algamaay-ef906ec5",
    "site:mhfth-althk-alalktrony-4842e598",
@@ -4631,10 +4625,8 @@
    "site:mhmd-ktyb-alshykhany-fe8012e2",
    "site:mhsn-almstf-16b071d7",
    "site:mnafth-ports-1f8f60c5",
-   "site:mns-adar-althro-alhyoany-fy-sorya-c8b00c13",
    "site:mns-altoasl-maa-ozar-alsh-6ce26a38",
    "site:mns-asdar-braaa-althm-aldryby-0556b85e",
-   "site:mns-ghyath-almns-alotny-ladar-alhtol-almtry-fy-sorya-30c8f550",
    "site:mns-trkyz-d7701546",
    "site:mns-tryky-altaalymy-ac8cf015",
    "site:mntd-althor-alsory-f600ca3d",
@@ -4654,26 +4646,146 @@
    "site:mrkz-almnaksat-alsory-f05f7638",
    "site:mrkz-nbras-4d7be5f7",
    "site:msak-f5034386",
-   "site:msrf-sory-almrkzy-e61e324b",
    "site:mstkl-a9d2d089",
    "site:mtgr-do-ahmr-9f449282",
    "site:mtor-albrmgyat-aabd-alkadr-trab-rfaaay-d0d34c70",
    "site:mytro-brazyl-a2c8a541",
    "site:nkshat-1980c7a4",
    "site:nor-sorya-9cf4fb7a",
+   "site:official-auth-aec",
+   "site:official-auth-agrobank",
+   "site:official-auth-aleppo-water",
+   "site:official-auth-aml-cft",
+   "site:official-auth-bunat",
+   "site:official-auth-cbs-bank",
+   "site:official-auth-dgam",
+   "site:official-auth-digital-syria",
+   "site:official-auth-dse",
+   "site:official-auth-edpa",
+   "site:official-auth-electricity-tde",
+   "site:official-auth-escan",
+   "site:official-auth-gasp",
+   "site:official-auth-gc-tht",
+   "site:official-auth-geology-mining",
+   "site:official-auth-ghiyath",
+   "site:official-auth-hcepa",
+   "site:official-auth-indb",
+   "site:official-auth-internal-trade",
+   "site:official-auth-investment",
+   "site:official-auth-nccd",
+   "site:official-auth-nerc",
+   "site:official-auth-pcb-bank",
+   "site:official-auth-peoples-assembly",
+   "site:official-auth-perc",
+   "site:official-auth-planning-statistics",
+   "site:official-auth-pma",
+   "site:official-auth-reb",
+   "site:official-auth-rehab-training-moi",
+   "site:official-auth-rpc",
+   "site:official-auth-saving-bank",
+   "site:official-auth-scfms",
+   "site:official-auth-seb",
+   "site:official-auth-seed-multiplication",
+   "site:official-auth-sgc",
+   "site:official-auth-sisc",
+   "site:official-auth-smeda",
+   "site:official-auth-snl",
+   "site:official-auth-statistics-bureau",
+   "site:official-auth-swo",
+   "site:official-auth-syrbook",
+   "site:official-auth-syrian-dev-fund",
+   "site:official-auth-syrian-made",
+   "site:official-auth-syrian-petroleum",
+   "site:official-auth-syrian-post",
+   "site:official-auth-syrian-sovereign-fund",
+   "site:official-auth-sytpra",
+   "site:official-auth-taxes-fees",
+   "site:official-auth-theaters",
+   "site:official-auth-water-resources",
+   "site:official-emb-ecsc",
+   "site:official-gov-aleppo",
+   "site:official-gov-homs",
+   "site:official-gov-lattakia",
+   "site:official-gov-tartus",
+   "site:official-media-alhurriyah",
+   "site:official-media-aliqtisadiya",
+   "site:official-media-aljamahir",
+   "site:official-media-almawqif-alriyadi",
+   "site:official-media-alourouba",
+   "site:official-media-alwatan",
+   "site:official-media-alwehda-press",
+   "site:official-min-administrative-development",
+   "site:official-min-agriculture",
+   "site:official-min-communications",
+   "site:official-min-culture",
+   "site:official-min-economy",
+   "site:official-min-education",
+   "site:official-min-emergency",
+   "site:official-min-energy",
+   "site:official-min-finance",
+   "site:official-min-foreign",
+   "site:official-min-health",
+   "site:official-min-higher-education",
+   "site:official-min-industry-internal-trade",
+   "site:official-min-information",
+   "site:official-min-interior",
+   "site:official-min-justice",
+   "site:official-min-local-administration",
+   "site:official-min-ministry-of-endowments",
+   "site:official-min-public-works",
+   "site:official-min-social-affairs",
+   "site:official-min-tourism",
+   "site:official-min-transport",
+   "site:official-other-alekhbariah",
+   "site:official-other-aleppo-airport",
+   "site:official-other-caff",
+   "site:official-other-central-bank",
+   "site:official-other-civil-aviation",
+   "site:official-other-damascus-airport",
+   "site:official-other-general-control",
+   "site:official-other-missing-persons",
+   "site:official-other-national-it-services",
+   "site:official-other-sana",
+   "site:official-other-sham-cash",
+   "site:official-other-syrian-airlines",
+   "site:official-other-syrian-borders",
+   "site:official-other-syrian-civil-defense",
+   "site:official-other-syrian-hajj",
+   "site:official-other-syrian-national-day",
+   "site:official-other-transitional-justice",
+   "site:official-uni-aleppo",
+   "site:official-uni-alrowad",
+   "site:official-uni-asu",
+   "site:official-uni-bsu",
+   "site:official-uni-bud",
+   "site:official-uni-cpu",
+   "site:official-uni-damascus",
+   "site:official-uni-furat",
+   "site:official-uni-hama",
+   "site:official-uni-hawash-private",
+   "site:official-uni-homs",
+   "site:official-uni-idlib",
+   "site:official-uni-ipu",
+   "site:official-uni-iusr",
+   "site:official-uni-jude",
+   "site:official-uni-lattakia",
+   "site:official-uni-mas",
+   "site:official-uni-mukhtar",
+   "site:official-uni-national-defense",
+   "site:official-uni-qpu",
+   "site:official-uni-security-sciences",
+   "site:official-uni-su",
+   "site:official-uni-sust",
+   "site:official-uni-tartous",
+   "site:official-uni-virtual",
+   "site:official-uni-wiu",
+   "site:official-uni-yarmouk-private",
    "site:ohd-daam-alastkrar-11f1299a",
-   "site:okal-alanbaaa-alsory-sana-ee07ff15",
    "site:orak-almntd-alsyasy-alsory-945f2ee9",
    "site:oslat-b83d0b91",
    "site:osyt-12827dca",
    "site:oynk-8bc1a886",
-   "site:ozar-aladar-almhly-oalbyy-340ea08e",
    "site:ozar-alaokaf-mns-alastbyanat-194b6f03",
-   "site:ozar-alashghal-alaaam-oalaskan-f7dfba12",
-   "site:ozar-alatsalat-otkan-almaalomat-8f910664",
-   "site:ozar-alkhargy-oalmghtrbyn-24e8d5d1",
-   "site:ozar-alsyah-alsory-897ae655",
-   "site:ozar-altaalym-alaaaly-oalbhth-alaalmy-18423bed",
    "site:printech-96145a4e",
    "site:prohelpify-1966400d",
    "site:riserhub-d44ba87b",
@@ -4695,10 +4807,7 @@
    "site:skratsh-studio-3f2d61fa",
    "site:sktaash-3e030dc3",
    "site:smartware-technologies-0df1dd69",
-   "site:snaaa-sory-syrian-industry-platform-da868cdb",
-   "site:sndok-altnmy-alsory-84688557",
    "site:snydan-e6bdabfc",
-   "site:sok-dmshk-llaorak-almaly-99435082",
    "site:sory-hry-29e6cfa4",
    "site:sorya-aal-tol-f7158a68",
    "site:soryty-4127567e",
@@ -5353,6 +5462,7 @@
    "ziu.edu.sy"
   ],
   "seen_tg": [
+   "addlist",
    "agrighab",
    "albiya_hama",
    "alekhbariahsy",
@@ -5470,7 +5580,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-14",
+  "day": "2026-12-15",
   "week": "2026-W50",
   "monthly_last": "2026-12-10",
   "inbox_done": [
