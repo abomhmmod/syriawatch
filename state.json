@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 109.0,
      "24K": 121.5
     },
-    "usdt_usd": 0.99877951
+    "usdt_usd": 0.99852448
    }
   },
   "sptoday": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "date": "2026-12-15",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,11 @@
      "date": "2026-12-15",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-16T02:03:38+00:00"
+    "generated_at": "2026-12-16T03:04:37+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "date": "2026-12-16",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +278,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
-    "now": 7.6,
+    "now": 7.8,
     "days": [
      {
       "date": "2026-12-16",
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-16T05:03+03:00",
+   "at": "2026-12-16T06:04+03:00",
    "data": {
     "at": "2026-12-15 07:40:08",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3684.419922
+    "ounce": 3685.050049
    }
   }
  },
@@ -1174,7 +1174,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-16T05:03:33+03:00",
+ "last_run": "2026-12-16T06:04:32+03:00",
  "news": {
   "tg": {
    "bunatmoad": 576,
@@ -2138,7 +2138,8 @@
     "https://fedaa.alwehda.gov.sy/?p=133156",
     "https://fedaa.alwehda.gov.sy/?p=133165",
     "https://fedaa.alwehda.gov.sy/?p=133170",
-    "https://fedaa.alwehda.gov.sy/?p=133176"
+    "https://fedaa.alwehda.gov.sy/?p=133176",
+    "https://fedaa.alwehda.gov.sy/?p=133181"
    ],
    "alwatan": [
     "https://alwatan.sy/?p=2491596",
@@ -3529,7 +3530,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7000.0,
   "platinum_buy": 6500.0,
-  "ounce_usd": 3684.419922
+  "ounce_usd": 3685.050049
  },
  "extract": {
   "queue": [],
