@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-17T20:08+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "market": {
      "AED": {
@@ -164,7 +164,7 @@
    }
   },
   "sptoday": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "date": "2026-12-17",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -258,7 +258,7 @@
    }
   },
   "prayer": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "date": "2026-12-17",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,7 +278,7 @@
    }
   },
   "weather": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "now": 7.3,
     "days": [
@@ -302,7 +302,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-17T20:09+03:00",
+   "at": "2026-12-17T20:11+03:00",
    "data": {
     "at": "2026-12-17 07:32:40",
     "g24": {
@@ -375,7 +375,7 @@
       "sell_old": 43.0
      }
     },
-    "ounce": 3675.659912
+    "ounce": 3687.949951
    }
   }
  },
@@ -1186,7 +1186,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-17T20:08:57+03:00",
+ "last_run": "2026-12-17T20:11:17+03:00",
  "news": {
   "tg": {
    "bunatmoad": 578,
@@ -1241,9 +1241,9 @@
    "syrmofj": 4032,
    "syrmoff": 10408,
    "syrsmot": 11987,
-   "alekhbariahsy": 246023,
+   "alekhbariahsy": 246025,
    "sana_gov": 195989,
-   "alsouriyatv": 14205,
+   "alsouriyatv": 14206,
    "sypresidency": 2980,
    "sy_defense": 2305,
    "z_hama_z": 4336,
@@ -1296,7 +1296,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2664624",
     "https://sana.sy/?p=2664590",
     "https://sana.sy/?p=2664605",
     "https://sana.sy/?p=2664573",
@@ -1895,7 +1894,8 @@
     "https://sana.sy/?p=2667748",
     "https://sana.sy/?p=2667758",
     "https://sana.sy/?p=2667750",
-    "https://sana.sy/?p=2667742"
+    "https://sana.sy/?p=2667742",
+    "https://sana.sy/?p=2667812"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3655,7 +3655,7 @@
   "silver_buy": 230.0,
   "platinum_sell": 7000.0,
   "platinum_buy": 6500.0,
-  "ounce_usd": 3675.659912
+  "ounce_usd": 3687.949951
  },
  "extract": {
   "queue": [],
