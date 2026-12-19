@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 108.0,
      "24K": 120.5
     },
-    "usdt_usd": 0.9992983
+    "usdt_usd": 0.9992973
    }
   },
   "sptoday": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "date": "2026-12-17",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -254,11 +254,91 @@
      "date": "2026-12-17",
      "page": "https://jihat.org/prices/usd"
     },
-    "generated_at": "2026-12-19T21:47:32+00:00"
+    "market": {
+     "source_name": "رصد جهات سورية",
+     "attribution": "جهات سورية — jihat.org",
+     "unit": "الليرة السورية الجديدة",
+     "updated_at": "2026-12-19T18:59:27+03:00",
+     "market_updated": "2026-12-19 17:56",
+     "currencies": {
+      "USD": {
+       "name_ar": "الدولار الأمريكي",
+       "buy": 145,
+       "sell": 147,
+       "avg": 146,
+       "prev_close": 158,
+       "day_high": 158,
+       "day_low": 135,
+       "change_day_pct": -8.23,
+       "change_week_pct": 2.1,
+       "change_month_pct": 5.51,
+       "change_year_pct": 37.87,
+       "page": "https://jihat.org/prices/usd"
+      },
+      "EUR": {
+       "name_ar": "اليورو",
+       "buy": 157.7,
+       "sell": 161.2,
+       "avg": 159.45,
+       "prev_close": 171.9,
+       "day_high": 171.9,
+       "day_low": 146.8,
+       "change_day_pct": -8.26,
+       "change_week_pct": 2.14,
+       "change_month_pct": 5.52,
+       "change_year_pct": 27.74,
+       "page": "https://jihat.org/prices/eur"
+      },
+      "TRY": {
+       "name_ar": "الليرة التركية",
+       "buy": 2.84,
+       "sell": 2.9,
+       "avg": 2.87,
+       "prev_close": 3.1,
+       "day_high": 3.1,
+       "day_low": 2.65,
+       "change_day_pct": -8.39,
+       "change_week_pct": 2.31,
+       "change_month_pct": 5.08,
+       "change_year_pct": 15.67,
+       "page": "https://jihat.org/prices/try"
+      },
+      "SAR": {
+       "name_ar": "الريال السعودي",
+       "buy": 38.25,
+       "sell": 39.17,
+       "avg": 38.71,
+       "prev_close": 41.68,
+       "day_high": 41.68,
+       "day_low": 35.62,
+       "change_day_pct": -8.23,
+       "change_week_pct": 2.08,
+       "change_month_pct": 5.47,
+       "change_year_pct": 36.43,
+       "page": "https://jihat.org/exchange"
+      },
+      "GBP": {
+       "name_ar": "الجنيه الإسترليني",
+       "buy": 185.4,
+       "sell": 188.26,
+       "avg": 186.83,
+       "prev_close": null,
+       "day_high": null,
+       "day_low": null,
+       "change_day_pct": null,
+       "change_week_pct": null,
+       "change_month_pct": null,
+       "change_year_pct": null,
+       "page": "https://jihat.org/exchange"
+      }
+     },
+     "page": "https://jihat.org/exchange"
+    },
+    "generated_at": "2026-12-19T22:48:32+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "date": "2026-12-20",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -278,9 +358,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
-    "now": 1.2,
+    "now": 0.7,
     "days": [
      {
       "date": "2026-12-20",
@@ -302,7 +382,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-20T00:47+03:00",
+   "at": "2026-12-20T01:48+03:00",
    "data": {
     "at": "2026-12-19 10:30:20",
     "g24": {
@@ -1222,7 +1302,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-20T00:47:27+03:00",
+ "last_run": "2026-12-20T01:48:29+03:00",
  "news": {
   "tg": {
    "bunatmoad": 580,
@@ -1277,9 +1357,9 @@
    "syrmofj": 4057,
    "syrmoff": 10436,
    "syrsmot": 12005,
-   "alekhbariahsy": 246370,
-   "sana_gov": 196231,
-   "alsouriyatv": 14350,
+   "alekhbariahsy": 246372,
+   "sana_gov": 196232,
+   "alsouriyatv": 14352,
    "sypresidency": 2995,
    "sy_defense": 2327,
    "z_hama_z": 4336,
@@ -1333,12 +1413,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2666527",
-    "https://sana.sy/?p=2666477",
-    "https://sana.sy/?p=2666512",
-    "https://sana.sy/?p=2666489",
-    "https://sana.sy/?p=2666511",
-    "https://sana.sy/?p=2666495",
     "https://sana.sy/?p=2666478",
     "https://sana.sy/?p=2666488",
     "https://sana.sy/?p=2666487",
@@ -1932,7 +2006,13 @@
     "https://sana.sy/?p=2669780",
     "https://sana.sy/?p=2669754",
     "https://sana.sy/?p=2669787",
-    "https://sana.sy/?p=2669796"
+    "https://sana.sy/?p=2669796",
+    "https://sana.sy/?p=2669826",
+    "https://sana.sy/?p=2669823",
+    "https://sana.sy/?p=2669749",
+    "https://sana.sy/?p=2669820",
+    "https://sana.sy/?p=2669817",
+    "https://sana.sy/?p=2669653"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2252,8 +2332,6 @@
     "https://fedaa.alwehda.gov.sy/?p=133464"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2492297",
-    "https://alwatan.sy/?p=2492294",
     "https://alwatan.sy/?p=2492339",
     "https://alwatan.sy/?p=2492336",
     "https://alwatan.sy/?p=2492333",
@@ -2851,7 +2929,9 @@
     "https://alwatan.sy/?p=2494547",
     "https://alwatan.sy/?p=2494543",
     "https://alwatan.sy/?p=2494538",
-    "https://alwatan.sy/?p=2494535"
+    "https://alwatan.sy/?p=2494535",
+    "https://alwatan.sy/?p=2494554",
+    "https://alwatan.sy/?p=2494551"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834640",
