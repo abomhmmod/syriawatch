@@ -26,6 +26,15 @@ if '--save' in sys.argv:
     (FX / 'pma_bulletin.json').write_text(sb.fetch(sb.PMA_JSON), encoding='utf-8')
     print('saved'); sys.exit(0)
 
+# ---------- المواقيت: جدول الوزارة كما يقرؤه «مسجدك» (2026-12-21)
+from datetime import date as _date
+mow = json.loads((FX / 'mow_805.json').read_text(encoding='utf-8'))
+check('mow: 21/12 is what «مسجدك» showed', sb.mow_row(mow, _date(2026, 12, 21)) ==
+      {'Fajr': '06:06', 'Sunrise': '07:37', 'Dhuhr': '12:32', 'Asr': '15:07', 'Maghrib': '17:27', 'Isha': '18:51'})
+check('mow: 1 March is row 60 in a common year too (February counts 29)', sb.mow_row(mow, _date(2027, 3, 1)) is mow[60])
+check('prayer line: approximate times carry ≈', sb.prayer_line({'approx': True, **{k: '01:00' for k in sb.PRAYERS}}).startswith('≈ '))
+check('prayer line: official ones do not', not sb.prayer_line({'approx': False, **{k: '01:00' for k in sb.PRAYERS}}).startswith('≈'))
+
 # ---------- القارئات على الصفحات المحفوظة
 sp = sb.parse_sptoday((FX / 'sp_currencies.html').read_text(encoding='utf-8'), (FX / 'sp_energy.html').read_text(encoding='utf-8'))
 check('sp-today: five currencies with buy <= sell', set(sp['market']) == {'USD', 'EUR', 'TRY', 'SAR', 'AED'} and all(v['buy'] <= v['sell'] for v in sp['market'].values()), sp['market'])

@@ -251,17 +251,37 @@ def add_min(hhmm, minutes):
     return f'{t // 60:02d}:{t % 60:02d}'
 
 
+MOW_LEAD = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+
+
+def mow_row(table, d):
+    """سطر اليوم من جدول الوزارة كما يعدّه «مسجدك» (MasjidiController.getDayIndex): شباط 29 يومًا دائمًا."""
+    return table[sum(MOW_LEAD[:d.month - 1]) + d.day - 1]
+
+
+def mow_table(p):
+    """جدول وزارة الأوقاف للمدينة (366 سطرًا، يتكرّر كلّ سنة)، برابطه في سجلّ المدينة اليوم، أو None إن جعلت
+    الوزارة المدينة «تلقائيّة» (عندها يحسب «مسجدك» بـAlAdhan)."""
+    cities = jget(f"{MASJIDAK}/v1/cities?stateId={p['state_id']}&lang=ar")['cities']
+    c = next(c for c in cities if c.get('id') == p['city_id'])
+    url = c.get('timingsFileURL')
+    if c.get('automaticTimings') or not url:
+        return None
+    if url.startswith('/'):
+        url = MASJIDAK.split('/api/')[0] + url
+    rows = jget(url)
+    if len(rows) != 366 or any(not re.fullmatch(r'\d\d?:\d\d', str(r.get(k, '')).strip()) for r in rows for k in PRAYERS):
+        raise RuntimeError('mow: الجدول ليس 366 يومًا كاملة')
+    return rows
+
+
 def src_prayer(cfg):
-    """المواقيت كما يحسبها تطبيق وزارة الأوقاف «مسجدك» لمسجدٍ بعينه: خدمة AlAdhan بإحداثيّات المسجد وبطريقة الحساب
-    التلقائيّة للبلد (ما لم يحدّد المسجد طريقة)، ثمّ فروق الدقائق التي يضبطها المسجد في التطبيق إن وُجدت."""
+    """المواقيت كما يعرضها تطبيق وزارة الأوقاف «مسجدك» لمسجدٍ بعينه (قراره 2026-12-21: توقيت الوزارة الرسميّ).
+
+    «مسجدك» لا يحسب لحماة: يقرأ جدول الوزارة للمدينة (رابطه `timingsFileURL` في سجلّها) ويضيف فروق المسجد؛ قُرئ ذلك
+    من شيفرته (5.2.3) وطابق تنبيهاته 150 من 150. وحساب AlAdhan احتياطٌ إن تعذّر الجدول، ويُعلَّم «تقريبيّ».
+    """
     p = cfg.get('prayer') or {}
-    lat, lon = p.get('lat', cfg['lat']), p.get('lon', cfg['lon'])
-    q = {'latitude': lat, 'longitude': lon, 'timezonestring': 'Asia/Damascus'}
-    if p.get('method'):
-        q['method'] = p['method']
-    r = jget(f"https://api.aladhan.com/v1/timings/{now():%d-%m-%Y}?" + urllib.parse.urlencode(q))['data']
-    if abs(float(r['meta']['latitude']) - lat) > 0.5:
-        raise RuntimeError('aladhan: أجاب عن موقعٍ آخر')
     off, iqama = {}, None
     if p.get('mosque_id'):
         try:
@@ -269,8 +289,24 @@ def src_prayer(cfg):
             off, iqama = s.get('timeOffsets') or {}, s.get('iqamaWaitDurations')
         except Exception as ex:
             print(f'masjidak settings not read: {ex}', file=sys.stderr)
-    return {'date': f'{now():%Y-%m-%d}', 'method': (r['meta'].get('method') or {}).get('name', ''), 'iqama': iqama,
-            **{k: add_min(r['timings'][k][:5], off.get(k, 0)) for k in PRAYERS}}
+    if p.get('city_id'):
+        try:
+            table = mow_table(p)
+            if table:
+                row = mow_row(table, now().date())
+                return {'date': f'{now():%Y-%m-%d}', 'method': 'جدول وزارة الأوقاف', 'approx': False, 'iqama': iqama,
+                        **{k: add_min(row[k].strip().zfill(5), 0 if k == 'Sunrise' else off.get(k, 0)) for k in PRAYERS}}
+        except Exception as ex:
+            print(f'mow table not read, AlAdhan stands in: {ex}', file=sys.stderr)
+    lat, lon = p.get('lat', cfg['lat']), p.get('lon', cfg['lon'])
+    q = {'latitude': lat, 'longitude': lon, 'timezonestring': 'Asia/Damascus'}
+    if p.get('method'):
+        q['method'] = p['method']
+    r = jget(f"https://api.aladhan.com/v1/timings/{now():%d-%m-%Y}?" + urllib.parse.urlencode(q))['data']
+    if abs(float(r['meta']['latitude']) - lat) > 0.5:
+        raise RuntimeError('aladhan: أجاب عن موقعٍ آخر')
+    return {'date': f'{now():%Y-%m-%d}', 'method': (r['meta'].get('method') or {}).get('name', ''), 'approx': True,
+            'iqama': iqama, **{k: add_min(r['timings'][k][:5], off.get(k, 0)) for k in PRAYERS}}
 
 
 HDX = 'https://data.humdata.org/api/3/action/package_show?id=wfp-food-prices-for-syrian-arab-republic'
@@ -538,7 +574,7 @@ def prayer_line(p, sunrise=False):
         return None
     keys = [('Fajr', 'الفجر'), ('Sunrise', 'الشروق'), ('Dhuhr', 'الظهر'), ('Asr', 'العصر'), ('Maghrib', 'المغرب'),
             ('Isha', 'العشاء')]
-    return ' · '.join(f'{ar} {p[k]}' for k, ar in keys if sunrise or k != 'Sunrise')
+    return ('≈ ' if p.get('approx') else '') + ' · '.join(f'{ar} {p[k]}' for k, ar in keys if sunrise or k != 'Sunrise')
 
 
 def board_text(f, cfg):
@@ -590,7 +626,8 @@ def board_text(f, cfg):
         L.append('\n'.join(tail))
     mosque = (cfg.get('prayer') or {}).get('mosque')
     L.append('<i>الأسعار بالليرة الجديدة. * من مصدرٍ واحد.'
-             + (f' المواقيت بحساب تطبيق «مسجدك» ل{mosque}.' if mosque and p else '') + '</i>')
+             + ((' المواقيت تقريبيّة (حساب AlAdhan)، تعذّر جدول الوزارة.' if f['prayer'].get('approx')
+                 else f' المواقيت من جدول وزارة الأوقاف كما في «مسجدك» ل{mosque}.') if mosque and p else '') + '</i>')
     return '\n\n'.join(L)
 
 

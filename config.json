@@ -5,6 +5,8 @@
  "prayer": {
   "mosque": "مسجد طلحة الخير",
   "mosque_id": 1870,
+  "city_id": 1,
+  "state_id": 2934,
   "lat": 35.142650248604,
   "lon": 36.770963957861,
   "method": null
