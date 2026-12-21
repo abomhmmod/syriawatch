@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-22T00:44+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 107.0,
      "24K": 119.5
     },
-    "usdt_usd": 0.99886133
+    "usdt_usd": 0.99883503
    }
   },
   "sptoday": {
-   "at": "2026-12-22T00:44+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-21T19:25+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "date": "2026-12-21",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-22T00:46+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-21T21:46:14+00:00"
+    "generated_at": "2026-12-21T22:30:47+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-22T00:46+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "date": "2026-12-22",
     "method": "جدول وزارة الأوقاف",
@@ -359,22 +359,22 @@
    }
   },
   "weather": {
-   "at": "2026-12-21T23:43+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
-    "now": 3.0,
+    "now": 2.3,
     "days": [
      {
-      "date": "2026-12-21",
-      "max": 12.9,
-      "min": -0.4,
+      "date": "2026-12-22",
+      "max": 11.1,
+      "min": 0.5,
       "rain": 0.0,
       "prob": 0,
       "code": 45
      },
      {
-      "date": "2026-12-22",
-      "max": 10.8,
-      "min": 0.5,
+      "date": "2026-12-23",
+      "max": 12.7,
+      "min": 0.6,
       "rain": 0.0,
       "prob": 0,
       "code": 45
@@ -383,7 +383,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-22T00:46+03:00",
+   "at": "2026-12-22T01:30+03:00",
    "data": {
     "at": "2026-12-21 07:34:22",
     "g24": {
@@ -456,16 +456,16 @@
       "sell_old": 44.0
      }
     },
-    "ounce": 3619.429932
+    "ounce": 3618.860107
    }
   }
  },
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 5,
+  "cbs": 0,
   "sytra": 0,
-  "weather": 1,
+  "weather": 0,
   "prayer": 0,
   "wfp": 0,
   "pma": 0
@@ -1327,13 +1327,13 @@
   }
  },
  "started": true,
- "last_run": "2026-12-22T00:44:21+03:00",
+ "last_run": "2026-12-22T01:30:43+03:00",
  "news": {
   "tg": {
    "bunatmoad": 581,
    "hamaendowments": 2351,
    "syrararmy": 734,
-   "idlibgov1": 34758,
+   "idlibgov1": 34765,
    "hasakahmd": 17545,
    "raqqaagov1": 3878,
    "sweidagov1": 13242,
@@ -1382,9 +1382,9 @@
    "syrmofj": 4072,
    "syrmoff": 10446,
    "syrsmot": 12006,
-   "alekhbariahsy": 246788,
-   "sana_gov": 196478,
-   "alsouriyatv": 14483,
+   "alekhbariahsy": 246793,
+   "sana_gov": 196481,
+   "alsouriyatv": 14485,
    "sypresidency": 3012,
    "sy_defense": 2328,
    "z_hama_z": 4336,
@@ -1394,7 +1394,7 @@
    "makhabiz_hama": 175,
    "HamaUniversity2014": 1461,
    "hamah_medical_association": 2245,
-   "HamaChamberOfIndustry": 2169,
+   "HamaChamberOfIndustry": 2170,
    "jewelers2021": 1931,
    "Syredcrescent": 10810,
    "damascus122021": 4627,
@@ -1402,7 +1402,7 @@
    "syrianGASP": 307,
    "SecSyria": 1178,
    "gdca_sy": 863,
-   "fedaa7": 102258,
+   "fedaa7": 102259,
    "mashf_alwatani_hama": 1931,
    "CivilAffairsSy": 605,
    "SyrianVirtualUniversity": 1286,
@@ -1438,10 +1438,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2668287",
-    "https://sana.sy/?p=2668284",
-    "https://sana.sy/?p=2668320",
-    "https://sana.sy/?p=2668317",
     "https://sana.sy/?p=2668311",
     "https://sana.sy/?p=2668308",
     "https://sana.sy/?p=2668338",
@@ -2037,7 +2033,11 @@
     "https://sana.sy/?p=2671754",
     "https://sana.sy/?p=2671761",
     "https://sana.sy/?p=2671745",
-    "https://sana.sy/?p=2671742"
+    "https://sana.sy/?p=2671742",
+    "https://sana.sy/?p=2671639",
+    "https://sana.sy/?p=2671796",
+    "https://sana.sy/?p=2671831",
+    "https://sana.sy/?p=2671828"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -4028,7 +4028,7 @@
   "silver_buy": 220.0,
   "platinum_sell": 6550.0,
   "platinum_buy": 6350.0,
-  "ounce_usd": 3619.429932
+  "ounce_usd": 3618.860107
  },
  "extract": {
   "queue": [],
