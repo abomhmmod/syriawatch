@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "market": {
      "AED": {
@@ -157,14 +157,14 @@
      "14K": 69.0,
      "18K": 89.5,
      "21K": 104.5,
-     "22K": 108.0,
+     "22K": 109.0,
      "24K": 120.0
     },
-    "usdt_usd": 0.99952876
+    "usdt_usd": 0.99929257
    }
   },
   "sptoday": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "date": "2026-12-20",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-20T23:22:51+00:00"
+    "generated_at": "2026-12-21T00:25:05+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "date": "2026-12-21",
     "method": "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
@@ -358,13 +358,13 @@
    }
   },
   "weather": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
-    "now": 1.2,
+    "now": 1.0,
     "days": [
      {
       "date": "2026-12-21",
-      "max": 12.8,
+      "max": 12.7,
       "min": -0.1,
       "rain": 0.0,
       "prob": 0,
@@ -373,7 +373,7 @@
      {
       "date": "2026-12-22",
       "max": 11.0,
-      "min": -0.4,
+      "min": 0.1,
       "rain": 0.0,
       "prob": 0,
       "code": 45
@@ -382,7 +382,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-21T02:23+03:00",
+   "at": "2026-12-21T03:25+03:00",
    "data": {
     "at": "2026-12-20 14:17:19",
     "g24": {
@@ -455,7 +455,7 @@
       "sell_old": 44.0
      }
     },
-    "ounce": 3659.330078
+    "ounce": 3672.459961
    }
   }
  },
@@ -1314,7 +1314,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-21T02:23:44+03:00",
+ "last_run": "2026-12-21T03:24:59+03:00",
  "news": {
   "tg": {
    "bunatmoad": 580,
@@ -1369,7 +1369,7 @@
    "syrmofj": 4068,
    "syrmoff": 10436,
    "syrsmot": 12005,
-   "alekhbariahsy": 246585,
+   "alekhbariahsy": 246586,
    "sana_gov": 196370,
    "alsouriyatv": 14409,
    "sypresidency": 3005,
@@ -1425,11 +1425,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2667377",
-    "https://sana.sy/?p=2667393",
-    "https://sana.sy/?p=2667390",
-    "https://sana.sy/?p=2667360",
-    "https://sana.sy/?p=2667364",
     "https://sana.sy/?p=2667448",
     "https://sana.sy/?p=2667462",
     "https://sana.sy/?p=2667455",
@@ -2024,7 +2019,12 @@
     "https://sana.sy/?p=2670826",
     "https://sana.sy/?p=2670844",
     "https://sana.sy/?p=2670842",
-    "https://sana.sy/?p=2670833"
+    "https://sana.sy/?p=2670833",
+    "https://sana.sy/?p=2670863",
+    "https://sana.sy/?p=2670860",
+    "https://sana.sy/?p=2670857",
+    "https://sana.sy/?p=2670837",
+    "https://sana.sy/?p=2670824"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -3965,7 +3965,7 @@
   "silver_buy": 215.0,
   "platinum_sell": 6700.0,
   "platinum_buy": 6200.0,
-  "ounce_usd": 3659.330078
+  "ounce_usd": 3672.459961
  },
  "extract": {
   "queue": [],
