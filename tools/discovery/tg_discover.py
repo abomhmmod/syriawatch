@@ -94,16 +94,23 @@ async def search(queries):
     found, done = {}, 0
     async with TelegramClient(StringSession(string), int(cfg['api_id']), cfg['api_hash'], receive_updates=False) as client:
         for q in queries:
-            try:
-                r = await client(functions.contacts.SearchRequest(q=q, limit=100))
-            except FloodWaitError as ex:
-                if ex.seconds > 90:
-                    print(f'flood wait {ex.seconds}s after {done} queries: stopping the search here')
+            r, flood = None, 0
+            for _ in range(2):                                    # مهلةٌ قصيرة يطلبها تيليغرام: تُنتظر وتُعاد العبارة نفسها
+                try:
+                    r = await client(functions.contacts.SearchRequest(q=q, limit=100))
                     break
-                await asyncio.sleep(ex.seconds + 2)
-                continue
-            except Exception as ex:
-                print('search error', type(ex).__name__)
+                except FloodWaitError as ex:
+                    flood = ex.seconds
+                    if flood > 90:
+                        break
+                    await asyncio.sleep(flood + 2)
+                except Exception as ex:
+                    print('search error', type(ex).__name__)
+                    break
+            if flood > 90 and r is None:
+                print(f'flood wait {flood}s after {done} queries: stopping the search here')
+                break
+            if r is None:
                 continue
             done += 1
             for ch in r.chats:
@@ -115,7 +122,7 @@ async def search(queries):
                 e['queries'].append(q)
             await asyncio.sleep(1.3)
     print(f'search: {done} of {len(queries)} queries, {len(found)} channels')
-    return found
+    return found, done
 
 
 def main():
@@ -137,7 +144,8 @@ def main():
             referred.setdefault(r, []).append(official[src])
     print(f'known official channels read: {sum(1 for v in pages.values() if v)} of {len(official)}; they refer to {len(referred)} other channels')
     # 1. البحث العامّ
-    found = asyncio.run(search(Q_HAMA + Q_SYRIA))
+    queries = Q_HAMA + Q_SYRIA
+    found, done = asyncio.run(search(queries))
     for u in referred:
         found.setdefault(u, {'user': u, 'title': '', 'verified': False, 'scam': False, 'queries': []})
     cands = {u: e for u, e in found.items() if u not in known_ids}
@@ -178,6 +186,8 @@ def main():
         for x in rows[:70]:
             print(f"  {'[حماة] ' if x['hama'] else ''}{x['name'][:55]} @{x['id']} · {x['subs']:,} · {x['last']}" + (f" · أشارت إليه: {'، '.join(x['referred_by'][:2])}" if x['referred_by'] else '') + (' · موثَّق' if x['verified'] else '') + (' · gov.sy' if x['gov_link'] else ''))
 
+    return 0 if done * 2 >= len(queries) else 3           # أقلّ من نصف العبارات بُحث بها: النتائج مكتوبة، والجولة ناقصة
+
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

@@ -1,0 +1,1125 @@
+{
+ "cache": {
+  "lirascope": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "market": {
+     "AED": {
+      "buy": 38.95,
+      "sell": 39.61,
+      "at": "2026-12-22T11:21:43.873401Z"
+     },
+     "AUD": {
+      "buy": 93.2781,
+      "sell": 94.7162,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "BHD": {
+      "buy": 382.6882,
+      "sell": 388.5884,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "BRL": {
+      "buy": 25.353,
+      "sell": 25.7439,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "CAD": {
+      "buy": 99.8409,
+      "sell": 101.3803,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "CHF": {
+      "buy": 166.0712,
+      "sell": 168.6317,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "DKK": {
+      "buy": 20.6085,
+      "sell": 20.9263,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "DZD": {
+      "buy": 1.0245,
+      "sell": 1.0403,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "EGP": {
+      "buy": 2.64,
+      "sell": 2.68,
+      "at": "2026-12-22T11:21:43.873407Z"
+     },
+     "EUR": {
+      "buy": 157.2,
+      "sell": 159.5,
+      "at": "2026-12-22T11:21:43.873373Z"
+     },
+     "GBP": {
+      "buy": 183.9729,
+      "sell": 186.8094,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "IQD": {
+      "buy": 0.0946,
+      "sell": 0.096,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "JOD": {
+      "buy": 202.9489,
+      "sell": 206.0779,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "KWD": {
+      "buy": 465.6059,
+      "sell": 472.7845,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "LYD": {
+      "buy": 21.964,
+      "sell": 22.3026,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "MAD": {
+      "buy": 13.861,
+      "sell": 14.0747,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "MYR": {
+      "buy": 34.3661,
+      "sell": 34.8959,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "NOK": {
+      "buy": 14.4614,
+      "sell": 14.6843,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "NZD": {
+      "buy": 77.2153,
+      "sell": 78.4058,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "OMR": {
+      "buy": 374.2282,
+      "sell": 379.998,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "QAR": {
+      "buy": 39.5304,
+      "sell": 40.1399,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "RUB": {
+      "buy": 1.7242,
+      "sell": 1.7508,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "SAR": {
+      "buy": 38.12,
+      "sell": 38.77,
+      "at": "2026-12-22T11:21:43.873388Z"
+     },
+     "SEK": {
+      "buy": 13.6988,
+      "sell": 13.91,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "SGD": {
+      "buy": 110.5661,
+      "sell": 112.2708,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "TND": {
+      "buy": 46.5148,
+      "sell": 47.232,
+      "at": "2026-12-22T11:22:21.039002Z"
+     },
+     "TRY": {
+      "buy": 2.83,
+      "sell": 2.87,
+      "at": "2026-12-22T11:21:43.873382Z"
+     },
+     "USD": {
+      "buy": 144.5,
+      "sell": 145.5,
+      "at": "2026-12-22T11:21:43.873334Z"
+     },
+     "ZAR": {
+      "buy": 8.1164,
+      "sell": 8.2416,
+      "at": "2026-12-22T11:22:21.039002Z"
+     }
+    },
+    "cbs": {
+     "USD": 134.5
+    },
+    "gold_usd": {
+     "14K": 67.0,
+     "18K": 87.5,
+     "21K": 102.5,
+     "22K": 106.0,
+     "24K": 118.0
+    },
+    "usdt_usd": 0.99881338
+   }
+  },
+  "sptoday": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "market": {
+     "USD": {
+      "buy": 144.5,
+      "sell": 145.5
+     },
+     "EUR": {
+      "buy": 157.2,
+      "sell": 159.5
+     },
+     "TRY": {
+      "buy": 2.83,
+      "sell": 2.87
+     },
+     "SAR": {
+      "buy": 38.12,
+      "sell": 38.77
+     },
+     "AED": {
+      "buy": 38.95,
+      "sell": 39.61
+     }
+    },
+    "fuel": {
+     "gasoline_95": 195.0,
+     "gasoline_90": 185.0,
+     "diesel": 150.0,
+     "gas_home": 1600.0
+    }
+   }
+  },
+  "cbs": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "date": "2026-12-22",
+    "rates": {
+     "KWD": 430.12,
+     "USD": 134.5,
+     "SEK": 12.81,
+     "AED": 36.62,
+     "GBP": 171.8,
+     "JOD": 189.7,
+     "EUR": 143.98,
+     "SAR": 35.86
+    }
+   }
+  },
+  "sytra": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "unit": "الليرة السورية الجديدة",
+    "fuel": {
+     "bulletin_date": "2026-11-15",
+     "issuer": "اللجنة الدائمة لتحديد أسعار المواد البترولية والثروات المعدنية — وزارة الطاقة",
+     "prices": {
+      "gasoline_95": 195,
+      "gasoline_90": 185,
+      "diesel_1": 150,
+      "diesel_heating": 115,
+      "gas_home": 1600,
+      "gas_industrial": 2560
+     },
+     "source_url": "https://sana.sy/economy/syrian-economy/2635320/",
+     "page": "https://jihat.org/prices/diesel"
+    },
+    "bread": {
+     "price": 40,
+     "weight_g": 1000,
+     "loaves": 8,
+     "price_per_kg": 40,
+     "since": "2026-06-20",
+     "page": "https://jihat.org/prices/bread"
+    },
+    "gold": {
+     "date": "2026-12-22",
+     "g21_sell": 15250,
+     "g21_buy": 14950,
+     "g18_sell": 13050,
+     "g24_sell": 17500,
+     "page": "https://jihat.org/prices/gold"
+    },
+    "usd_official": {
+     "buy": "134.00",
+     "sell": "135.00",
+     "avg": "134.50",
+     "bulletin": 239,
+     "date": "2026-12-21",
+     "page": "https://jihat.org/prices/usd"
+    },
+    "market": {
+     "source_name": "رصد جهات سورية",
+     "attribution": "جهات سورية — jihat.org",
+     "unit": "الليرة السورية الجديدة",
+     "updated_at": "2026-12-22T13:59:11+03:00",
+     "market_updated": "2026-12-22 13:57",
+     "currencies": {
+      "USD": {
+       "name_ar": "الدولار الأمريكي",
+       "buy": 147,
+       "sell": 148,
+       "avg": 147.5,
+       "prev_close": 148.5,
+       "day_high": 148.5,
+       "day_low": 147,
+       "change_day_pct": -1.01,
+       "change_week_pct": -5.56,
+       "change_month_pct": -1,
+       "change_year_pct": 29.58,
+       "page": "https://jihat.org/prices/usd"
+      },
+      "EUR": {
+       "name_ar": "اليورو",
+       "buy": 158.19,
+       "sell": 160.34,
+       "avg": 159.27,
+       "prev_close": 161.5,
+       "day_high": 161.5,
+       "day_low": 159.9,
+       "change_day_pct": -0.99,
+       "change_week_pct": -5.56,
+       "change_month_pct": -1.04,
+       "change_year_pct": 20.33,
+       "page": "https://jihat.org/prices/eur"
+      },
+      "TRY": {
+       "name_ar": "الليرة التركية",
+       "buy": 2.86,
+       "sell": 2.9,
+       "avg": 2.88,
+       "prev_close": 2.91,
+       "day_high": 2.91,
+       "day_low": 2.88,
+       "change_day_pct": -1.03,
+       "change_week_pct": -5.52,
+       "change_month_pct": -1.36,
+       "change_year_pct": 8.58,
+       "page": "https://jihat.org/prices/try"
+      },
+      "SAR": {
+       "name_ar": "الريال السعودي",
+       "buy": 38.81,
+       "sell": 39.45,
+       "avg": 39.13,
+       "prev_close": 39.18,
+       "day_high": 39.18,
+       "day_low": 38.78,
+       "change_day_pct": -1.02,
+       "change_week_pct": -5.57,
+       "change_month_pct": -1.01,
+       "change_year_pct": 28.25,
+       "page": "https://jihat.org/exchange"
+      },
+      "GBP": {
+       "name_ar": "الجنيه الإسترليني",
+       "buy": 186.21,
+       "sell": 189.14,
+       "avg": 187.68,
+       "prev_close": null,
+       "day_high": null,
+       "day_low": null,
+       "change_day_pct": null,
+       "change_week_pct": null,
+       "change_month_pct": null,
+       "change_year_pct": null,
+       "page": "https://jihat.org/exchange"
+      }
+     },
+     "page": "https://jihat.org/exchange"
+    },
+    "generated_at": "2026-12-22T11:19:49+00:00"
+   }
+  },
+  "prayer": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "date": "2026-12-22",
+    "method": "جدول وزارة الأوقاف",
+    "approx": false,
+    "iqama": {
+     "Fajr": 15,
+     "Dhuhr": 15,
+     "Asr": 15,
+     "Maghrib": 15,
+     "Isha": 15
+    },
+    "Fajr": "06:07",
+    "Sunrise": "07:38",
+    "Dhuhr": "12:33",
+    "Asr": "15:07",
+    "Maghrib": "17:27",
+    "Isha": "18:51"
+   }
+  },
+  "weather": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "now": 8.8,
+    "days": [
+     {
+      "date": "2026-12-22",
+      "max": 10.5,
+      "min": 0.4,
+      "rain": 0.0,
+      "prob": 0,
+      "code": 45
+     },
+     {
+      "date": "2026-12-23",
+      "max": 12.7,
+      "min": -0.1,
+      "rain": 0.0,
+      "prob": 0,
+      "code": 45
+     }
+    ]
+   }
+  },
+  "pma": {
+   "at": "2026-12-22T14:23+03:00",
+   "data": {
+    "at": "2026-12-22 07:23:51",
+    "g24": {
+     "syp": {
+      "buy": 17200.0,
+      "sell": 17500.0,
+      "buy_old": 17850.0,
+      "sell_old": 18150.0
+     },
+     "usd": {
+      "buy": 116.0,
+      "sell": 118.0,
+      "buy_old": 117.5,
+      "sell_old": 119.5
+     }
+    },
+    "g21": {
+     "syp": {
+      "buy": 14950.0,
+      "sell": 15250.0,
+      "buy_old": 15500.0,
+      "sell_old": 15800.0
+     },
+     "usd": {
+      "buy": 100.5,
+      "sell": 102.5,
+      "buy_old": 102.0,
+      "sell_old": 104.0
+     }
+    },
+    "g18": {
+     "syp": {
+      "buy": 12750.0,
+      "sell": 13050.0,
+      "buy_old": 13200.0,
+      "sell_old": 13500.0
+     },
+     "usd": {
+      "buy": 85.5,
+      "sell": 87.5,
+      "buy_old": 87.0,
+      "sell_old": 89.0
+     }
+    },
+    "silver": {
+     "syp": {
+      "buy": 205.0,
+      "sell": 215.0,
+      "buy_old": 220.0,
+      "sell_old": 230.0
+     },
+     "usd": {
+      "buy": 1.35,
+      "sell": 1.45,
+      "buy_old": 1.4,
+      "sell_old": 1.5
+     }
+    },
+    "platinum": {
+     "syp": {
+      "buy": 6000.0,
+      "sell": 6500.0,
+      "buy_old": 6350.0,
+      "sell_old": 6550.0
+     },
+     "usd": {
+      "buy": 39.0,
+      "sell": 44.0,
+      "buy_old": 40.0,
+      "sell_old": 45.0
+     }
+    },
+    "ounce": 3590.73999
+   }
+  }
+ },
+ "fail": {
+  "lirascope": 0,
+  "sptoday": 0,
+  "cbs": 0,
+  "sytra": 0,
+  "weather": 0,
+  "prayer": 0,
+  "wfp": 0,
+  "pma": 0
+ },
+ "adopted": {
+  "gasoline_95": {
+   "value": 195.0,
+   "date": "2026-11-15",
+   "single": false
+  },
+  "gasoline_90": {
+   "value": 185.0,
+   "date": "2026-11-15",
+   "single": false
+  },
+  "diesel": {
+   "value": 150.0,
+   "date": "2026-11-15",
+   "single": false
+  },
+  "diesel_heating": {
+   "value": 115.0,
+   "date": "2026-11-15",
+   "single": true
+  },
+  "gas_home": {
+   "value": 1600.0,
+   "date": "2026-11-15",
+   "single": false
+  },
+  "bread": {
+   "value": 40.0,
+   "date": "2026-06-20",
+   "single": true
+  }
+ },
+ "pending": {},
+ "official": {
+  "date": "2026-12-22",
+  "USD": 134.5,
+  "EUR": 143.98,
+  "src": "نشرة المصرف"
+ },
+ "ref": {
+  "market_usd": 145.5,
+  "gold21": 15250.0
+ },
+ "basket": {
+  "stamp": "[2011-04-15T00:00:00 TO 2026-11-15T23:59:59]|2026-12-06T09:21:46.594282",
+  "months": {
+   "2026-10-15": {
+    "Bread (bakery)": [
+     "1.1 KG",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Bread (shop)": [
+     "1.1 KG",
+     128.59,
+     "cereals and tubers"
+    ],
+    "Bulgur": [
+     "KG",
+     100.26,
+     "cereals and tubers"
+    ],
+    "Noodles (instant, indomie)": [
+     "Packet",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Pasta (spaghetti)": [
+     "KG",
+     129.1,
+     "cereals and tubers"
+    ],
+    "Potatoes": [
+     "KG",
+     80.13,
+     "cereals and tubers"
+    ],
+    "Rice": [
+     "KG",
+     131.92,
+     "cereals and tubers"
+    ],
+    "Wheat flour": [
+     "KG",
+     88.21,
+     "cereals and tubers"
+    ],
+    "Eggs": [
+     "30 pcs",
+     389.23,
+     "meat, fish and eggs"
+    ],
+    "Fish (tuna, canned)": [
+     "160 G",
+     162.31,
+     "meat, fish and eggs"
+    ],
+    "Livestock (sheep, two-year-old male)": [
+     "Head",
+     66974.36,
+     "meat, fish and eggs"
+    ],
+    "Meat (beef, minced)": [
+     "KG",
+     1814.1,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, legs)": [
+     "KG",
+     254.87,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, plucked)": [
+     "KG",
+     288.98,
+     "meat, fish and eggs"
+    ],
+    "Cheese": [
+     "KG",
+     328.71,
+     "milk and dairy"
+    ],
+    "Yogurt": [
+     "KG",
+     120.13,
+     "milk and dairy"
+    ],
+    "Salt (iodised)": [
+     "KG",
+     56.02,
+     "miscellaneous food"
+    ],
+    "Sugar": [
+     "KG",
+     107.82,
+     "miscellaneous food"
+    ],
+    "Bleach (chlorine)": [
+     "L",
+     103.33,
+     "non-food"
+    ],
+    "Diapers": [
+     "28 pcs",
+     361.54,
+     "non-food"
+    ],
+    "Dishwashing liquid": [
+     "900 ML",
+     243.85,
+     "non-food"
+    ],
+    "Fuel (diesel)": [
+     "L",
+     175.0,
+     "non-food"
+    ],
+    "Fuel (diesel, transport, parallel market)": [
+     "L",
+     195.0,
+     "non-food"
+    ],
+    "Fuel (gas)": [
+     "25 KG",
+     1800.0,
+     "non-food"
+    ],
+    "Fuel (gas, parallel market)": [
+     "25 KG",
+     2742.31,
+     "non-food"
+    ],
+    "Internet bundle": [
+     "1 GB",
+     240.0,
+     "non-food"
+    ],
+    "Multipurpose soap": [
+     "Bar",
+     33.33,
+     "non-food"
+    ],
+    "Sanitary pads": [
+     "10 pcs",
+     152.44,
+     "non-food"
+    ],
+    "Toothpaste": [
+     "100 ML",
+     156.67,
+     "non-food"
+    ],
+    "Wage (non-qualified labour)": [
+     "Day",
+     964.1,
+     "non-food"
+    ],
+    "Water (drinking)": [
+     "1.5 L",
+     54.49,
+     "non-food"
+    ],
+    "Oil": [
+     "L",
+     292.05,
+     "oil and fats"
+    ],
+    "Beans (white)": [
+     "KG",
+     210.0,
+     "pulses and nuts"
+    ],
+    "Chickpeas": [
+     "KG",
+     148.33,
+     "pulses and nuts"
+    ],
+    "Lentils": [
+     "KG",
+     153.71,
+     "pulses and nuts"
+    ],
+    "Apples": [
+     "KG",
+     93.33,
+     "vegetables and fruits"
+    ],
+    "Bananas": [
+     "KG",
+     148.21,
+     "vegetables and fruits"
+    ],
+    "Carrots": [
+     "KG",
+     73.46,
+     "vegetables and fruits"
+    ],
+    "Cucumbers": [
+     "KG",
+     61.54,
+     "vegetables and fruits"
+    ],
+    "Dates": [
+     "KG",
+     284.1,
+     "vegetables and fruits"
+    ],
+    "Eggplants": [
+     "KG",
+     39.23,
+     "vegetables and fruits"
+    ],
+    "Onions": [
+     "KG",
+     40.77,
+     "vegetables and fruits"
+    ],
+    "Parsley": [
+     "Packet",
+     11.79,
+     "vegetables and fruits"
+    ],
+    "Tomatoes": [
+     "KG",
+     30.0,
+     "vegetables and fruits"
+    ]
+   },
+   "2026-11-15": {
+    "Bread (bakery)": [
+     "1.1 KG",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Bread (shop)": [
+     "1.1 KG",
+     125.0,
+     "cereals and tubers"
+    ],
+    "Bulgur": [
+     "KG",
+     96.67,
+     "cereals and tubers"
+    ],
+    "Noodles (instant, indomie)": [
+     "Packet",
+     45.0,
+     "cereals and tubers"
+    ],
+    "Pasta (spaghetti)": [
+     "KG",
+     130.0,
+     "cereals and tubers"
+    ],
+    "Potatoes": [
+     "KG",
+     78.33,
+     "cereals and tubers"
+    ],
+    "Rice": [
+     "KG",
+     128.33,
+     "cereals and tubers"
+    ],
+    "Wheat flour": [
+     "KG",
+     90.0,
+     "cereals and tubers"
+    ],
+    "Eggs": [
+     "30 pcs",
+     376.67,
+     "meat, fish and eggs"
+    ],
+    "Fish (tuna, canned)": [
+     "160 G",
+     153.33,
+     "meat, fish and eggs"
+    ],
+    "Livestock (sheep, two-year-old male)": [
+     "Head",
+     66283.33,
+     "meat, fish and eggs"
+    ],
+    "Meat (beef, minced)": [
+     "KG",
+     1733.33,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, legs)": [
+     "KG",
+     256.67,
+     "meat, fish and eggs"
+    ],
+    "Meat (chicken, plucked)": [
+     "KG",
+     280.0,
+     "meat, fish and eggs"
+    ],
+    "Cheese": [
+     "KG",
+     323.33,
+     "milk and dairy"
+    ],
+    "Yogurt": [
+     "KG",
+     118.33,
+     "milk and dairy"
+    ],
+    "Salt (iodised)": [
+     "KG",
+     53.33,
+     "miscellaneous food"
+    ],
+    "Sugar": [
+     "KG",
+     103.33,
+     "miscellaneous food"
+    ],
+    "Bleach (chlorine)": [
+     "L",
+     103.33,
+     "non-food"
+    ],
+    "Diapers": [
+     "28 pcs",
+     363.33,
+     "non-food"
+    ],
+    "Dishwashing liquid": [
+     "900 ML",
+     236.67,
+     "non-food"
+    ],
+    "Fuel (diesel)": [
+     "L",
+     175.0,
+     "non-food"
+    ],
+    "Fuel (diesel, transport, parallel market)": [
+     "L",
+     195.0,
+     "non-food"
+    ],
+    "Fuel (gas)": [
+     "25 KG",
+     1800.0,
+     "non-food"
+    ],
+    "Fuel (gas, parallel market)": [
+     "25 KG",
+     2500.0,
+     "non-food"
+    ],
+    "Internet bundle": [
+     "1 GB",
+     240.0,
+     "non-food"
+    ],
+    "Multipurpose soap": [
+     "Bar",
+     33.33,
+     "non-food"
+    ],
+    "Sanitary pads": [
+     "10 pcs",
+     141.67,
+     "non-food"
+    ],
+    "Toothpaste": [
+     "100 ML",
+     156.67,
+     "non-food"
+    ],
+    "Wage (non-qualified labour)": [
+     "Day",
+     1000.0,
+     "non-food"
+    ],
+    "Water (drinking)": [
+     "1.5 L",
+     50.0,
+     "non-food"
+    ],
+    "Oil": [
+     "L",
+     286.67,
+     "oil and fats"
+    ],
+    "Beans (white)": [
+     "KG",
+     210.0,
+     "pulses and nuts"
+    ],
+    "Chickpeas": [
+     "KG",
+     136.67,
+     "pulses and nuts"
+    ],
+    "Lentils": [
+     "KG",
+     148.33,
+     "pulses and nuts"
+    ],
+    "Apples": [
+     "KG",
+     93.33,
+     "vegetables and fruits"
+    ],
+    "Bananas": [
+     "KG",
+     150.0,
+     "vegetables and fruits"
+    ],
+    "Carrots": [
+     "KG",
+     83.33,
+     "vegetables and fruits"
+    ],
+    "Cucumbers": [
+     "KG",
+     75.0,
+     "vegetables and fruits"
+    ],
+    "Dates": [
+     "KG",
+     273.33,
+     "vegetables and fruits"
+    ],
+    "Eggplants": [
+     "KG",
+     38.33,
+     "vegetables and fruits"
+    ],
+    "Onions": [
+     "KG",
+     41.67,
+     "vegetables and fruits"
+    ],
+    "Parsley": [
+     "Packet",
+     10.0,
+     "vegetables and fruits"
+    ],
+    "Tomatoes": [
+     "KG",
+     30.0,
+     "vegetables and fruits"
+    ]
+   }
+  },
+  "checked": "2026-12-22",
+  "thin": ""
+ },
+ "bulletin": "2026-12-22",
+ "started": true,
+ "last_run": "2026-12-22T14:23:48+03:00",
+ "gold": {
+  "date": "2026-12-22",
+  "time": "07:23",
+  "src": "هيئة المعادن الثمينة",
+  "url": "https://pma.gov.sy/prices",
+  "issuer": true,
+  "usd": {
+   "g24": {
+    "buy": 116.0,
+    "sell": 118.0,
+    "buy_old": 117.5,
+    "sell_old": 119.5
+   },
+   "g21": {
+    "buy": 100.5,
+    "sell": 102.5,
+    "buy_old": 102.0,
+    "sell_old": 104.0
+   },
+   "g18": {
+    "buy": 85.5,
+    "sell": 87.5,
+    "buy_old": 87.0,
+    "sell_old": 89.0
+   },
+   "silver": {
+    "buy": 1.35,
+    "sell": 1.45,
+    "buy_old": 1.4,
+    "sell_old": 1.5
+   },
+   "platinum": {
+    "buy": 39.0,
+    "sell": 44.0,
+    "buy_old": 40.0,
+    "sell_old": 45.0
+   }
+  },
+  "g24_sell": 17500.0,
+  "g24_buy": 17200.0,
+  "g21_sell": 15250.0,
+  "g21_buy": 14950.0,
+  "g18_sell": 13050.0,
+  "g18_buy": 12750.0,
+  "silver_sell": 215.0,
+  "silver_buy": 205.0,
+  "platinum_sell": 6500.0,
+  "platinum_buy": 6000.0,
+  "ounce_usd": 3590.73999
+ },
+ "days": {
+  "2026-12-15": {
+   "usd_sell": 159.5,
+   "official_usd": 134.5,
+   "gold": 16750.0,
+   "silver": 240.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-16": {
+   "usd_sell": 158.75,
+   "official_usd": 134.5,
+   "gold": 16550.0,
+   "silver": 240.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-17": {
+   "usd_sell": 158.5,
+   "official_usd": 134.5,
+   "gold": 16650.0,
+   "silver": 240.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-18": {
+   "usd_sell": 158.5,
+   "official_usd": 134.5,
+   "gold": 16650.0,
+   "silver": 240.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-19": {
+   "usd_sell": 147.0,
+   "official_usd": 134.5,
+   "gold": 15300.0,
+   "silver": 220.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-20": {
+   "usd_sell": 150.0,
+   "official_usd": 134.5,
+   "gold": 15600.0,
+   "silver": 225.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-21": {
+   "usd_sell": 149.5,
+   "official_usd": 134.5,
+   "gold": 15800.0,
+   "silver": 230.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  },
+  "2026-12-22": {
+   "usd_sell": 145.5,
+   "official_usd": 134.5,
+   "gold": 15250.0,
+   "silver": 215.0,
+   "gasoline_95": 195.0,
+   "gasoline_90": 185.0,
+   "diesel": 150.0,
+   "diesel_heating": 115.0,
+   "gas_home": 1600.0,
+   "bread": 40.0
+  }
+ },
+ "news": {
+  "fail": {}
+ },
+ "radar": {
+  "day": "2026-12-22",
+  "monthly_last": "2026-12-10"
+ }
+}

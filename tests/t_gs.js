@@ -1,18 +1,45 @@
 // تجربة مستقبِل السؤال والجواب (apps-script/Code.gs) على الحاسوب، ببدائل لخدمات Apps Script.
-//   node tests/t_gs.js                 فحوص بلا نموذج (البحث في الأرشيف وورقة الأرقام) على بيانات البوت الحيّة
+//   node tests/t_gs.js                 فحوص بلا نموذج ولا شبكة، على عيّنة tests/sample (تصنعها make_sample.py)
+//   node tests/t_gs.js --net           الفحوص نفسها على بيانات البوت الحيّة من GitHub
 //   node tests/t_gs.js --live "سؤال"   يجيب عن السؤال فعلًا (يحتاج GEMINI_API_KEY في البيئة)
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
 
+const NETWORK = process.argv.slice(2).some(a => ['--net', '--live', '--quick', '--plan'].includes(a));
+const PYTHON = process.env.PYTHON ? [process.env.PYTHON] : process.platform === 'win32' ? ['py', '-3'] : ['python3'];
+const SAMPLE = path.join(__dirname, 'sample'), asked = [];
+const damDay = ts => new Date(ts * 1000 + 3 * 3600e3).toISOString().slice(0, 10);
+let sampleNews = null;
+/** المستودع من العيّنة: أخبارها تُزاح ليكون أحدثها قبل ساعة. */
+function sample(url) {
+  asked.push(url);
+  const rel = (url.split('/syriawatch/main/')[1] || '');
+  const yes = text => ({getResponseCode: () => 200, getContentText: () => text});
+  const file = rel === 'state.json' ? 'state.json' : rel.replace(/^directory\//, 'dir-');
+  if (rel.startsWith('news/')) {
+    if (!sampleNews) {
+      sampleNews = fs.readFileSync(path.join(SAMPLE, 'news.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+      const shift = Math.floor(Date.now() / 1000) - 3600 - Math.max(...sampleNews.map(r => r.ts));
+      sampleNews.forEach(r => { r.ts += shift; });
+    }
+    const rows = sampleNews.filter(r => 'news/' + damDay(r.ts) + '.jsonl' === rel);
+    if (rows.length) return yes(rows.map(r => JSON.stringify(r)).join('\n'));
+  } else if (rel && !rel.startsWith('emb/') && fs.existsSync(path.join(SAMPLE, file))) return yes(fs.readFileSync(path.join(SAMPLE, file), 'utf8'));
+  if (!rel) throw new Error('a check asked for the network: ' + url);
+  return {getResponseCode: () => 404, getContentText: () => 'Not Found'};
+}
+
 function fetch(url, o) {
   o = o || {};
+  if (!NETWORK) return sample(url);
   const headers = Object.assign({}, o.headers || {});
   if (o.contentType) headers['Content-Type'] = o.contentType;
-  const r = cp.spawnSync('python', ['-I', path.join(__dirname, '_fetch.py')],
+  const r = cp.spawnSync(PYTHON[0], [...PYTHON.slice(1), '-I', path.join(__dirname, '_fetch.py')],
     {input: JSON.stringify({url, method: o.method || 'get', headers, payload: o.payload == null ? null : o.payload}), encoding: 'utf8', maxBuffer: 1 << 28});
   let out = {code: 0, text: ''};
   try { out = JSON.parse(r.stdout); } catch (e) {}
   return {getResponseCode: () => out.code, getContentText: () => out.text};
 }
+let locks = 0;             // القفل الممسوك الآن
 const store = {GEMINI_API_KEY: process.env.GEMINI_API_KEY || '', CHAT_ID: '1', TELEGRAM_TOKEN: ''};
 // البيانات الخاصّة: بدل Drive مجلّدٌ على الحاسوب (PRIV_DIR)، فيه hay.jsonl وملفّات social-YYYY-MM-DD.jsonl.
 let PRIV_DIR = process.env.PRIV_DIR || '';
@@ -29,8 +56,8 @@ const ctx = {
     base64Encode: a => Buffer.from(a.map(x => x & 255)).toString('base64'),
     base64Decode: s => [...Buffer.from(s, 'base64')].map(x => (x > 127 ? x - 256 : x)),
     getUuid: () => require('crypto').randomUUID(), MacAlgorithm: {HMAC_SHA_512: 512},
-    computeHmacSignature: (alg, data, key) => [...require('crypto').createHmac('sha512', Buffer.from(key.map(x => x & 255))).update(Buffer.from(data.map(x => x & 255))).digest()].map(x => (x > 127 ? x - 256 : x)), sleep: ms => cp.spawnSync('python', ['-I', '-c', 'import time,sys; time.sleep(' + ms / 1000 + ')']), formatDate: (d, tz, f) => { const s = new Date(d.getTime() + 3 * 3600e3).toISOString(); return f.length > 10 ? s.slice(0, 16).replace('T', ' ') : s.slice(0, 10); }},
-  LockService: {getScriptLock: () => ({tryLock: () => true, releaseLock: () => {}})},
+    computeHmacSignature: (alg, data, key) => [...require('crypto').createHmac('sha512', Buffer.from(key.map(x => x & 255))).update(Buffer.from(data.map(x => x & 255))).digest()].map(x => (x > 127 ? x - 256 : x)), sleep: ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, NETWORK ? ms : 1), formatDate: (d, tz, f) => { const s = new Date(d.getTime() + 3 * 3600e3).toISOString(); return f.length > 10 ? s.slice(0, 16).replace('T', ' ') : s.slice(0, 10); }},
+  LockService: {getScriptLock: () => ({tryLock: () => (locks++, true), releaseLock: () => { locks--; }})},
   ContentService: {createTextOutput: t => ({setMimeType: () => t}), MimeType: {JSON: 1}},
   ScriptApp: {getOAuthToken: () => 'x', getProjectTriggers: () => [], newTrigger: () => ({timeBased: () => ({everyMinutes: () => ({create: () => {}})})})},
   Logger: {log: console.log}, console, Date, JSON, Math, Number, String, Object, Array, RegExp, Error,
@@ -106,14 +133,24 @@ ctx.S = state;
 const facts = run('facts_(S)');
 check('facts sheet: market, official, gold, fuel, weather, prayer, basket', ['سعر السوق', 'الدولار الأمريكيّ USD', 'السعر الرسميّ', 'الذهب، ', 'بنزين 95', 'ربطة الخبز', 'طقس حماة', 'المغرب', 'مسجدك', 'سلّة حماة'].every(x => facts.includes(x))
   && /سلّة حماة[^\n]*\n- [^\n]+ \[[^\]\n]+\]: [\d,.]+/.test(facts), facts.slice(0, 300));   // مادّةٌ مسعَّرة واحدة على الأقلّ: ما يرصده البرنامج يتبدّل من شهرٍ إلى شهر
+const approx = JSON.parse(JSON.stringify(state));
+approx.cache.prayer.data.approx = true;
+ctx.S2 = approx;
+check('prayer: approximate times are called approximate, by the button and in the facts sheet; official ones are not', /≈ تقريبيّة/.test(run('qPrayer_(S2)')) && !/بحساب تطبيق «مسجدك»/.test(run('qPrayer_(S2)'))
+  && /مواقيت الصلاة[^\n]*تقريبيّة/.test(run('facts_(S2)')) && !/تقريبيّة/.test(run('qPrayer_(S)')) && !/مواقيت الصلاة[^\n]*تقريبيّة/.test(facts));
+const dd = k => damDay(Date.now() / 1000 + k * 86400);
+approx.cache.weather.data.days = [-1, 0, 1].map(k => Object.assign({}, state.cache.weather.data.days[0], {date: dd(k)}));
+const wl = run('facts_(S2)').split('\n').find(l => l.startsWith('طقس حماة'));
+check('weather: yesterday is not called today', wl.includes('يوم ' + dd(-1)) && !wl.includes('اليوم ' + dd(-1)) && wl.includes('اليوم ' + dd(0)) && wl.includes('غدًا ' + dd(1)), wl);
 check('facts sheet is compact', facts.length < 9000, facts.length);
 const news = run('loadNews_(3)');
-check('news archive loads from the repository', news.length > 300 && news[0].name && news[0].ts, news.length);
+check('news archive loads from the repository', news.length > 100 && news[0].name && news[0].ts, news.length);
 ctx.N = news;
 const r2 = run('rank_("ماذا نشرت محافظة حماة؟", N, 28)');
 check('rank on the real archive: Hama governorate posts found', r2.length > 0 && r2.some(p => /حماة|حماه/.test(p.name)), r2.slice(0, 5).map(p => p.name).join(' | '));
 // ---------- البيانات الخاصّة: مجلّدٌ تجريبيّ بأسماء وأرقام مصطنعة
 const os = require('os'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'priv-'));
+process.on('exit', () => fs.rmSync(tmp, {recursive: true, force: true}));       // ولو توقّف الملفّ في وسطه
 const today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), nowTs = Math.floor(Date.now() / 1000);
 fs.writeFileSync(path.join(tmp, 'hay.jsonl'), [
   {id: 'hay:1', kind: 'hay', source: 'دليل الحيّ (تجربة)', title: 'أرقام ضروريّة › مراكز الغاز', text: 'المركز: مركز غاز الزيتونة · المكان: شارع الورد · الرقم: 0999123456 · أين ورد: 2026-11-08 إلى 2026-11-23', url: ''},
@@ -170,14 +207,16 @@ check('follow-up: «طيب ابحث في النت أو فيسبوك» and «وم
 check('follow-up: a new full question does not, nor anything without a last question', !run('isFollow_("كم سعر الذهب اليوم في حماة؟", PREV)') && !run('isFollow_("وما مدنهم؟", null)'));
 run('saveTurn_("سؤال", "• <b>العميد</b> محمد السعود <a href=\\"https://x\\">↗ سانا</a>\\n\\n• سطر")');
 check('follow-up: the last turn is kept as plain text without links', run('lastTurn_()').a === '• العميد محمد السعود • سطر' && run('lastTurn_()').q === 'سؤال', JSON.stringify(run('lastTurn_()')));
+run('saveTurn_("ما رقم مركز الغاز؟", "مركز الزيتونة: 0999123456 و٠٩٤٤ ٥٥٥ ٦٦٦ منذ 2026-11-08")');
+check('follow-up: numbers hidden from the model are not kept in the last turn', run('lastTurn_()').a === 'مركز الزيتونة: [رقم] و[رقم] منذ 2026-11-08', run('lastTurn_()').a);
 store.LAST = JSON.stringify({at: Date.now() - 31 * 60000, q: 'x', a: 'y'});
 check('follow-up: after half an hour it is forgotten', run('lastTurn_()') === null);
 // الجولة الثانية: النموذج يطلب البحث باسمٍ لم يرد في السؤال، فيصل المنشور الذي فيه التفاصيل
 ctx.SRC = {news: [ctx.SP[0], ctx.SP[2]], social: [ctx.SP[1]], hay: [], dir: []};
 run('var _ls = loadSources_, _qv = qvec_; loadSources_ = function () { return SRC; }; qvec_ = function () { return null; }');
-const prompts = [];
+const prompts = [], schemas = [];
 ctx.FAKE2 = (p, s) => {
-  prompts.push(p);
+  prompts.push(p); schemas.push(s);
   if (prompts.length === 1) return {found: true, lines: [{text: 'من الشهداء العميد محمد السعود', ref: 1}], more: ['محمد السعود'], query: 'أسماء الضباط السوريين الذين استشهدوا في السعودية'};
   const n = (p.match(/\[(\d+)\] نبض حماة/) || [])[1];
   return {found: true, lines: [{text: 'العميد محمد السعود قياديٌّ سابق في العصائب الحمراء (غير مؤكَّد رسميًّا)', ref: Number(n)}], query: 'q'};
@@ -190,7 +229,7 @@ check('round two: the first answer is shown to the model, the answer links its p
 ctx.FAKE2 = (p, s) => ({found: true, lines: [{text: 'العميد محمد السعود', ref: 1}, {text: 'لم تذكر المصادر مدنهم', ref: 1}]});
 const a3 = run('answer_("من هم؟")');
 check('answer: a «not in the sources» line carries no link', /لم تذكر المصادر مدنهم$/.test(a3) && (a3.match(/<a |<i>↗/g) || []).length === 1, a3);
-check('round two: only the first call may ask for more (schema)', /more:/.test(prompts[0]) && !/more:/.test(prompts[1]));
+check('round two: only the first call may ask for more (schema)', 'more' in schemas[0].properties && !('more' in schemas[1].properties) && /- more:/.test(prompts[0]) && !/- more:/.test(prompts[1]));
 prompts.length = 0;
 ctx.FAKE2 = (p, s) => { prompts.push(p); return {found: true, lines: [{text: 'سطر', ref: 1}], more: []}; };
 run('answer_("كم سعر الدولار؟")');
@@ -206,6 +245,24 @@ ctx.UrlFetchApp.fetchAll = reqs => reqs.map(q => ({getResponseCode: () => 200, g
 ctx.AP = [{name: 'صحيفة الفداء', text: 'خبر قصير', url: 'https://t.me/fedaa/1', links: ['https://t.me/x', 'https://fedaa.alwehda.gov.sy/?p=132653'], ts: 5, tier: 1}];
 const arts = run('articles_(AP)');
 check('articles: the linked article (not Telegram) is read, paragraphs only, labelled', arts.length === 1 && arts[0].url === 'https://fedaa.alwehda.gov.sy/?p=132653' && /ابن مدينة حماة/.test(arts[0].text) && !/قائمة/.test(arts[0].text) && /نصّ المقال · fedaa/.test(arts[0].name), JSON.stringify(arts).slice(0, 300));
+// عنوانٌ واحد لا يُجيب لا يُضيع غيره ولا الجواب
+const page1 = ctx.UrlFetchApp.fetchAll([{}])[0], fetch0 = ctx.UrlFetchApp.fetch;
+ctx.UrlFetchApp.fetchAll = () => { throw new Error('Address unavailable'); };
+ctx.UrlFetchApp.fetch = url => { if (/dead/.test(url)) throw new Error('DNS error'); return /syriawatch/.test(url) ? fetch0(url) : page1; };
+ctx.AP2 = [{name: 'أ', text: 'قصير', url: 'https://dead.example/1', links: [], ts: 5, tier: 1}, ctx.AP[0]];
+const arts2 = run('articles_(AP2)');
+check('articles: a dead link does not lose the others', arts2.length === 1 && /ابن مدينة حماة/.test(arts2[0].text), JSON.stringify(arts2).slice(0, 200));
+run('var _ar = articles_; articles_ = function () { throw new Error("boom"); }');
+ctx.FAKE2 = (p, s) => ({found: true, lines: [{text: 'جواب الجولة الأولى', ref: 1}], more: s.properties.more ? ['محمد السعود'] : []});
+check('round two: when it breaks, the first answer still comes', run('answer_("من الشهداء؟")').includes('جواب الجولة الأولى'));
+run('articles_ = _ar');
+ctx.UrlFetchApp.fetchAll = realFetchAll;
+let tries = 0;
+ctx.UrlFetchApp.fetchAll = reqs => reqs.map(q => (/news/.test(q.url) ? (tries++, {getResponseCode: () => 503, getContentText: () => ''}) : {getResponseCode: () => 404, getContentText: () => ''}));
+run('READ_MISS = 0');
+check('repository: a part that cannot be read is tried twice and counted, a missing file is not', run('loadNews_(1)').length === 0 && tries === 2 && run('READ_MISS') === 1 && run('loadDir_()').length === 0 && run('READ_MISS') === 1);
+run('READ_MISS = 0');
+ctx.UrlFetchApp.fetch = fetch0;
 ctx.UrlFetchApp.fetchAll = realFetchAll;
 // النت: بلا مفتاح يقال ذلك بلا طلب؛ وبمفتاح Tavily يجيب من نتائجه مع روابطها
 delete store.TAVILY_KEY; delete store.WEB_DAY;
@@ -223,8 +280,25 @@ check('web: Tavily is asked with the key as a bearer header, basic depth', sentT
 check('web: the answer is labelled unverified and links its site', /ليس في مصادري/.test(w1) && w1.includes('من النت، غير موثَّق') && w1.includes('<a href="https://www.enabbaladi.net/1">↗ enabbaladi.net</a>'), w1);
 tavCode = 432;
 check('web: the monthly limit is told plainly', /حدّه الشهريّ/.test(run('web_("q", "q", true)')));
+ctx.UrlFetchApp.fetch = url => { if (/tavily/.test(url)) throw new Error('Address unavailable'); return realFetch1(url); };
+check('web: no connection to the search site is told, and thrown at nobody', /لم يُجب موقع البحث/.test(run('web_("q", "q", false)')) && /لم يُجب موقع البحث/.test(run('web_("q", "q", true)')));
 ctx.UrlFetchApp.fetch = realFetch1; delete store.TAVILY_KEY; delete store.WEB_DAY;
 run('loadSources_ = _ls; qvec_ = _qv; gemini_ = realGemini');
+// مجلّد Drive وملفّاته: خطأٌ عابر لا ينشئ ثانيًا
+let driveScript = [];
+const driveLog = [];
+ctx.HOST_DRIVE = (method, url) => { driveLog.push(method); const [c, t] = driveScript.shift() || [500, '{}']; return {getResponseCode: () => c, getContentText: () => t}; };
+run('var _dr = drive_; drive_ = function (method, url) { return HOST_DRIVE(method, url); }');
+const tryRun = code => { try { return run(code); } catch (e) { return 'threw ' + e.message; } };
+store.PRIV_FOLDER = 'old'; driveScript = [[503, 'busy']];
+check('drive: a passing error never makes a second folder', /^threw Drive لا يُجيب/.test(tryRun('folder_()')) && store.PRIV_FOLDER === 'old' && driveLog.join() === 'get');
+driveScript = [[200, '{"trashed":true}'], [200, '{"id":"new"}']];
+check('drive: a trashed folder is made again', tryRun('folder_()') === 'new' && store.PRIV_FOLDER === 'new');
+driveLog.length = 0; driveScript = [[503, ''], [200, '']];
+check('drive: a write that fails once is tried again on the same file', tryRun('privPut_("vault.json", "x", {"vault.json": "v1"})') === 'v1' && driveLog.join() === 'patch,patch');
+driveLog.length = 0; driveScript = [];
+check('drive: a file that cannot be written is not duplicated', /^threw/.test(tryRun('privPut_("vault.json", "x", {"vault.json": "v1"})')) && driveLog.join() === 'patch,patch,patch', driveLog.join());
+run('drive_ = _dr'); delete store.PRIV_FOLDER;
 // الاستقبال: المفتاح يُسجَّل عند أوّل رفع ثمّ لا يُقبل غيره، والأسماء الغريبة تُهمل
 const puts = [];
 ctx.HOST_PUT = (name, text) => { puts.push(name); return 'id-' + name; };
@@ -275,6 +349,13 @@ run('handle_("t", "1", M("📍 أخبار حماة"))');
 check('buttons: a news button asks its ready question the normal way', asked2.length === 1 && /أخبار محافظة حماة/.test(asked2[0]) && calls.map(c => c[0]).join() === 'sendChatAction,sendMessage', asked2.join());
 calls.length = 0; run('handle_("t", "1", M("ما آخر أخبار وزارة الصحّة؟"))');
 check('buttons: a typed question goes through unchanged', asked2[1] === 'ما آخر أخبار وزارة الصحّة؟');
+ctx.HOST_ASK = q => { asked2.push(q); return Array.from({length: 60}, (_, i) => '• <b>سطر ' + i + '</b> ' + 'كلمة '.repeat(20)).join('\n\n'); };
+calls.length = 0; run('handle_("t", "1", M("سؤالٌ جوابه طويل"))');
+const longA = calls.filter(c => c[0] === 'sendMessage');
+check('answer: one longer than a Telegram message is cut at a whole line and says so', longA.length === 1 && longA[0][1].text.replace(/<[^>]+>/g, '').length <= 4096 && /قُصّ الباقي/.test(longA[0][1].text)
+  && (longA[0][1].text.match(/<b>/g) || []).length === (longA[0][1].text.match(/<\/b>/g) || []).length, longA.map(c => c[1].text.length).join());
+check('answer: a cut inside a folded quote closes it', /<\/blockquote>\n\n<i>… قُصّ/.test(run('fit_("<b>س</b>\\n<blockquote expandable>" + Array(300).join("سطرٌ في القائمة\\n") + "</blockquote>")')));
+ctx.HOST_ASK = q => { asked2.push(q); return 'جواب'; };
 calls.length = 0; run('handle_("t", "1", M("/start"))');
 check('buttons: /start brings the help with the keyboard', calls.length === 1 && calls[0][1].reply_markup && calls[0][1].reply_markup.keyboard.length === 3 && /الأزرار/.test(calls[0][1].text), JSON.stringify(calls[0][1]).slice(0, 200));
 store.TELEGRAM_TOKEN = 't'; calls.length = 0; delete store.KB;
@@ -331,8 +412,14 @@ for (let k = 0; k < 600; k++) bulk.push({name: 'حساب site-' + k + '.example 
 bulk.push({name: '', value: 'x'}, {name: 'بلا قيمة', value: '  '}, {name: 'نوع خطأ', value: 5}, null);
 ctx.B5 = {key: 'k'.repeat(40), files: [], vault: bulk};
 const t0 = Date.now(), imp = run('receive_(B5)'), took = Date.now() - t0;
-check('vault: bulk import adds the valid items and skips the bad ones', imp.ok && imp.vault.added === 600 && imp.vault.updated === 0 && imp.vault.total === 602, JSON.stringify(imp.vault) + ' ' + took + 'ms');
+check('vault: bulk import adds the valid items and skips the bad ones', imp.ok && imp.vault.added === 600 && imp.vault.updated === 0 && imp.vault.total === 602 && locks === 0, JSON.stringify(imp.vault) + ' ' + took + 'ms');
 check('vault: importing the same list again updates instead of duplicating', (r => r.vault.added === 0 && r.vault.updated === 600 && r.vault.total === 602)(run('receive_(B5)')));
+ctx.B9 = {key: 'k'.repeat(40), files: [], vault: [{name: 'حساب site-3.example · user3', value: 'كلمةٌ أقدم'}, {name: 'حساب site-3.example · user3', value: 'كلمةٌ أقدم'},
+  {name: 'حساب dots.example · a.b', value: 'واحد'}, {name: 'حساب dots.example · a_b', value: 'اثنان'}]};
+const imp9 = run('receive_(B9)').vault, imp9b = run('receive_(B9)').vault;
+check('vault: another value under a saved name never replaces it, both stay; names that differ by a dot stay two', imp9.added === 1 && imp9.copies === 2 && imp9.updated === 1 && imp9b.copies === 0 && imp9b.added === 0
+  && send('خاص site-3.example user3').includes('p-3-x') && send('خاص site-3.example user3 نسخة').includes('كلمةٌ أقدم') && (o => o.includes('واحد') && o.includes('اثنان'))(send('خاص dots.example')), JSON.stringify([imp9, imp9b]));
+['حساب site-3.example · user3 · نسخة 2', 'حساب dots.example · a.b', 'حساب dots.example · a_b · نسخة 2'].forEach(n => send('احذف: ' + n));
 ctx.B6 = {key: 'z'.repeat(40), files: [], vault: [{name: 'دخيل', value: 'x'}]};
 check('vault: an import with a wrong key is refused', run('receive_(B6)').ok === false && !send('خاص دخيل').includes('<tg-spoiler>'));
 out = send('خاص site-77.example');
@@ -346,9 +433,43 @@ store.VAULT_DEL = JSON.stringify([[201, 1], [202, Math.floor(Date.now() / 1000) 
 calls.length = 0; run('poll()');
 check('vault: due replies are deleted on the next minute, later ones wait', calls.some(c => c[0] === 'deleteMessage' && c[1].message_id === 201) && !calls.some(c => c[0] === 'deleteMessage' && c[1].message_id === 202)
   && JSON.parse(store.VAULT_DEL).length === 1);
-ctx.B4 = {key: 'k'.repeat(40), files: [], keep: ['hay.jsonl']};
+// حذفٌ لم يتمّ يُعاد، وما يرفض تيليغرام حذفه نهائيًّا يُترك
+const tgOk = ctx.HOST_TG;
+let delAnswer = {ok: false, description: 'Too Many Requests: retry after 5'};
+ctx.HOST_TG = (method, payload) => (method === 'deleteMessage' ? (calls.push([method, payload]), delAnswer) : tgOk(method, payload));
+const nowS = Math.floor(Date.now() / 1000);
+store.VAULT_DEL = JSON.stringify([[301, nowS - 60], [302, nowS - 48 * 3600]]);
+run('poll()');
+check('vault: a reply whose deletion failed is tried again the next minute, up to two days', store.VAULT_DEL === JSON.stringify([[301, nowS - 60]]), store.VAULT_DEL);
+delAnswer = {ok: false, description: 'Bad Request: message to delete not found'};
+run('poll()');
+check('vault: a reply that is already gone is let go', store.VAULT_DEL === '[]', store.VAULT_DEL);
+delAnswer = {ok: false, description: 'x'};
+send('احفظ: حذفٌ متعثّر = 1');
+check('vault: a saved message that could not be deleted is queued for the next minute', JSON.parse(store.VAULT_DEL).some(x => x[0] === 5), store.VAULT_DEL);
+ctx.HOST_TG = tgOk; store.VAULT_DEL = '[]'; send('احذف: حذفٌ متعثّر');
+// حفظٌ تعذّر: رسالته تبقى أمامه ويُقال له
+const putOk = ctx.V_PUT;
+ctx.V_PUT = () => { throw new Error('Drive: 503'); };
+out = send('احفظ: مهمّ = لا يضيع');
+check('vault: when saving fails his message is not deleted, and he is told it was not saved', !deleted() && /لم تُحفظ المعلومة، ورسالتك باقية/.test(out) && !out.includes('لا يضيع'), out);
+ctx.V_PUT = putOk;
+const lockOk = ctx.LockService;
+ctx.LockService = {getScriptLock: () => ({tryLock: () => false, releaseLock: () => {}})};
+ctx.B10 = {key: 'k'.repeat(40), files: [], vault: [{name: 'متزامن', value: '1'}]};
+let busy = '';
+try { run('receive_(B10)'); } catch (e) { busy = e.message; }
+check('vault: an import while the minute timer writes waits, then says so and changes nothing', /مشغول/.test(busy) && FILES['vault.json'].length > 0);
+ctx.LockService = lockOk;
+check('vault: and it is not there', !send('خاص متزامن').includes('<tg-spoiler>'));
+const driveCalls = [], vaultBefore = FILES['vault.json'];
+ctx.HOST_DRIVE = (method, url) => { driveCalls.push(method + ' ' + url); return {getResponseCode: () => 200, getContentText: () => '{}'}; };
+run('drive_ = function (method, url) { return HOST_DRIVE(method, url); }');
+store.PRIV_FILES = JSON.stringify({'hay.jsonl': 'id-hay', 'social-2026-01-01.jsonl': 'id-old'});
+ctx.B4 = {key: 'k'.repeat(40), files: [{name: 'vault.json', text: 'evil'}], keep: ['hay.jsonl']};
 run('receive_(B4)');
-check('vault: the PC upload and its pruning never touch the vault file', store.VAULT_ID === 'id-vault.json' && !!FILES['vault.json']);
+check('vault: the PC upload and its pruning never touch the vault file', store.VAULT_ID === 'id-vault.json' && FILES['vault.json'] === vaultBefore
+  && driveCalls.length === 1 && /^delete .*id-old$/.test(driveCalls[0]), driveCalls.join());
 // ---------- سؤالٌ عاديّ يجمع الخاصّ والعامّ: النموذج يقسّم نصّ السؤال فقط، والكود يبحث في القسم الخاصّ.
 // أرقام الناس ليست في القسم (2026-12-09): طلبها يذهب إلى الجواب العاديّ ومعه سطر «مراقب الهاتف»، ولو بقي في القسم مدخلٌ قديم «هاتف …».
 ctx.B7 = {key: 'k'.repeat(40), files: [], vault: [{name: 'هاتف ابي', value: '0999000111'}, {name: 'هاتف سامر الأبيض', value: '0999000222'},
@@ -528,8 +649,6 @@ check('radar: what it applied is removed, the rest stays', after.ok && after.rad
 check('radar: another key gets nothing', run('receive_({key: "z".repeat(40), radar_pull: true})').ok === false);
 check('radar: an ordinary sentence is not taken as a reply', run('norm_("أضف سعر الذهب").match(RADAR_RE)') === null && run('norm_("اضف 12و 3").match(RADAR_RE)') !== null);
 check('radar: its directory is read for answers', run('DIRS').indexOf('radar') >= 0);
-
-fs.rmSync(tmp, {recursive: true, force: true});
 
 console.log('\nfacts sheet: ' + facts.length + ' chars · archive: ' + news.length + ' posts · top for Hama: ' + r2.slice(0, 4).map(p => p.name).join('، '));
 console.log(fails ? '\nFAILED: ' + fails : '\nALL PASSED');

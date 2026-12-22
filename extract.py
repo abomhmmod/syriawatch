@@ -231,14 +231,17 @@ def run(root, state, added, now_ts, ask=None, cap=12):
             return []
         ask = lambda prompt, model: news.gemini(prompt, key, models=[model], timeout=75, schema=SCHEMA, temp=0, tag='extract')
     want = set(queue)
-    items = [r for r in news.recent(root, now_ts - 72 * 3600, now_ts + 3600) if r['id'] in want][-cap:]
+    items = [r for r in news.recent(root, now_ts - 72 * 3600, now_ts + 3600) if r['id'] in want]
+    found = {r['id'] for r in items}
+    queue[:] = [i for i in queue if i in found]          # ما خرج من نافذة الثلاثة أيّام لا يُسأل عنه
+    items = items[-cap:]
     if not items:
-        queue.clear()
         return []
     facts = extract(items, current_values(state), ask)
     if facts is None:
         return []
-    queue.clear()
+    asked = {r['id'] for r in items}                     # ما زاد على cap يبقى للساعة التالية، فلا يُمحى قبل أن يُقرأ
+    queue[:] = [i for i in queue if i not in asked]
     ex = state.setdefault('extracted', {})
     for f in sorted(facts, key=lambda f: f['ts']):
         if f['key'] not in ex or f['ts'] >= ex[f['key']]['ts']:

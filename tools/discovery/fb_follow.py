@@ -12,9 +12,9 @@ SLUGS = ["profile.php?id=100069162221290", "hama.gov.sy", "HamaCityCouncil", "pr
 if len(sys.argv) > 2:                                    # قائمة صفحات أخرى من ملفّ
     SLUGS = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"pages": {}, "notes": []}
-done = sw.load(sw.FOLLOW_DONE, {})
 if not sw.take_lock(wait=900):
-    res["notes"].append("lock busy"); OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"); sys.exit(2)
+    sys.exit(2)                                          # القفل مشغول: يقوله رمز الخروج وحده
+done = sw.load(sw.FOLLOW_DONE, {})                       # بعد القفل: قد يكتب SocialWatch في السجلّ ونحن ننتظره
 stop = None
 try:
     from playwright.sync_api import sync_playwright

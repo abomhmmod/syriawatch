@@ -84,19 +84,26 @@ def tg_parse(page):
     return sorted(out, key=lambda r: r['n'])
 
 
-def read_channel(src, last, now, pages=4, first_hours=48):
+def read_channel(src, last, now, pages=20, first_hours=48):
     """الجديد من قناة: كلّ ما رقمه أكبر من last. إن سبقت الصفحةُ الأولى آخرَ ما رأيناه قُرئت صفحاتٌ أقدم (حتّى pages).
     أوّل مرّة (last فارغ): منشورات آخر first_hours ساعة من الصفحة الأولى وحدها."""
     posts, before = [], None
     for _ in range(pages):
         page = tg_parse(fetch(f'https://t.me/s/{src["id"]}' + (f'?before={before}' if before else '')))
         if not page:
+            if before is None and last is not None:                    # كانت تُقرأ ولم يبق فيها شيء: حُذفت أو غُيّر اسمها أو أُغلقت معاينتها
+                raise RuntimeError('no posts on the preview page')
             break
+        if before is None and last and page[-1]['n'] < last / 2 and (page[-1]['ts'] or 0) > now - 60 * 86400:
+            last = None                                                # قناةٌ أُنشئت من جديد بالاسم نفسه، فعادت أرقامها من الواحد
         posts = page + posts
         if last is None or page[0]['n'] <= last + 1:
             break
         before = page[0]['n']
         time.sleep(0.5)
+    else:
+        if last is not None:
+            print(f'news source {src["id"]}: posts {last + 1} to {posts[0]["n"] - 1} were not read (more than {pages} pages)', file=sys.stderr)
     if last is None:
         posts = [p for p in posts if p['ts'] and p['ts'] >= now - first_hours * 3600]
     seen, items = set(), []
@@ -146,7 +153,10 @@ def rss_parse(xml):
 def read_rss(src, seen, now, first_hours=48):
     first = not seen
     items, guids = [], []
-    for r in rss_parse(fetch(src['url'])):
+    rows = rss_parse(fetch(src['url']))
+    if not rows:
+        raise RuntimeError('no items in the feed')
+    for r in rows:
         guids.append(r['guid'])
         if r['guid'] in seen or (first and r['ts'] and r['ts'] < now - first_hours * 3600):
             continue

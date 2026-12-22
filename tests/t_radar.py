@@ -34,6 +34,9 @@ for t, want in (('مديرية تربية حلب', 'جهة محافظةٍ أخر
                 ('الهيئة السيبرانية لإقليم الساحل السوري', 'جهة محافظةٍ أخرى'), ('المؤسسة العامة للنقل البحري في الساحل السوري', None),
                 ('هيئة التخطيط والإحصاء السورية', None)):
     check(f'scope: {t} → {want}', radar.scope(t) == want, radar.scope(t))
+for t, h, want in (('المؤسسة العامة للمعارض والأسواق الدولية', '', None), ('Damascus International Airport', 'dam-airport.gov.sy', None),
+                   ('جامعة الوطنية الدولية', '', 'جهةٌ خاصّة'), ('International University', 'iu.edu.sy', 'جهةٌ خاصّة')):
+    check(f'scope: {t} ({h or "بلا موقع"}) → {want}', radar.scope(t, host=h) == want, radar.scope(t, host=h))
 check('junk: default pages, logins, bare host, coming soon',
       all(radar.junk(x, 'a.gov.sy') for x in ('Domain Default page', 'a.gov.sy', 'قريباً | مطار', 'Login', 'ITTC', ''))
       and not radar.junk('الهيئة العامة للإحصاء', 'a.gov.sy') and radar.junk('منصة', 'a.gov.sy', 'https://a.gov.sy/site-login'))
@@ -123,6 +126,56 @@ calls.clear()
 R['seen_hosts'].remove('new-platform.sy')
 radar.daily(tmp, state, srcs, T1 + timedelta(hours=2), crt=crt, tg_lookup=tg_lookup, site_lookup=site_lookup)
 check('rejected: never proposed again', R['pending'] == {} and 'new-platform.sy' not in calls)
+
+# موافقةٌ على موقعٍ لا يُجيب: يبقى برقمه ولا يُقال أُضيف
+s2 = {'radar': {'pending': {'4': {'key': 'site:down.sy', 'kind': 'site', 'value': 'down.sy', 'name': 'منصّة نائمة', 'field': 'أخرى', 'link': 'https://down.sy', 'via': 'x'}}}}
+msg, ch = radar.apply(s2, copy.deepcopy(srcs), [{'id': 'd9', 'op': 'add', 'n': [4]}], tmp, tg_lookup=tg_lookup, site_lookup=lambda h: None)
+check('approve: a site that does not answer stays as proposal 4 and is not called added', not ch and '4' in s2['radar']['pending'] and 'لم يُجب' in msg and '4. منصّة نائمة' in msg
+      and 'أُضيف بموافقتك' not in msg and not s2['radar'].get('added'), msg)
+# ما زاد على حدّ اليوم، وما ذكره خبرٌ ولم يُجب: يُفحصان لاحقًا
+base2 = Path(tempfile.mkdtemp())
+s3 = {'radar': {'day': '2026-11-30', 'crt_ok': '2026-11-01'}}
+(base2 / 'news').mkdir()
+np = [{'src': 'a', 'name': 'محافظة', 'tier': 1, 'ts': int(T0.timestamp()) - 60, 'url': 'u', 'text': f'أطلقنا منصّة https://p{k}.example.sy'} for k in range(3)]
+np.append({'src': 'a', 'name': 'محافظة', 'tier': 1, 'ts': int(T0.timestamp()) + 40 * 86400, 'url': 'u', 'text': 'خبرٌ من المستقبل'})
+(base2 / 'news' / f'{T0:%Y-%m-%d}.jsonl').write_text(''.join(json.dumps(p, ensure_ascii=False) + '\n' for p in np), encoding='utf-8')
+real_max, radar.SITES_A_DAY = radar.SITES_A_DAY, 2
+asked3 = []
+look3 = lambda h: (asked3.append(h), None if h == 'p0.example.sy' else {'title': 'منصّة خدمات', 'rss': None, 'tg': [], 'data': False, 'url': f'https://{h}/', 'board': False})[1]
+
+
+def no_crt():
+    raise OSError('502')
+
+
+radar.daily(base2, s3, {'telegram': [], 'rss': []}, T0, crt=no_crt, tg_lookup=tg_lookup, site_lookup=look3)
+check('news time mark never runs ahead of the clock', s3['radar']['news_ts'] == int(T0.timestamp()), s3['radar']['news_ts'])
+n1 = list(asked3)
+radar.daily(base2, s3, {'telegram': [], 'rss': []}, T0 + timedelta(days=1), crt=no_crt, tg_lookup=tg_lookup, site_lookup=look3)
+check('sites beyond the daily limit are examined the next day', len(n1) == 2 and sorted(asked3) == ['p0.example.sy', 'p1.example.sy', 'p2.example.sy'], asked3)
+radar.daily(base2, s3, {'telegram': [], 'rss': []}, T0 + timedelta(days=16), crt=no_crt, tg_lookup=tg_lookup, site_lookup=look3)
+check('a news site that did not answer is asked again after two weeks', asked3.count('p0.example.sy') == 2, asked3)
+radar.SITES_A_DAY = real_max
+w = radar.weekly(dict(s3, news={'fail': {'gone': 100, 'ok': 2}}), {'telegram': [{'id': 'gone', 'name': 'قناة محذوفة'}, {'id': 'ok', 'name': 'سليمة'}], 'rss': []}, base2, {}, datetime(2026, 12, 18, 9, 0, tzinfo=TZ))
+check('weekly: a certificate log silent for weeks and a source that cannot be read are said', 'سجلّ شهادات الأمان لا يُجيب منذ 2026-11-01' in w and 'قناة محذوفة' in w and 'سليمة' not in w, w)
+shutil.rmtree(base2, ignore_errors=True)
+t_, seen_to = radar.time.monotonic, []
+clock = [0.0]
+radar.time.monotonic = lambda: clock[0]
+real_fetch, real_sleep = radar.fetch, radar.time.sleep
+
+
+def hang(url, timeout=18, limit=0):
+    seen_to.append(timeout); clock[0] += timeout; raise TimeoutError
+
+
+radar.fetch, radar.time.sleep = hang, lambda s: clock.__setitem__(0, clock[0] + s)
+try:
+    radar.crt_hosts()
+except TimeoutError:
+    pass
+radar.time.monotonic, radar.fetch, radar.time.sleep = t_, real_fetch, real_sleep
+check('certificate log that hangs: 150 seconds at most, both domains tried', clock[0] <= 151 and len(seen_to) == 2, (clock, seen_to))
 
 # ---------- الرسالة الأسبوعيّة
 cfg = {'bulletin_hour': 7}

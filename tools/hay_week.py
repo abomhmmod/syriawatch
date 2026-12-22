@@ -22,6 +22,7 @@ STATE = LOCAL / 'hay_week_state.json'
 GROUPS = LOCAL / 'hay_groups.json'
 DB = Path(r'D:\Work\Bots\MsgKeeper\data\archive.sqlite3')
 FIRST_CUT = '2026-11-23 10:42'              # آخر رسالةٍ في الجرد الأوّل (local/hay_dump.txt)
+OVERLAP = 7 * 86400                         # يُعاد النظر في آخر أسبوع: رسالةٌ وصلت الأرشيف متأخّرة، أو صوتيّةٌ كُتب نصُّها بعد التصدير
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 
 
@@ -42,9 +43,10 @@ def export():
     groups = load(GROUPS, {})['groups']
     con = sqlite3.connect(f'file:{DB.as_posix()}?mode=ro', uri=True)
     rows = con.execute(f"select chat_id, sender, date, text, media, transcript, deleted_at from messages where platform = 'wa' and chat_id in "
-                       f"({','.join('?' * len(groups))}) and date > ? order by chat_id, date", list(groups) + [cut]).fetchall()
+                       f"({','.join('?' * len(groups))}) and date > ? order by chat_id, date", list(groups) + [cut - OVERLAP]).fetchall()
     con.close()
-    by = {}
+    by, late, n = {}, 0, 0
+    read = '\n'.join(p.read_text(encoding='utf-8') for p in [LOCAL / 'hay_dump.txt'] + sorted(WEEKS.glob('*.txt')) if p.exists())
     for chat, sender, date, text, media, transcript, deleted in rows:
         body = (text or '').strip()
         if media:
@@ -53,8 +55,14 @@ def export():
             body += f' [نصّ الرسالة الصوتيّة: {transcript.strip()}]'
         if deleted:
             body += ' [حذفها صاحبها]'
-        by.setdefault(chat, []).append(f'[{datetime.fromtimestamp(date):%Y-%m-%d %H:%M}] {sender or "؟"}: {body}')
-    out = [f'رسائل مجموعات الحيّ من {datetime.fromtimestamp(cut):%Y-%m-%d %H:%M} إلى الآن ({len(rows)} رسالة)']
+        line = f'[{datetime.fromtimestamp(date):%Y-%m-%d %H:%M}] {sender or "؟"}: {body}'
+        if date <= cut:                         # من أيّام التصدير السابق: لا يُعاد إلّا ما لم يُقرأ يومها
+            if line in read:
+                continue
+            late += 1
+        n += 1
+        by.setdefault(chat, []).append(line)
+    out = [f'رسائل مجموعات الحيّ من {datetime.fromtimestamp(cut):%Y-%m-%d %H:%M} إلى الآن ({n} رسالة' + (f'، منها {late} وصلت متأخّرة أو تغيّرت' if late else '') + ')']
     for chat, label in groups.items():
         lines = by.get(chat, [])
         out.append(f'\n######## المجموعة: {label} ({len(lines)} رسالة)\n')
@@ -64,8 +72,8 @@ def export():
     save(STATE, st)
     BACKUPS.mkdir(exist_ok=True)
     shutil.copy(GUIDE, BACKUPS / f'دليل-الحيّ.{datetime.now():%Y%m%d-%H%M}.html')
-    print(f'{len(rows)} new message(s): ' + ', '.join(f'{groups[c]} {len(v)}' for c, v in by.items()) + f' → {NEW}')
-    return len(rows)
+    print(f'{n} new message(s): ' + ', '.join(f'{groups[c]} {len(v)}' for c, v in by.items()) + f' → {NEW}')
+    return n
 
 
 def digits(s):
@@ -78,6 +86,7 @@ def check():
     corpus = [LOCAL / 'hay_dump.txt', NEW] + sorted(WEEKS.glob('*.txt'))
     seen = digits(' '.join(p.read_text(encoding='utf-8') for p in corpus if p.exists()).replace('\n', ' '))
     raw = ' '.join(p.read_text(encoding='utf-8').translate(AR) for p in corpus if p.exists())
+    whole = set(re.findall(r'\d+', re.sub(r'^\[\d{4}-\d\d-\d\d \d\d:\d\d\]', ' ', raw, flags=re.M)))        # أعدادٌ كاملة، بلا وقت الرسالة
     nums = set(re.findall(r'class="num">([^<]+)<', html))
     bad = []
     for n in nums:
@@ -89,6 +98,10 @@ def check():
             variants.add('0' + d[3:])
         if d.startswith('00963'):
             variants.add('0' + d[5:])
+        if len(d) < 7:                          # القصير (طوارئ) يُطابَق عددًا كاملًا: داخل سلسلة الأرقام كلّها يُرى أيّ ثلاث خانات
+            if d not in whole and d not in re.findall(r'\d+', re.sub(r'(?<=\d)[ \-](?=\d)', '', raw)):
+                bad.append(n)
+            continue
         if not any(v and (v in seen or v in re.sub(r'[\s\-]', '', raw)) for v in variants):
             bad.append(n)
     if bad:
@@ -108,7 +121,7 @@ def done():
     st = load(STATE, {})
     WEEKS.mkdir(exist_ok=True)
     if NEW.exists():
-        shutil.copy(NEW, WEEKS / f'{datetime.now():%Y-%m-%d}.txt')
+        shutil.copy(NEW, WEEKS / f'{datetime.now():%Y-%m-%d-%H%M}.txt')
     r = subprocess.run([sys.executable, str(BASE / 'tools' / 'push_private.py'), '--force'], capture_output=True, text=True, encoding='utf-8')
     print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
     if r.returncode:

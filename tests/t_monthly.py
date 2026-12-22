@@ -2,7 +2,7 @@
 ما يُفحص: أنّ الأداة المعطّلة لا تمرّ صامتة (تُكتب في السجلّ وفي ملاحظات الجولة التي يعرضها سطر البحث الشهريّ في رسالة
 الجمعة)، وأنّ انقطاع الشبكة ما زال يُعاد، وأنّ أدوات فيسبوك لا تطلب من SocialWatch اسمًا لم يعد فيه.
   python tests/t_monthly.py            (من مجلّد البوت)"""
-import ast, json, sys, tempfile
+import ast, atexit, json, shutil, sys, tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True          # لا يُكتب __pycache__ في مجلّد SocialWatch حين يُقرأ sw/api.py منه
@@ -23,6 +23,7 @@ def check(name, cond, extra=''):
 
 
 tmp = Path(tempfile.mkdtemp())
+atexit.register(shutil.rmtree, tmp, ignore_errors=True)
 logs, slept, calls = [], [], []
 monthly.log = lambda msg: logs.append(msg)
 monthly.gap = lambda: slept.append('gap')
@@ -164,6 +165,87 @@ real_sw, monthly.SW = monthly.SW, tmp
 check('pages: a page whose follow ended in an error is a candidate again; every other verdict stays dealt with',
       monthly.followed_before() == {'done1', 'old', 'nobtn'}, monthly.followed_before())
 monthly.SW = real_sw
+
+# ---------- قفلٌ كان مشغولًا مرّة ثمّ نجحت الإعادة: ليس توقّفًا، وملاحظةٌ قديمة لا تُحسب على الاستدعاء الجديد
+R, d = fresh('old_note')
+(d / 'search.json').write_text(json.dumps({'search': {}, 'pages': {}, 'notes': ['lock busy', 'logged out']}), encoding='utf-8')
+state['n'] = 1
+monthly.fb = flaky
+ok = monthly.stage_search(R, d, {})
+check('search: a stop written by an earlier call is not charged to this one', ok is True and R['notes'] == [], (ok, R['notes']))
+R, d = fresh('busy')
+monthly.fb = lambda args, timeout=5400: (2, 'lock busy')
+ok = monthly.stage_search(R, d, {})
+check('search: a lock that stayed busy through every try is still said', ok is False and R['notes'] == ['فيسبوك: توقّف البحث (مراقب الصفحات ظلّ يعمل ساعات)'], R['notes'])
+
+# ---------- قنوات تيليغرام: ما يُعدّ دليلًا، وما يُحسب معروضًا
+ch = lambda i, **k: dict({'id': i, 'name': f'مديرية الصحة {i}', 'desc': '', 'level': 'مؤكَّد', 'age_days': 3, 'subs': 900, 'verified': False, 'gov_link': False, 'referred_by': []}, **k)
+CH = [ch('RealOne', gov_link=True, desc='الموقع moh.gov.sy'), ch('FakeOne', gov_link=True, desc='الموقع moh.gov.sy'), ch('Dead1', gov_link=True, desc='down.gov.sy'),
+      ch('Blue1', verified=True), ch('Silent1', level='مرجَّح', age_days=200), ch('Small1', level='مرجَّح', subs=9), ch('Claims1', level='مرجَّح')]
+
+
+def site(url, *a, **k):
+    if 'down.' in url:
+        raise OSError('no answer')
+    return url, '<a href="https://t.me/realone">تيليغرام</a><a href="https://t.me/FakeOne_other">x</a>'
+
+
+real = monthly.HERE, monthly.MK_PY, monthly.run, monthly.radar.fetch, monthly.radar.scope
+R, d = fresh('tg')
+monthly.HERE, monthly.MK_PY, monthly.radar.fetch, monthly.radar.scope = tmp, Path(sys.executable), site, lambda *a, **k: ''
+tool_out = [0, 'search: 90 of 90 queries, 7 channels']
+
+
+def tg_tool(cmd, timeout=0):
+    (tmp / 'tg_candidates.json').write_text(json.dumps({'channels': CH}, ensure_ascii=False), encoding='utf-8')
+    return tuple(tool_out)
+
+
+monthly.run = tg_tool
+st = {'tg_known': ['old1']}
+monthly.stage_tg(R, d, st)
+got = {x['id']: x['proof'] for x in R['tg']}
+check('telegram: a government site in the description counts only when that site links to the channel',
+      got == {'RealOne': 3, 'FakeOne': 1, 'Dead1': 1, 'Blue1': 3, 'Claims1': 1}, got)
+check('telegram: silent and small channels are not counted as offered', not {'silent1', 'small1'} & set(st['tg_known']) and {'old1', 'claims1', 'fakeone'} <= set(st['tg_known']), st)
+CH[4]['age_days'] = 1
+monthly.stage_tg(R, d, st)
+got = [x['id'] for x in R['tg']]
+check('telegram: the silent one is offered the day it wakes, and a weak one is offered once', got == ['RealOne', 'Blue1', 'Silent1'], got)
+tool_out[:] = [3, 'search: 10 of 90 queries, 2 channels']
+R['notes'].clear()
+monthly.stage_tg(R, d, st)
+check('telegram: a search that mostly failed is said in the notes', R['notes'] == ['تيليغرام: بحثٌ ناقص (10 عبارة من 90)'], R['notes'])
+monthly.HERE, monthly.MK_PY, monthly.run, monthly.radar.fetch, monthly.radar.scope = real
+
+# ---------- جولتان في يومٍ واحد: لكلٍّ معرّفها ومجلّدها، واليوم وحده يُحسب به الموعد
+ids = []
+keep = {k: getattr(monthly, k) for k in ('STATE', 'LOCKF', 'HERE', 'STAGES', 'refresh_sources')}
+monthly.STATE, monthly.LOCKF, monthly.HERE, monthly.refresh_sources = tmp / 'state.json', tmp / 'm.lock', tmp, lambda d: None
+monthly.STAGES = [('tg', lambda R, d, st: ids.append((R['id'], d.name)))]
+argv, sys.argv = sys.argv, ['monthly.py', '--now']
+real_dt = monthly.datetime
+
+
+class Clock(real_dt):
+    at = real_dt(2026, 12, 27, 9, 5)
+
+    @classmethod
+    def now(cls, tz=None):
+        return cls.at
+
+
+monthly.datetime = Clock
+monthly.main()
+Clock.at = real_dt(2026, 12, 27, 18, 40)
+monthly.main()
+sys.argv = ['monthly.py']
+monthly.main()                                    # لم يحن الموعد: لا جولة
+check('round: two in one day keep two ids and two folders, and the date alone sets the next one',
+      ids == [('2026-12-27-0905',) * 2, ('2026-12-27-1840',) * 2] and monthly.load(tmp / 'state.json', {})['last_done'] == '2026-12-27', ids)
+sys.argv, monthly.datetime = argv, real_dt
+for k, v in keep.items():
+    setattr(monthly, k, v)
 
 # ---------- ما يُرفع إلى المستودع العامّ: اسم الخطأ وحده، لا نصّ المخرج
 check('notes: the error is named, the output text never copied', monthly.tool_error(1, TRACE) == 'AttributeError'

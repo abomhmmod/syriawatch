@@ -24,6 +24,7 @@ if '--save' in sys.argv:
     (FX / 'sp_energy.html').write_text(sb.fetch('https://sp-today.com/energy'), encoding='utf-8')
     (FX / 'cbs.html').write_text(sb.fetch('https://cb.gov.sy/'), encoding='utf-8')
     (FX / 'pma_bulletin.json').write_text(sb.fetch(sb.PMA_JSON), encoding='utf-8')
+    (FX / 'mow_805.json').write_text(json.dumps(sb.mow_table(json.loads((HERE.parent / 'config.json').read_text(encoding='utf-8'))['prayer']), separators=(',', ':')), encoding='utf-8')
     print('saved'); sys.exit(0)
 
 # ---------- المواقيت: جدول الوزارة كما يقرؤه «مسجدك» (2026-12-21)
@@ -106,9 +107,8 @@ for name, bad in (('no carat 21', dict(pma_json('2026-11-26 07:17:16'), items=[]
         sb.parse_pma(bad); check(f'pma: refuses {name}', False)
     except RuntimeError:
         check(f'pma: refuses {name}', True)
-if (FX / 'pma_bulletin.json').exists():
-    live = sb.parse_pma(json.loads((FX / 'pma_bulletin.json').read_text(encoding='utf-8')))
-    check('pma: the saved live answer parses', live['g21']['syp']['sell'] > 1000 and 'g18' in live and 'silver' in live, live)
+live = sb.parse_pma(json.loads((FX / 'pma_bulletin.json').read_text(encoding='utf-8')))
+check('pma: the saved live answer parses', live['g21']['syp']['sell'] > 1000 and 'g18' in live and 'silver' in live, live)
 
 # ---------- القواعد
 os.environ['SYRIAWATCH_NOW'] = '2026-12-01T10:00:00+03:00'
@@ -190,7 +190,7 @@ check('same value: no second alert', a == [])
 d7['lirascope']['market']['USD'] = {'buy': 150.0, 'sell': 150.5}
 a, f = step(st, d7)
 check('market falls 2.6%: alert says fell', len(a) == 1 and 'انخفض 2.6%' in a[0], a)
-check('market differs from sp-today by >1%: both shown', f['market_alt'] is None)
+check('market within 1% of sp-today: the second source is not shown', f['market_alt'] is None)
 d8 = copy.deepcopy(d7); d8['sptoday']['market']['USD'] = {'buy': 147.0, 'sell': 147.5}
 a, f = step(st, d8)
 bt = sb.board_text(f, cfg)
@@ -249,10 +249,14 @@ sent = []
 
 
 class FakeTG:
+    refuse = False                    # تيليغرام لا يردّ على الإرسال (واللوحة تُعدَّل)
+
     def __init__(self, dry=None):
         self.next = 100
 
     def send(self, text, silent=False):
+        if FakeTG.refuse:
+            return None
         self.next += 1; sent.append(('send', text, silent)); return self.next
 
     def board(self, state, text):
@@ -262,7 +266,7 @@ class FakeTG:
 
 import directory
 directory.build = lambda base: {'stub': 0}        # الأدلّة تُجلب من الشبكة؛ اختبارها في مكانٍ آخر
-sb.Telegram = FakeTG
+RealTG, sb.Telegram = sb.Telegram, FakeTG
 os.environ['SYRIAWATCH_NOW'] = '2026-12-01T10:00:00+03:00'
 sb.run()
 check('first run: board, hello, basket; no bulletin, no alerts', [k for k, _, _ in sent] == ['new', 'send', 'send'] and 'بدأ مراقب سوريا' in sent[1][1] and 'سلّة حماة' in sent[2][1], [k for k, _, _ in sent])
@@ -295,6 +299,85 @@ cur['d']['sytra']['fuel']['prices']['diesel_1'] = 170; cur['d']['sptoday']['fuel
 sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-03T07:30:00+03:00'; sb.run()
 kinds = [k for k, _, _ in sent]
 check('new month of the basket and a fuel change: alert + bulletin with basket and the change', kinds == ['edit', 'send', 'send'] and sent[1][1].startswith('🔔') and 'سلّة حماة' in sent[2][1] and 'المازوت 150 ← 170' in sent[2][1], kinds)
+
+# ---------- ما لم يصل يُعاد، والحالة تُحفظ قبل البطيء
+rd = lambda: json.loads((tmp / 'state.json').read_text(encoding='utf-8'))
+cur['d']['sytra']['fuel']['prices']['diesel_1'] = 180; cur['d']['sptoday']['fuel']['diesel'] = 180
+sent.clear(); FakeTG.refuse = True; os.environ['SYRIAWATCH_NOW'] = '2026-12-03T09:00:00+03:00'; sb.run()
+check('alert not delivered: nothing sent, kept in the state', [k for k, _, _ in sent] == ['edit'] and len(rd()['outbox']) == 1, sent)
+sent.clear(); FakeTG.refuse = False; os.environ['SYRIAWATCH_NOW'] = '2026-12-03T10:00:00+03:00'; sb.run()
+check('next hour: it arrives, once, saying when it was written', [k for k, _, _ in sent] == ['edit', 'send'] and '170 ← 180' in sent[1][1]
+      and 'كُتب في 03-12 الساعة 09:00' in sent[1][1] and 'outbox' not in rd(), sent)
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-03T11:00:00+03:00'; sb.run()
+check('and not again', [k for k, _, _ in sent] == ['edit'])
+FakeTG.refuse = True; cur['d']['sytra']['fuel']['prices']['diesel_1'] = 190; cur['d']['sptoday']['fuel']['diesel'] = 190
+os.environ['SYRIAWATCH_NOW'] = '2026-12-03T12:00:00+03:00'; sb.run()
+for h in ('2026-12-04T07:00', '2026-12-05T13:00'):
+    os.environ['SYRIAWATCH_NOW'] = h + ':00+03:00'; sb.run()
+check('two days without delivery: dropped; the bulletin is not marked as sent', 'outbox' not in rd() and rd()['bulletin'] == '2026-12-03', rd().get('outbox'))
+FakeTG.refuse = False
+order = []
+real_text, real_radar = sb.bulletin_text, sb.run_radar
+
+
+def bad_text(*a):
+    raise ValueError('boom')
+
+
+sb.bulletin_text = bad_text
+sb.run_radar = lambda *a: order.append(rd()['last_run'][:16])
+cur['d']['sytra']['fuel']['prices']['diesel_1'] = 200; cur['d']['sptoday']['fuel']['diesel'] = 200
+sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-06T07:00:00+03:00'; rc = sb.run()
+check('a bulletin that breaks: the alert is out, the state is saved before the radar starts, and the run ends well', rc == 0 and [k for k, _, _ in sent] == ['edit', 'send']
+      and order == ['2026-12-06T07:00'] and rd()['bulletin'] == '2026-12-03', (rc, order, sent))
+sb.bulletin_text, sb.run_radar = real_text, real_radar
+
+# ---------- الرسالة الطويلة
+long = '🛰 <b>رأس</b>\n\n' + '\n\n'.join(f'✅ <b>قسم {k}</b>\n<blockquote expandable>' + '\n'.join(f'• <a href="https://example.sy/{i}">جهةٌ رقم {k}-{i} باسمٍ طويلٍ بعض الشيء &amp; تتمّة</a>' for i in range(140)) + '</blockquote>' for k in range(2))
+ps = sb.split_html(long)
+check('long message: cut into parts under the limit, nothing lost, every tag closed', len(ps) >= 3 and all(sb.vis(p) <= 3800 for p in ps)
+      and sum(p.count('<a ') for p in ps) == 280 and all(p.count('<blockquote') == p.count('</blockquote>') and p.count('<b>') == p.count('</b>') for p in ps), [sb.vis(p) for p in ps])
+check('short message: left as it is', sb.split_html('أ\n\nب') == ['أ\n\nب'])
+dig = '☀️ <b>نشرة</b>\n\n<b>الأسعار</b>\nس\n\n📰 <b>أهمّ</b>\n<blockquote expandable>' + '\n\n'.join('• ' + 'خبر ' * 120 for _ in range(12)) + '</blockquote>'
+ps = sb.split_html(dig)
+check('long bulletin: the digest is folded over two messages', len(ps) == 2 and all(sb.vis(p) <= 3800 and p.count('<blockquote') == p.count('</blockquote>') for p in ps) and 'الأسعار' in ps[0] and '(تتمّة)' in ps[1], [sb.vis(p) for p in ps])
+os.environ.update(TELEGRAM_TOKEN='t', TELEGRAM_CHAT_ID='1')
+tgr, asked = RealTG(), []
+tgr.call = lambda m, p: (asked.append(p), {'ok': True, 'result': {'message_id': 1}} if 'parse_mode' not in p else {'ok': False, 'description': "Bad Request: can't parse entities"})[1]
+check('refused formatting: sent once more as plain text', tgr.send('<b>س</b> &amp; ص') == 1 and asked[1]['text'] == 'س & ص')
+os.environ.pop('TELEGRAM_TOKEN')
+
+# ---------- ردود «أضف»: التأكيد الذي لا يصل لا يعيد القرار
+import radar
+(tmp / 'sources.json').write_text(json.dumps({'telegram': [{'id': 'a', 'name': 'أ'}], 'rss': []}), encoding='utf-8')
+os.environ.update(SYRIA_PUSH_URL='https://x', SYRIA_PUSH_KEY='k')
+box, acks, applied = [{'id': 'd1', 'op': 'add', 'n': ['2']}], [], []
+
+
+def fake_pull(url, key, ack=None, timeout=60):
+    if ack:
+        acks.append(ack)
+        if len(acks) == 1:
+            raise OSError('down')
+        box.clear()
+    return list(box)
+
+
+def fake_apply(state, srcs, dec, base):
+    applied.append([d['id'] for d in dec]); srcs['telegram'].append({'id': 'new', 'name': 'جديدة'}); return 'أُضيف', True
+
+
+def fake_daily(*a, **k):
+    raise RuntimeError('radar broke')
+
+
+radar.pull, radar.apply, radar.daily = fake_pull, fake_apply, fake_daily
+st, kept = {}, []
+T = sb.now()
+for _ in range(3):
+    sb.run_radar(st, cfg, tmp, FakeTG(), T.replace(hour=9), None, lambda: kept.append(1))
+check('approval: applied once though the first acknowledgement failed and the daily scan broke; the source is on disk', applied == [['d1']] and acks == [['d1'], ['d1']]
+      and [s['id'] for s in json.loads((tmp / 'sources.json').read_text(encoding='utf-8'))['telegram']] == ['a', 'new'] and kept == [1], (applied, acks, kept))
 shutil.rmtree(tmp, ignore_errors=True)
 
 print('\nFAILED: ' + ', '.join(fails) if fails else f'\nALL PASSED')

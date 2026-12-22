@@ -14,9 +14,9 @@ UNFOLLOW = re.compile(r"إلغاء المتابعة|Unfollow", re.I)
 UNLIKE = re.compile(r"إلغاء الإعجاب|Unlike", re.I)
 UPDATE = re.compile(r"^(تحديث|Update|حفظ|Save|تم|Done)$")
 res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"pages": {}, "notes": []}
-done = sw.load(sw.FOLLOW_DONE, {})
 if not sw.take_lock(wait=900):
-    res["notes"].append("lock busy"); OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"); sys.exit(2)
+    sys.exit(2)                                          # القفل مشغول: يقوله رمز الخروج وحده
+done = sw.load(sw.FOLLOW_DONE, {})                       # بعد القفل: قد يكتب SocialWatch في السجلّ ونحن ننتظره
 stop = None
 MENU_JS = """() => [...document.querySelectorAll('div[role="dialog"] [role="radio"], div[role="dialog"] [role="button"], div[role="dialog"] [role="menuitem"], div[role="dialog"] [role="menuitemradio"], div[role="menu"] [role="menuitem"], div[role="menu"] [role="menuitemradio"], div[role="dialog"] [role="checkbox"], div[role="dialog"] [role="switch"]')]
   .map((b, i) => { b.setAttribute('data-un', i); return [i, b.getAttribute('role'), ((b.getAttribute('aria-label') || '') + ' ~ ' + (b.innerText || '')).trim().slice(0, 90), b.getAttribute('aria-checked')]; })"""

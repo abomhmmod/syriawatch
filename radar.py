@@ -54,7 +54,9 @@ PUBLIC_EDU = re.compile(r'جامعة (?:دمشق|حلب|تشرين|اللاذق�
                         r'المنصة التربوية السورية|وزارة|الهيئة العامة|المعهد العالي للعلوم التطبيقية|'
                         r'(?:damascus|aleppo|tishreen|latakia|albaath|homs|hama|tartous|tartus|alfurat|idlib)-?univ|\bsvu\b|'
                         r'^(?:damascusuniversity|alepuniv|tishreen|albaath-univ|hama-univ|tartous-univ|svuonline|moed|mohe)\.', re.I)
-PRIVATE = re.compile(r'الخاص[ةّ]|الخاصّة|private|الدولي[ةّ]|العالمي[ةّ]|international|\bISU\b', re.I)
+PRIVATE = re.compile(r'الخاص[ةّ]|الخاصّة|private', re.I)
+WORLD = re.compile(r'الدولي[ةّ]|العالمي[ةّ]|international|\bISU\b', re.I)       # اسم جامعةٍ خاصّة غالبًا، لا اسم مؤسّسةٍ عامّة
+PUBLIC = re.compile(r'وزارة|الهيئة|المؤسسة العامة|المديرية العامة|الإدارة العامة|المركز الوطني|الجمهورية|ministry|general (?:authority|establishment)', re.I)
 TIER1 = re.compile(r'وزارة|هيئة|مديرية|مؤسسة|مصرف|جامعة|محافظة|مجلس|نقابة|غرفة|المركز|الإدارة العامة|شركة|صندوق|معهد|دائرة|فرع|'
                    r'ministry|authority|directorate|university|council|bank', re.I)
 MEDIA = re.compile(r'إعلام|قناة|إذاعة|تلفزيون|وكالة|صحيفة|جريدة|راديو|news|tv|radio', re.I)
@@ -82,6 +84,7 @@ FIELDS = [   # ترتيبها أولويّة العرض ما لم يحدّد ص�
 KEEP_SHOWN = 4          # أسابيع يُعرض فيها اقتراحٌ بلا ردّ قبل أن يُطوى
 SITES_A_DAY = 70        # حدّ ما يُفحص من المواقع في اليوم، ليبقى التشغيل الساعيّ دون حدّه (15 دقيقة)
 SILENT_DAYS = 45
+FAILS_SHOWN = 72         # ساعاتٌ متتالية لم يُقرأ فيها المصدر، يُذكر بعدها في رسالة الجمعة
 INBOX = 'radar_inbox.json'   # يكتبه البحث الشهريّ على الحاسوب (tools/discovery/monthly.py) ويرفعه؛ البوت يقرؤه ولا يعدّله
 MONTHLY_LATE = 40            # أيّامٌ بلا بحثٍ شهريّ تُذكر بعدها في رسالة الجمعة (الحاسوب مطفأ أو البحث متعطّل)
 
@@ -117,8 +120,8 @@ def field_of(*texts):
     return 'أخرى'
 
 
-def scope(title, desc=''):
-    """None إن كان في النطاق، وإلّا سبب إخراجه."""
+def scope(title, desc='', host=''):
+    """None إن كان في النطاق، وإلّا سبب إخراجه. host: نطاق الموقع إن كان موقعًا (ما على gov.sy ليس خاصًّا مهما قال اسمه)."""
     t = f'{title} {desc}'
     if FOREIGN.search(t) and not SYRIA.search(t):
         return 'ليس سوريًّا'
@@ -126,25 +129,28 @@ def scope(title, desc=''):
         return 'ناحيةٌ من ريف حماة'
     if OTHER_GOV.search(title) and not HAMA.search(title) and not NATIONAL.search(title.strip()):
         return 'جهة محافظةٍ أخرى'
-    if PRIVATE.search(title):
+    if not re.search(r'(^|\.)gov\.sy$', host) and (PRIVATE.search(title) or (WORLD.search(title) and not PUBLIC.search(title))):
         return 'جهةٌ خاصّة'
     return None
 
 
 # ------------------------------------------------------------------ الإشارات
-def crt_hosts(timeout=90):
+def crt_hosts(budget=150):
     """أسماء المواقع في سجلّ الشهادات لنطاقَي gov.sy و edu.sy (crt.sh). يتأخّر السجلّ أحيانًا أسابيع، ولا يضرّ: يُعدّ
-    الجديد بما لم يُرَ من قبل، لا بتاريخه."""
-    out, err = set(), None
-    for dom in ('gov.sy', 'edu.sy'):
-        body = None
+    الجديد بما لم يُرَ من قبل، لا بتاريخه. budget: ثوانٍ لا يتجاوزها مجموعُ الانتظار، نصفُها لكلّ نطاق."""
+    out, err, start = set(), None, time.monotonic()
+    for k, dom in enumerate(('gov.sy', 'edu.sy')):
+        body, end = None, start + budget * (k + 1) / 2
         for i in range(3):                       # crt.sh يردّ كثيرًا بـ 502/503 عابرة
+            left = end - time.monotonic()
+            if left < 5:
+                break
             try:
-                _, body = fetch(f'https://crt.sh/?q=%25.{dom}&output=json&exclude=expired', timeout=timeout, limit=30_000_000)
+                _, body = fetch(f'https://crt.sh/?q=%25.{dom}&output=json&exclude=expired', timeout=left, limit=30_000_000)
                 break
             except Exception as ex:
                 err = ex
-                time.sleep(5 * (i + 1))
+                time.sleep(min(5 * (i + 1), max(0, end - time.monotonic())))
         if body is None:
             continue
         for r in json.loads(body):
@@ -273,9 +279,12 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
     in_pending = {c['key'] for c in pending.values()}
     later = R.setdefault('later', {})                  # مواقع ردّت بصفحةٍ افتراضيّة أو «قريبًا»: تُعاد بعد أسبوعين
     wait_until = f'{t - timedelta(days=14):%Y-%m-%d}'
+    later_via, again = R.setdefault('later_via', {}), []        # من أين عُرف كلٌّ منها: ما ذكره خبرٌ وحده لا يُذكر ثانيةً
     for h, d in list(later.items()):
         if d <= wait_until:
             later.pop(h)
+            if h in later_via:
+                again.append((h, *later_via.pop(h)))
     seen_h |= set(later)
     cands = {}                                     # key → {kind, value, via, url, proof}
 
@@ -289,6 +298,8 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
         if proof > c['proof']:
             c.update(via=via, url=url, proof=proof)
 
+    for h, via, url, proof in again + [(c['value'], c['via'], c['url'], c['proof']) for c in R.pop('sites_left', [])]:
+        add('site', h, via, url, proof)
     log = []
     # 1. سجلّ الشهادات
     try:
@@ -296,6 +307,7 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
         for h in sorted(ch):
             add('site', h, 'سجلّ شهادات الأمان', 'https://' + h, 2)
         log.append(f'crt {len(ch)}')
+        R['crt_ok'] = f'{t:%Y-%m-%d}'
     except Exception as ex:
         log.append(f'crt failed: {type(ex).__name__}')
     # 2. الأخبار الرسميّة منذ آخر يوم
@@ -313,7 +325,7 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
             name = re.sub(r'\s+', ' ', m.group(1)).strip()
             if name not in {b['name'] for b in bodies}:
                 bodies.append({'name': name, 'url': r.get('url', ''), 'src': r.get('name', ''), 'day': f'{t:%Y-%m-%d}'})
-    R['news_ts'] = max([since] + [r.get('ts', 0) for r in posts])
+    R['news_ts'] = min(max([since] + [r.get('ts', 0) for r in posts]), int(t.timestamp()))      # خبرٌ بتاريخٍ قادم لا يُعمي عمّا قبله
     # 3. الجديد في الفهارس
     rows = dir_rows(base)
     old_ids = set(R.get('dir_ids', []))
@@ -335,31 +347,37 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
         for x in run.get('fb', []):
             R.setdefault('added', []).append({'name': x['name'], 'field': field_of(x['name']), 'link': x['url'], 'via': 'البحث الشهريّ في فيسبوك',
                                               'day': f'{t:%Y-%m-%d}', 'what': 'صفحة فيسبوك (يقرؤها SocialWatch)'})
-        R['monthly'] = {'day': run['id'], 'tg_seen': run.get('tg_seen', 0), 'tg_sent': len(run.get('tg', [])), 'fb_seen': run.get('fb_seen', 0),
+        R['monthly'] = {'day': run['id'][:10], 'tg_seen': run.get('tg_seen', 0), 'tg_sent': len(run.get('tg', [])), 'fb_seen': run.get('fb_seen', 0),
                         'fb_followed': len(run.get('fb', [])), 'note': run.get('note', '')}
-        R['monthly_last'] = run['id']
+        R['monthly_last'] = run['id'][:10]                  # المعرّف يوم الجولة وساعتها
         R['inbox_done'] = (R.get('inbox_done', []) + [run['id']])[-24:]
         log.append(f'monthly {run["id"]}: {len(run.get("tg", []))} tg, {len(run.get("fb", []))} fb')
 
     # الفحص: المواقع أوّلًا (فما تربطه من قنوات يصير دليلًا رسميًّا عليها)
     sites = sorted((c for c in cands.values() if c['kind'] == 'site'), key=lambda c: -c['proof'])
-    sites = sites[:SITES_A_DAY]                    # ما زاد يبقى غير مرئيّ، فيُفحص في الأيّام التالية (أوّل تشغيلٍ أطول)
+    if sites[SITES_A_DAY:]:                        # ما زاد يُحفظ ويُفحص في الأيّام التالية
+        R['sites_left'] = sites[SITES_A_DAY:][:400]
+    sites = sites[:SITES_A_DAY]
     with ThreadPoolExecutor(workers) as ex:
         infos = list(ex.map(lambda c: safe(site_lookup, c['value']), sites))
     added, needs_reader, urgent, radar_rows = R.setdefault('added', []), R.setdefault('needs_reader', []), R.setdefault('urgent', []), []
     changed = False
+
+    def wait(c):
+        seen_h.discard(c['value'])
+        later[c['value']] = f'{t:%Y-%m-%d}'
+        later_via[c['value']] = [c['via'], c['url'], c['proof']]
+
     for c, info in zip(sites, infos):
         seen_h.add(c['value'])
         if not info:                                            # لم يُجب: يُعاد بعد أسبوعين
-            seen_h.discard(c['value'])
-            later[c['value']] = f'{t:%Y-%m-%d}'
+            wait(c)
             continue
         name = info['title'] or c['value']
         if junk(name, c['value'], info['url']):
-            seen_h.discard(c['value'])                          # لم يكتمل بعد: يُعاد فحصه بعد أسبوعين
-            later[c['value']] = f'{t:%Y-%m-%d}'
+            wait(c)                                             # لم يكتمل بعد: يُعاد فحصه بعد أسبوعين
             continue
-        why = scope(name)
+        why = scope(name, host=c['value'])
         if why:
             continue
         if c['value'].endswith('edu.sy') and not PUBLIC_EDU.search(name + ' ' + c['value']):
@@ -404,7 +422,7 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
 
     if radar_rows:
         write_dir(base, radar_rows)
-    R['seen_hosts'], R['seen_tg'] = sorted(seen_h), sorted(seen_t)
+    R['seen_hosts'], R['seen_tg'] = sorted(seen_h - set(later)), sorted(seen_t)      # المؤجَّل ليس مرئيًّا: يُفحص بعد أسبوعيه
     R['day'] = f'{t:%Y-%m-%d}'
     log.append(f'{len(cands)} new candidate(s), {sum(1 for a in added if a["day"] == R["day"])} added, {len(pending)} waiting')
     return {'sources': changed, 'log': ', '.join(log)}
@@ -490,7 +508,9 @@ def write_dir(base, rows):
     for r in rows:
         cur[r['id']] = r
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in cur.values()), encoding='utf-8', newline='\n')
+    tmp = f.with_suffix('.tmp')
+    tmp.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in cur.values()), encoding='utf-8', newline='\n')
+    tmp.replace(f)
 
 
 def save_sources(path, srcs, eol_from=None):
@@ -498,7 +518,9 @@ def save_sources(path, srcs, eol_from=None):
     ref = Path(path) if Path(path).exists() else Path(eol_from or path)
     crlf = ref.exists() and b'\r\n' in ref.read_bytes()
     out = json.dumps(srcs, ensure_ascii=False, indent=1)
-    Path(path).write_bytes((out.replace('\n', '\r\n') if crlf else out).encode('utf-8'))
+    tmp = Path(str(path) + '.tmp')
+    tmp.write_bytes((out.replace('\n', '\r\n') if crlf else out).encode('utf-8'))
+    tmp.replace(path)
 
 
 # ------------------------------------------------------------------ الموافقة
@@ -508,7 +530,7 @@ NUMS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 def apply(state, srcs, decisions, base, tg_lookup=tg_info, site_lookup=site_info):
     """decisions: [{id, op: add|skip, n: [أرقام]}] كما سحبها التشغيل من تطبيق الويب. يعيد (نصّ رسالة أو None، تغيّرت المصادر؟)."""
     R = state.setdefault('radar', {})
-    pend, done, skipped, missing, changed = R.setdefault('pending', {}), [], [], [], False
+    pend, done, skipped, missing, silent, changed = R.setdefault('pending', {}), [], [], [], [], False
     for d in decisions:
         for n in d.get('n', []):
             n = str(n).translate(NUMS)
@@ -525,20 +547,25 @@ def apply(state, srcs, decisions, base, tg_lookup=tg_info, site_lookup=site_info
                 changed |= add_tg(srcs, c['value'], info, verified=False)
             else:
                 info = safe(site_lookup, c['value'])
-                if info:
-                    write_dir(base, [dir_entry(c['value'], c['name'], c['field'], info, now())])
-                    if info['rss']:
-                        changed |= add_rss(srcs, c['value'], c['name'], info['rss'])
+                if not info:                                    # لا يُقال «أُضيف» عن موقعٍ لم يُفتح: يبقى اقتراحًا برقمه
+                    pend[n] = c
+                    silent.append((n, c['name']))
+                    continue
+                write_dir(base, [dir_entry(c['value'], c['name'], c['field'], info, now())])
+                if info['rss']:
+                    changed |= add_rss(srcs, c['value'], c['name'], info['rss'])
             R.setdefault('added', []).append({'name': c['name'], 'field': c['field'], 'link': c['link'], 'via': 'بموافقتك',
                                               'day': f'{now():%Y-%m-%d}', 'what': 'قناة تيليغرام' if c['kind'] == 'tg' else 'موقع'})
             done.append(c['name'])
-    if not (done or skipped or missing):
+    if not (done or skipped or missing or silent):
         return None, changed
     L = ['🛰 <b>رادار المصادر</b>']
     if done:
         L.append('✅ أُضيف بموافقتك:\n' + '\n'.join('• ' + H.escape(x) for x in done))
     if skipped:
         L.append('🚫 لن يُعرض ثانيةً:\n' + '\n'.join('• ' + H.escape(x) for x in skipped))
+    if silent:
+        L.append('⏳ لم يُجب الموقع الآن، فبقي اقتراحًا برقمه (أعد «أضف» لاحقًا):\n' + '\n'.join(f'{n}. {H.escape(x)}' for n, x in silent))
     if missing:
         L.append('❔ لا اقتراح بالرقم ' + '، '.join(missing) + ' (قد يكون طُوي أو حُسم).')
     return '\n\n'.join(L), changed
@@ -603,10 +630,14 @@ def weekly(state, srcs, base, cfg, t=None):
     mo, last = R.get('monthly'), R.get('monthly_last') or R.get('monthly_since')
     if not last:
         R['monthly_since'] = last = f'{t:%Y-%m-%d}'      # من اليوم يُحسب التأخّر إن لم يعمل البحث الشهريّ قطّ
+    crt_day = R.get('crt_ok') or R.setdefault('crt_since', f'{t:%Y-%m-%d}')
+    crt_late = (t.date() - datetime.strptime(crt_day, '%Y-%m-%d').date()).days > 7
+    fails = ((state.get('news') or {}).get('fail') or {})
+    dead = [s['name'] for s in srcs.get('telegram', []) + srcs.get('rss', []) if fails.get(s['id'], 0) >= FAILS_SHOWN]
     late = (t.date() - datetime.strptime(last, '%Y-%m-%d').date()).days >= MONTHLY_LATE
     a = lambda x: f'<a href="{H.escape(x["link"])}">{H.escape(x["name"])}</a>'
     L = [f'🛰 <b>رادار المصادر · أسبوع {t:%d-%m}</b>']
-    if not (added or needs or bodies or pend or silent or mo or late):
+    if not (added or needs or bodies or pend or silent or mo or late or dead):
         L.append('لا جديد هذا الأسبوع: لم تظهر جهةٌ رسميّة جديدة، ولم تصمت أيّ مصدر.')
     if added:
         L.append(f'✅ <b>أُضيف تلقائيًّا ({len(added)})</b> · يجمع البوت أخباره بصمت ويجيب عنه\n<blockquote expandable>'
@@ -628,6 +659,11 @@ def weekly(state, srcs, base, cfg, t=None):
                  f'أرسل {mo["tg_sent"]} قناة رسميّة إلى الفحص، وتابع {mo["fb_followed"]} صفحة رسميّة' + (f' · {H.escape(mo["note"])}' if mo.get('note') else ''))
     elif late:
         L.append(f'⚠️ <b>البحث الشهريّ لم يعمل منذ {last}</b> · يعمل على الحاسوب متى كان مشغَّلًا؛ إن طال هذا فاطلب من Claude أن ينظر فيه')
+    if crt_late:
+        L.append(f'⚠️ <b>سجلّ شهادات الأمان لا يُجيب منذ {crt_day}</b> · منه تُعرف المواقع الحكوميّة الجديدة، فقد يفوت بعضها حتّى يعود')
+    if dead:
+        L.append(f'🔌 <b>مصادر لا تُقرأ منذ أيّام ({len(dead)})</b> · حُذفت أو غُيّر اسمها أو تعطّلت\n<blockquote expandable>' + '\n'.join('• ' + H.escape(x) for x in dead)
+                 + '</blockquote>')
     if silent:
         L.append(f'💤 <b>مصادر صامتة منذ {SILENT_DAYS} يومًا ({len(silent)})</b>\n<blockquote expandable>' + '\n'.join('• ' + H.escape(x) for x in silent)
                  + '</blockquote>')

@@ -110,6 +110,13 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/** يكتب والقفل بيده، فلا يكتب مؤقّت الدقيقة (poll) الشيء نفسه في اللحظة نفسها. ينتظر حتّى 45 ثانية ثمّ يعتذر. */
+function withLock_(fn) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(45000)) throw new Error('البوت مشغولٌ بجوابٍ الآن؛ أعد المحاولة بعد دقيقة. لم يتغيّر شيء');
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
 function receive_(b) {
   var P = PropertiesService.getScriptProperties(), key = String((b && b.key) || '');
   if (key.length < 30) return {ok: false, error: 'مفتاح ناقص'};
@@ -119,12 +126,12 @@ function receive_(b) {
   if (!known) P.setProperty('PUSH_KEY_SHA', sum);            // أوّل رفعٍ يسجّل بصمة المفتاح، ثمّ لا يُقبل غيره
   else if (known !== sum) return {ok: false, error: 'مفتاح مرفوض'};
   if (b.radar_pull) {                                        // تشغيل البوت الساعيّ يسحب ردود الرادار، ثمّ يؤكّد ما طبّقه فيُحذف
-    var dec = radarDec_();
     if (b.radar_ack && b.radar_ack.length) {
-      dec = dec.filter(function (d) { return b.radar_ack.indexOf(d.id) < 0; });
-      P.setProperty('RADAR_DEC', JSON.stringify(dec));
+      withLock_(function () {
+        P.setProperty('RADAR_DEC', JSON.stringify(radarDec_().filter(function (d) { return b.radar_ack.indexOf(d.id) < 0; })));
+      });
     }
-    return {ok: true, radar: dec};
+    return {ok: true, radar: radarDec_()};
   }
   var idx = privIndex_(), saved = [];
   (b.files || []).forEach(function (f) {
@@ -140,7 +147,7 @@ function receive_(b) {
     P.setProperty('PRIV_FILES', JSON.stringify(idx));
   }
   var out = {ok: true, saved: saved, files: Object.keys(idx).length};
-  if (b.vault && b.vault.length) out.vault = vaultImport_(b.vault);        // استيراد القسم الخاصّ بالجملة: يُكتب ولا يُقرأ من هنا
+  if (b.vault && b.vault.length) out.vault = withLock_(function () { return vaultImport_(b.vault); });        // استيراد القسم الخاصّ بالجملة: يُكتب ولا يُقرأ من هنا
   return out;
 }
 
@@ -178,7 +185,10 @@ function drive_(method, url, opt) {
 function folder_() {
   var P = PropertiesService.getScriptProperties(), id = P.getProperty('PRIV_FOLDER');
   if (id) {
-    try { if (JSON.parse(drive_('get', DRIVE + '/' + id + '?fields=id,trashed').getContentText()).trashed === false) return id; } catch (e) {}
+    var c = drive_('get', DRIVE + '/' + id + '?fields=id,trashed'), code = c.getResponseCode(), j = {};
+    try { j = JSON.parse(c.getContentText()); } catch (e) {}
+    if (code === 200 && j.trashed === false) return id;
+    if (code !== 404 && !(code === 200 && j.trashed === true)) throw new Error('Drive لا يُجيب الآن (' + code + ')؛ أعد المحاولة بعد قليل');
   }
   // المجلّد القائم يُعرف بمعرّفه (PRIV_FOLDER) لا باسمه (كان اسمه «SyriaBot-private» حتّى 2026-12-10 وأُعيدت تسميته في Drive)؛
   // والاسم هنا لما يُنشأ من جديد فقط، ولا يُراد للبيانات الخاصّة مجلّدٌ ثانٍ.
@@ -197,7 +207,13 @@ function privPut_(name, text, idx) {
     return drive_('patch', 'https://www.googleapis.com/upload/drive/v3/files/' + fid + '?uploadType=media',
       {contentType: 'text/plain; charset=utf-8', payload: bytes});
   };
-  if (id && up(id).getResponseCode() === 200) return id;
+  for (var i = 0; id && i < 3; i++) {                        // خطأٌ عابر يُعاد، ولا يُنشأ به ملفٌّ ثانٍ: الجديد لما حُذف وحده
+    var c = up(id).getResponseCode();
+    if (c === 200) return id;
+    if (c === 404) break;
+    if (i === 2) throw new Error('Drive: تعذّرت كتابة ' + name + ' (' + c + ')');
+    Utilities.sleep(1500);
+  }
   var r = drive_('post', DRIVE, {contentType: 'application/json', payload: JSON.stringify({name: name, parents: [folder_()], mimeType: 'text/plain'})});
   if (r.getResponseCode() !== 200) throw new Error('Drive: تعذّر إنشاء ' + name + ' (' + r.getResponseCode() + ')');
   id = JSON.parse(r.getContentText()).id;
@@ -277,6 +293,7 @@ function handle_(token, chat, m) {
       tg_(token, 'sendChatAction', {chat_id: chat, action: 'typing'});
       var pub = ASK[q] || q;
       PHONE_ASKED = false;
+      READ_MISS = 0;
       if (!ASK[q] && VAULT_HINT.test(norm_(q))) {             // سؤالٌ عاديّ قد يطلب شيئًا من القسم الخاصّ: يُجاب خاصُّه بالكود، ويبقى عامُّه
         try { pub = vaultAsk_(token, chat, q); } catch (e) { pub = q; }
         if (!pub) return;
@@ -289,12 +306,34 @@ function handle_(token, chat, m) {
       } catch (e) {
         html = 'تعذّر الجواب الآن (' + esc_(String(e && e.message || e).slice(0, 120)) + '). أعد السؤال بعد دقيقة.';
       }
-      if (PHONE_ASKED) html += '\n\n' + PHONE_NOTE;           // طلب رقم شخص: جهات الاتّصال ليست هنا (سطرٌ واحد بعد الجواب العاديّ)
+      if (READ_MISS) html = fit_(html) + '\n\n<i>تعذّرت قراءة جزءٍ من الأخبار أو الأدلّة الآن، فقد ينقص الجواب شيء.</i>';
+      if (PHONE_ASKED) html = fit_(html) + '\n\n' + PHONE_NOTE;           // طلب رقم شخص: جهات الاتّصال ليست هنا (سطرٌ واحد بعد الجواب العاديّ)
     }
   }
+  html = fit_(html, 4000);
   var base = merge_({chat_id: chat, reply_parameters: {message_id: m.message_id}, link_preview_options: {is_disabled: true}}, extra);
   var r = tg_(token, 'sendMessage', merge_(base, {text: html, parse_mode: 'HTML'}));
-  if (!r.ok) tg_(token, 'sendMessage', merge_(base, {text: html.replace(/<[^>]+>/g, '')}));       // رفض التنسيق: يُرسل نصًّا
+  if (!r.ok) tg_(token, 'sendMessage', merge_(base, {text: html.replace(/<[^>]+>/g, '').slice(0, 4000)}));       // رفض التنسيق: يُرسل نصًّا
+}
+
+/** جوابٌ يسعه حدّ تيليغرام (4096 حرفًا بلا الوسوم): ما زاد يُقصّ عند آخر سطرٍ كامل ويُقال ذلك. */
+function fit_(html, max) {
+  max = max || 3700;
+  var len = function (s) { return s.replace(/<[^>]+>/g, '').length; };
+  html = String(html);
+  if (len(html) <= max) return html;
+  var out = [], size = 0, lines = html.split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    var n = len(lines[i]) + 1;
+    if (size + n > max - 40) break;
+    out.push(lines[i]);
+    size += n;
+  }
+  var text = out.length ? out.join('\n') : html.replace(/<[^>]+>/g, '').slice(0, max - 40);
+  ['blockquote', 'tg-spoiler', 'b', 'i'].forEach(function (t) {
+    if ((text.match(new RegExp('<' + t + '[ >]', 'g')) || []).length > (text.match(new RegExp('</' + t + '>', 'g')) || []).length) text += '</' + t + '>';
+  });
+  return text.trim() + '\n\n<i>… قُصّ الباقي لطوله.</i>';
 }
 
 /* ------------------------------------------------------------------ القسم الخاصّ: معلومات صاحب البوت السرّيّة */
@@ -399,17 +438,24 @@ function vaultSave_(v) {
   v.fresh = false;
 }
 
-/** استيراد بالجملة من حاسوب صاحب البوت (عبر doPost بمفتاح الرفع): [{name, value}]. يعيد الأعداد فقط. */
+/** استيراد بالجملة من حاسوب صاحب البوت (عبر doPost بمفتاح الرفع): [{name, value}]. يعيد الأعداد فقط. لا يمحو شيئًا: إن كان
+ *  الاسم محفوظًا بقيمةٍ أخرى (كلمةٌ أقدم من متصفّحٍ ثانٍ، أو حسابان يختلف اسماهما بنقطة) بقيت القيمتان، والواردة «نسخة 2». */
 function vaultImport_(items) {
-  var v = vaultOpen_(), add = 0, upd = 0, today = day_(Date.now() / 1000);
+  var v = vaultOpen_(), add = 0, upd = 0, copies = 0, today = day_(Date.now() / 1000);
   items.forEach(function (x) {
     if (!x || typeof x.name !== 'string' || typeof x.value !== 'string') return;
     var name = x.name.replace(/\s+/g, ' ').trim();
     if (!name || !x.value.trim() || name.length > 200 || x.value.length > 3000 || !norm_(name)) return;
-    if (vaultSet_(v, name, x.value.trim(), today)) upd++; else add++;
+    var value = x.value.trim(), base = name.slice(0, 185), n = 1, id;
+    while ((id = v.map[norm_(name)])) {
+      if (unbox_(v, v.vals[id]) === value) { upd++; return; }              // محفوظٌ كما هو
+      name = base + ' · نسخة ' + (++n);
+    }
+    vaultSet_(v, name, value, today);
+    if (n > 1) copies++; else add++;
   });
-  if (add || upd) vaultSave_(v);
-  return {added: add, updated: upd, total: v.index.length};
+  if (add || copies) vaultSave_(v);
+  return {added: add, updated: upd, copies: copies, total: v.index.length};
 }
 
 /** يُشغَّل من المحرّر (مرّةً واحدة؛ وإعادته لا تغيّر شيئًا). قرار صاحب البوت 2026-12-09: أرقام هواتف الناس تخرج من القسم
@@ -522,8 +568,9 @@ function vaultSweep_(token, chat) {
   if (!raw || raw === '[]') return;
   var now = Date.now() / 1000, keep = [];
   JSON.parse(raw).forEach(function (x) {
-    if (x[1] <= now) tg_(token, 'deleteMessage', {chat_id: chat, message_id: x[0]});
-    else keep.push(x);
+    if (x[1] > now) { keep.push(x); return; }
+    var r = tg_(token, 'deleteMessage', {chat_id: chat, message_id: x[0]});
+    if (!r.ok && !/not found|can't be deleted|invalid/i.test(r.description || '') && now - x[1] < 47 * 3600) keep.push(x);   // لم يُحذف: يُعاد كلّ دقيقة ما سمح تيليغرام (يومان)
   });
   P.setProperty('VAULT_DEL', JSON.stringify(keep));
 }
@@ -535,26 +582,31 @@ function vault_(token, chat, m, q) {
   if (!cmd) return false;
   var P = PropertiesService.getScriptProperties(), now = Date.now() / 1000;
   var rest = q.replace(/^\s*\S+?(?=\s|:|$)[\s:]*/, '').trim();        // ما بعد الأمر، بنصّه الأصليّ (القيمة تُحفظ كما كُتبت)
+  var later = function (id, at) {                                      // رسالةٌ تُحذف حين يحين وقتها (vaultSweep_)
+    var d = [];
+    try { d = JSON.parse(P.getProperty('VAULT_DEL') || '[]'); } catch (e) {}
+    d.push([id, at]);
+    P.setProperty('VAULT_DEL', JSON.stringify(d));
+  };
+  var wipe = function () {                                             // رسالته التي فيها المعلومة: لا تبقى في المحادثة
+    var r = tg_(token, 'deleteMessage', {chat_id: chat, message_id: m.message_id});
+    if (!r.ok) later(m.message_id, Math.floor(now));
+  };
   var say = function (html, keep) {
     var r = tg_(token, 'sendMessage', {chat_id: chat, text: html, parse_mode: 'HTML', disable_notification: true, link_preview_options: {is_disabled: true}});
     if (!r.ok) r = tg_(token, 'sendMessage', {chat_id: chat, text: html.replace(/<[^>]+>/g, ''), disable_notification: true});
-    if (r.ok && !keep) {
-      var d = [];
-      try { d = JSON.parse(P.getProperty('VAULT_DEL') || '[]'); } catch (e) {}
-      d.push([r.result.message_id, Math.floor(now) + VAULT_TTL]);
-      P.setProperty('VAULT_DEL', JSON.stringify(d));
-    }
+    if (r.ok && !keep) later(r.result.message_id, Math.floor(now) + VAULT_TTL);
     return true;
   };
   var note = '\n\n<i>تُحذف هذه الرسالة بعد دقيقتين.</i>', v, key;
   try {
     if (cmd[1] === 'احفظ') {
-      tg_(token, 'deleteMessage', {chat_id: chat, message_id: m.message_id});       // فيها المعلومة: لا تبقى في المحادثة
       var i = rest.indexOf('=');
-      if (i < 1 || !rest.slice(i + 1).trim()) return say('الصيغة:\n<code>احفظ: الاسم = القيمة</code>\n\nحذفتُ رسالتك احتياطًا، فأعد كتابتها.', true);
+      if (i < 1 || !rest.slice(i + 1).trim()) { wipe(); return say('الصيغة:\n<code>احفظ: الاسم = القيمة</code>\n\nحذفتُ رسالتك احتياطًا، فأعد كتابتها.', true); }
       v = vaultOpen_();
       var name = rest.slice(0, i).replace(/\s+/g, ' ').trim(), old = vaultSet_(v, name, rest.slice(i + 1).trim(), day_(now));
       vaultSave_(v);
+      wipe();                                               // بعد الحفظ لا قبله: فلو تعذّر الحفظ بقي ما كتبه أمامه
       return say('✅ ' + (old ? 'حُدّث' : 'حُفظ') + ': <b>' + esc_(name) + '</b> (' + v.index.length + ' في القسم الخاصّ). حذفتُ رسالتك من المحادثة.', true);
     }
     v = vaultOpen_();
@@ -594,7 +646,8 @@ function vault_(token, chat, m, q) {
     });
     return say(parts.join('\n\n') + (hits.length > shown ? '\n\n<i>و' + (hits.length - shown) + ' أخرى تطابق؛ زد كلمةً لتضييق البحث.</i>' : '') + note);
   } catch (e) {
-    return say('تعذّر فتح القسم الخاصّ: ' + esc_(String(e && e.message || e).slice(0, 120)), true);
+    return say('تعذّر فتح القسم الخاصّ: ' + esc_(String(e && e.message || e).slice(0, 120))
+      + (cmd[1] === 'احفظ' ? '\n\nلم تُحفظ المعلومة، ورسالتك باقية في المحادثة: أعد إرسالها بعد قليل ثمّ احذف هذه.' : ''), true);
   }
 }
 
@@ -691,7 +744,8 @@ function qPrayer_(s) {
   } else if (now.slice(0, 10) !== p.date) {
     L.push('<i>هذه مواقيت ' + dm_(p.date) + '؛ مواقيت اليوم تُحدَّث مع أوّل تحديثٍ للّوحة.</i>');
   }
-  L.push('<i>بحساب تطبيق «مسجدك» لمسجد طلحة الخير.</i>');
+  L.push(p.approx ? '<i>≈ تقريبيّة (حساب AlAdhan): تعذّرت قراءة جدول وزارة الأوقاف، فقد تختلف عن «مسجدك» دقائق.</i>'
+    : '<i>بحساب تطبيق «مسجدك» لمسجد طلحة الخير.</i>');
   return L.join('\n\n');
 }
 
@@ -875,7 +929,8 @@ function isFollow_(q, prev) {
 }
 
 function saveTurn_(q, html) {
-  var a = String(html || '').replace(/<a [^>]*>[^<]*<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  var a = String(html || '').replace(/<a [^>]*>[^<]*<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+    .replace(PHONE, '[رقم]').trim();                       // ما حُجب عن النموذج في الجواب لا يصله مع السؤال التالي
   PropertiesService.getScriptProperties().setProperty('LAST', JSON.stringify({at: Date.now(), q: q.slice(0, 600), a: a.slice(0, 1500)}));
 }
 
@@ -898,12 +953,42 @@ function qvec_(text) {
   } catch (e) { return null; }
 }
 
+var READ_MISS = 0;           // ما تعذّرت قراءته من الأخبار والأدلّة في هذا السؤال
+
+/** fetchAll التي لا يُسقطها عنوانٌ واحد لا يُجيب: ما تعذّر جوابه null. */
+function fetchMany_(reqs) {
+  try { return UrlFetchApp.fetchAll(reqs); } catch (e) {}
+  return reqs.map(function (q) {
+    var o = merge_(q, {});
+    delete o.url;
+    try { return UrlFetchApp.fetch(q.url, o); } catch (e) { return null; }
+  });
+}
+
+/** نصوص ملفّاتٍ من المستودع؛ ما ليس موجودًا (404) يُترك، وما تعذّر يُعاد مرّةً ثمّ يُعدّ في READ_MISS. */
+function repoTexts_(paths) {
+  var get = function (list) { return fetchMany_(list.map(function (p) { return {url: RAW + p, muteHttpExceptions: true}; })); };
+  var out = [], again = [];
+  get(paths).forEach(function (r, i) {
+    var code = r ? r.getResponseCode() : 0;
+    if (code === 200) out.push(r.getContentText()); else if (code !== 404) again.push(paths[i]);
+  });
+  if (again.length) {
+    Utilities.sleep(1200);
+    get(again).forEach(function (r) {
+      var code = r ? r.getResponseCode() : 0;
+      if (code === 200) out.push(r.getContentText()); else if (code !== 404) READ_MISS++;
+    });
+  }
+  return out;
+}
+
 /** بصمات أخبار المستودع: {معرّف الخبر: base64}. */
 function loadEmb_(days) {
   var reqs = [], out = {};
   for (var i = 0; i < days; i++) reqs.push({url: RAW + 'emb/' + day_(Date.now() / 1000 - i * 86400) + '.jsonl', muteHttpExceptions: true});
-  UrlFetchApp.fetchAll(reqs).forEach(function (r) {
-    if (r.getResponseCode() !== 200) return;
+  fetchMany_(reqs).forEach(function (r) {
+    if (!r || r.getResponseCode() !== 200) return;
     r.getContentText().split('\n').forEach(function (l) {
       if (!l) return;
       try { var e = JSON.parse(l); out[e.id] = e.v; } catch (x) {}
@@ -968,10 +1053,10 @@ function articles_(posts) {
   });
   if (!want.length) return [];
   var out = [];
-  UrlFetchApp.fetchAll(want.map(function (w) {
+  fetchMany_(want.map(function (w) {
     return {url: w.url, muteHttpExceptions: true, followRedirects: true, headers: {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}};
   })).forEach(function (r, i) {
-    if (r.getResponseCode() !== 200) return;
+    if (!r || r.getResponseCode() !== 200) return;
     var h = r.getContentText(), body = (/<article[\s\S]*?<\/article>/i.exec(h) || [h])[0];
     var paras = (body.match(/<p[\s>][\s\S]*?<\/p>/gi) || []).map(function (x) {
       return x.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#8211;|&#8212;/g, '—')
@@ -988,6 +1073,7 @@ function articles_(posts) {
 
 function answer_(q, opt) {
   opt = opt || {};
+  READ_MISS = 0;
   var t0 = Date.now();
   var prev = opt.prev || null, deep = !!opt.deep || DEEP.test(norm_(q)), fbWant = FB.test(norm_(q));
   var fbOnly = fbWant && !NET.test(norm_(q));                          // «ابحث في فيسبوك»: الصفحات وحدها؛ «في النت أو فيسبوك»: الصفحات أوسع
@@ -1006,7 +1092,7 @@ function answer_(q, opt) {
   var round2 = out && (deep || (out.more || []).length) || (out && out.found === false && !prev && !fbOnly);
   var late = round2 && Date.now() - t0 > ROUND2_BY;                    // الجولة الأولى أبطأت: لا ثانية (حدّ تشغيل Apps Script ستّ دقائق)
   if (late) round2 = false;
-  if (round2) {
+  if (round2) try {                                       // تعطّلٌ فيها لا يُضيع جواب الجولة الأولى
     // الجولة الثانية: أرشيف عشرة أيّام، والبحث بما طلبه النموذج، والنصّ الكامل لما أُخذ منه، والمقالات التي يربط إليها.
     if (days < 10) src = loadSources_(10);
     var terms = (out.more || []).filter(function (t) { return String(t || '').trim(); }).slice(0, 3);
@@ -1025,7 +1111,7 @@ function answer_(q, opt) {
       var out2 = askModel_(q, prev, state, posts2, false, out);
       if (out2) { out = out2; posts = posts2; }
     }
-  }
+  } catch (e) { Logger.log('round 2: ' + String(e && e.message || e).slice(0, 200)); }
   if (!out) return offline_(q, state, posts);              // النموذج لا يردّ: ما في البيانات مباشرةً
   ANS_QUERY = out.query || '';
   var lines = (out.lines || []).filter(function (l) { return l && String(l.text || '').trim(); }).slice(0, 10);
@@ -1109,15 +1195,17 @@ function web_(query, q, alone) {
   var body = JSON.stringify({query: String(query).slice(0, 380), search_depth: 'basic', max_results: 6, topic: 'general'});
   var r = null;
   for (var i = 0; i < 2; i++) {
-    r = UrlFetchApp.fetch('https://api.tavily.com/search', {method: 'post', contentType: 'application/json',
-      headers: {Authorization: 'Bearer ' + key}, payload: body, muteHttpExceptions: true});
-    if (r.getResponseCode() !== 429 && r.getResponseCode() < 500) break;
+    try {
+      r = UrlFetchApp.fetch('https://api.tavily.com/search', {method: 'post', contentType: 'application/json',
+        headers: {Authorization: 'Bearer ' + key}, payload: body, muteHttpExceptions: true});
+    } catch (e) { r = null; }                              // انقطاع: لا يُضيع ما وُجد في المصادر قبله
+    if (r && r.getResponseCode() !== 429 && r.getResponseCode() < 500) break;
     Utilities.sleep(3000);
   }
-  var code = r.getResponseCode();
+  var code = r ? r.getResponseCode() : 0;
   if (code !== 200) {
-    PropertiesService.getScriptProperties().setProperty('WEB_ERR', stamp_(Date.now() / 1000) + ' ' + code + ' ' + r.getContentText().slice(0, 300));
-    var why = code === 401 ? 'مفتاح Tavily مرفوض' : code === 432 || code === 433 ? 'بلغ البحث حدّه الشهريّ المجّانيّ' : code === 429 ? 'ازدحامٌ عند خدمة البحث' : 'خدمة البحث أجابت بالرمز ' + code;
+    PropertiesService.getScriptProperties().setProperty('WEB_ERR', stamp_(Date.now() / 1000) + ' ' + code + ' ' + (r ? r.getContentText().slice(0, 300) : ''));
+    var why = !code ? 'لم يُجب موقع البحث' : code === 401 ? 'مفتاح Tavily مرفوض' : code === 432 || code === 433 ? 'بلغ البحث حدّه الشهريّ المجّانيّ' : code === 429 ? 'ازدحامٌ عند خدمة البحث' : 'خدمة البحث أجابت بالرمز ' + code;
     return (alone ? none + '، و' : '<i>') + 'تعذّر البحث في النت (' + why + ').' + (alone ? '' : '</i>');
   }
   var res = (JSON.parse(r.getContentText()).results || []).filter(function (x) { return x.url && x.content; });
@@ -1187,12 +1275,12 @@ function facts_(s) {
   if (keys.length > 1) L.push('سجلّ الأيّام السابقة (دولار السوق مبيع / الدولار الرسميّ / ذهب 21): '
     + keys.map(function (k) { return k + ': ' + num_(d[k].usd_sell) + ' / ' + num_(d[k].official_usd) + ' / ' + num_(d[k].gold); }).join(' ؛ '));
   var w = (c.weather || {}).data;
-  if (w && w.days) L.push('طقس حماة (Open-Meteo): ' + w.days.map(function (x, i) {
-    return (i ? 'غدًا ' : 'اليوم ') + x.date + ': العظمى ' + Math.round(x.max) + '° والصغرى ' + Math.round(x.min) + '°، ' + (WMO[x.code] || 'متقلّب')
+  if (w && w.days) L.push('طقس حماة (Open-Meteo): ' + w.days.map(function (x) {
+    return (x.date === day_(Date.now() / 1000) ? 'اليوم ' : x.date === day_(Date.now() / 1000 + 86400) ? 'غدًا ' : 'يوم ') + x.date + ': العظمى ' + Math.round(x.max) + '° والصغرى ' + Math.round(x.min) + '°، ' + (WMO[x.code] || 'متقلّب')
       + (x.rain >= 0.5 ? '، مطر ' + x.rain + ' مم' : '') + (x.prob ? '، احتمال المطر ' + x.prob + '%' : '');
   }).join(' ؛ ') + (w.now != null ? ' ؛ الحرارة الآن ' + w.now + '°' : ''));
   var p = (c.prayer || {}).data;
-  if (p) L.push('مواقيت الصلاة في حماة ليوم ' + p.date + ' بحساب تطبيق وزارة الأوقاف «مسجدك» لمسجد طلحة الخير: '
+  if (p) L.push('مواقيت الصلاة في حماة ليوم ' + p.date + (p.approx ? ' (تقريبيّة، حساب AlAdhan؛ تعذّر جدول وزارة الأوقاف، فقل إنّها تقريبيّة): ' : ' بحساب تطبيق وزارة الأوقاف «مسجدك» لمسجد طلحة الخير: ')
     + PRAYER.map(function (x) { return x[1] + ' ' + p[x[0]]; }).join('، ')
     + (p.iqama ? '. الإقامة بعد الأذان: ' + PRAYER.filter(function (x) { return p.iqama[x[0]] != null; }).map(function (x) { return x[1] + ' ' + p.iqama[x[0]] + ' د'; }).join('، ') : ''));
   var months = (s.basket || {}).months || {}, mk = Object.keys(months).sort();
@@ -1219,12 +1307,10 @@ var FOOD = {'Bread (bakery)': 'خبز الفرن', 'Bread (shop)': 'خبز ال�
 
 /* ------------------------------------------------------------------ الأرشيف: اختيار المنشورات الأقرب إلى السؤال */
 function loadNews_(days) {
-  var reqs = [];
-  for (var i = 0; i < days; i++) reqs.push({url: RAW + 'news/' + day_(Date.now() / 1000 - i * 86400) + '.jsonl', muteHttpExceptions: true});
-  var out = [];
-  UrlFetchApp.fetchAll(reqs).forEach(function (r) {
-    if (r.getResponseCode() !== 200) return;
-    r.getContentText().split('\n').forEach(function (l) {
+  var paths = [], out = [];
+  for (var i = 0; i < days; i++) paths.push('news/' + day_(Date.now() / 1000 - i * 86400) + '.jsonl');
+  repoTexts_(paths).forEach(function (text) {
+    text.split('\n').forEach(function (l) {
       if (l) { try { out.push(JSON.parse(l)); } catch (e) {} }
     });
   });
@@ -1252,9 +1338,8 @@ function nearest_(q, dir) {
 /** مداخل الأدلّة كلّها (نحو 1200 مدخلًا صغيرًا) على هيئة المنشورات، ليجري عليها الاختيار نفسه. */
 function loadDir_() {
   var out = [], now = Date.now() / 1000;
-  UrlFetchApp.fetchAll(DIRS.map(function (k) { return {url: RAW + 'directory/' + k + '.jsonl', muteHttpExceptions: true}; })).forEach(function (r) {
-    if (r.getResponseCode() !== 200) return;
-    r.getContentText().split('\n').forEach(function (l) {
+  repoTexts_(DIRS.map(function (k) { return 'directory/' + k + '.jsonl'; })).forEach(function (text) {
+    text.split('\n').forEach(function (l) {
       if (!l) return;
       try {
         var e = JSON.parse(l);

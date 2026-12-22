@@ -3,7 +3,6 @@ local/
 __pycache__/
 *.tmp
 *.pyc
-tests/fixtures/
 # tools/discovery: حالة البحث الشهريّ وسجلّه وملفّات جولاته (الشيفرة وحدها تُرفع)
 tools/discovery/monthly_state.json
 tools/discovery/monthly.log

@@ -68,6 +68,7 @@ jobs:
 
       - name: الفحص
         if: steps.check.outputs.ready == 'true'
+        timeout-minutes: 12            # دون حدّ المهمّة (15): فالتشغيل البطيء يُعدّ فاشلًا ويُنبَّه عليه وتُحفظ الحالة، ولا يُلغى بصمت
         run: python3 syriawatch.py ${{ inputs.send_basket == true && '--basket-now' || '' }} ${{ inputs.send_bulletin == true && '--bulletin-now' || '' }}
 
       - name: نبضة حياة

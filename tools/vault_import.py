@@ -55,9 +55,14 @@ def from_csv(paths):
     return out, rows
 
 
+def summary(add, upd, copies, total):
+    return (f'أُضيف {add}، وكان محفوظًا كما هو {upd}.' + (f'\n{copies} وُجد اسمها بقيمةٍ أخرى، فبقيت القديمة وأُضيفت الجديدة «نسخة 2».' if copies else '')
+            + f'\nفي القسم الخاصّ الآن {total} معلومة.')
+
+
 def upload(items):
     cfg = json.loads((BASE / 'local' / 'push.json').read_text(encoding='utf-8'))
-    add = upd = total = 0
+    add = upd = copies = total = 0
     for i in range(0, len(items), 250):
         body = json.dumps({'key': cfg['key'], 'files': [], 'vault': items[i:i + 250]}).encode('utf-8')
         req = urllib.request.Request(cfg['url'], body, {'Content-Type': 'application/json'})
@@ -65,8 +70,20 @@ def upload(items):
             j = json.loads(r.read().decode('utf-8'))
         if not j.get('ok') or 'vault' not in j:
             raise RuntimeError(j.get('error') or 'المستقبِل لم يُجب عن الاستيراد (هل نُشرت نسخته الجديدة؟)')
-        add, upd, total = add + j['vault']['added'], upd + j['vault']['updated'], j['vault']['total']
-    return add, upd, total
+        v = j['vault']
+        add, upd, copies, total = add + v['added'], upd + v['updated'], copies + v.get('copies', 0), v['total']
+    return add, upd, copies, total
+
+
+def remove(paths):
+    """يحذف الملفّات، ويعيد ما بقي منها على القرص."""
+    left = []
+    for p in paths:
+        try:
+            Path(p).unlink(missing_ok=True)
+        except OSError:
+            left.append(str(p))
+    return left
 
 
 def gui():
@@ -83,18 +100,18 @@ def gui():
         if not items:
             messagebox.showerror('القسم الخاصّ', f'لم أجد كلمات سرّ في {len(paths)} ملفّ ({rows} سطرًا). هل هي ملفّات تصدير كلمات السرّ؟')
             return
-        add, upd, total = upload(items)
+        done = upload(items)
     except Exception as ex:
         messagebox.showerror('القسم الخاصّ', f'تعذّر الاستيراد: {type(ex).__name__}: {str(ex)[:200]}\nلم يُحذف شيء.')
         return
-    messagebox.showinfo('القسم الخاصّ', f'تمّ.\nقُرئ {rows} سطرًا من {len(paths)} ملفّ.\nأُضيف {add}، وحُدّث {upd}.\nفي القسم الخاصّ الآن {total} معلومة.')
+    messagebox.showinfo('القسم الخاصّ', f'تمّ.\nقُرئ {rows} سطرًا من {len(paths)} ملفّ.\n{summary(*done)}')
     if messagebox.askyesno('القسم الخاصّ', 'ملفّات التصدير فيها كلمات سرّك مكشوفة.\nأأحذفها الآن؟ (أنصح بذلك)'):
-        for p in paths:
-            try:
-                Path(p).unlink()
-            except OSError:
-                pass
-        messagebox.showinfo('القسم الخاصّ', 'حُذفت ملفّات التصدير.')
+        left = remove(paths)
+        if left:
+            messagebox.showwarning('القسم الخاصّ', 'لم يُحذف (لعلّه مفتوحٌ في برنامجٍ آخر):\n\n' + '\n'.join(left)
+                                   + '\n\nفيه كلمات سرّك مكشوفة: أغلق البرنامج الذي يفتحه ثمّ احذفه بيدك.')
+        else:
+            messagebox.showinfo('القسم الخاصّ', 'حُذفت ملفّات التصدير.')
 
 
 def main(argv):
@@ -111,8 +128,7 @@ def main(argv):
     print(f'قُرئ {rows} سطرًا ← {len(items)} معلومة.')
     if '--dry' in argv or not items:
         return
-    add, upd, total = upload(items)
-    print(f'أُضيف {add}، وحُدّث {upd}. في القسم الخاصّ الآن {total} معلومة.')
+    print(summary(*upload(items)))
 
 
 if __name__ == '__main__':

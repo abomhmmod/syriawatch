@@ -42,7 +42,7 @@ def stopped(page):
 
 res = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"search": {}, "pages": {}, "notes": []}
 if not sw.take_lock(wait=900):
-    res["notes"].append("lock busy"); OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"); sys.exit(2)
+    sys.exit(2)                                          # القفل مشغول: يقوله رمز الخروج وحده، فلا تبقى في الملفّ ملاحظةٌ تُقرأ بعد أن تنجح الإعادة
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:

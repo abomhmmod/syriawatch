@@ -679,6 +679,48 @@ def basket_text(basket, cfg):
     return '\n\n'.join(L)
 
 
+def vis(text):
+    """طول الرسالة كما يعدّه تيليغرام: بلا الوسوم، بوحدات UTF-16."""
+    return len(html.unescape(re.sub(r'<[^>]+>', '', text)).encode('utf-16-le')) // 2
+
+
+def split_html(text, limit=3800):
+    """رسائل لا يزيد طول إحداها على limit (حدّ تيليغرام 4096): تُقطع بين الأقسام، وقسمٌ أطول من الحدّ تُقطع قائمته
+    المطويّة بين سطرين ويُعاد عنوانه."""
+    if vis(text) <= limit:
+        return [text]
+    parts = []
+    for p in text.split('\n\n'):                         # فقرةٌ داخل اقتباسٍ لم يُغلق تتمّةٌ لما قبلها
+        if parts and parts[-1].count('<blockquote') > parts[-1].count('</blockquote>'):
+            parts[-1] += '\n\n' + p
+        else:
+            parts.append(p)
+    small = []
+    for p in parts:
+        m = re.fullmatch(r'(.*?)(<blockquote[^>]*>)(.*)</blockquote>', p, re.S)
+        if vis(p) <= limit or not m:
+            small.append(p)
+            continue
+        head, tag, body = m.groups()
+        room, cur = limit - vis(head) - 12, ''
+        chunks = []
+        for line in body.split('\n'):
+            if cur and vis(cur + '\n' + line) > room:
+                chunks.append(cur)
+                cur = line
+            else:
+                cur = cur + '\n' + line if cur else line
+        chunks.append(cur)
+        small += [head.rstrip('\n') + (' (تتمّة)' if k else '') + '\n' + tag + c.strip('\n') + '</blockquote>' for k, c in enumerate(chunks) if c.strip()]
+    out = []
+    for p in small:
+        if out and vis(out[-1]) + vis(p) + 2 <= limit:
+            out[-1] += '\n\n' + p
+        else:
+            out.append(p)
+    return out
+
+
 def bulletin_text(f, state, cfg, new_basket, digest=None):
     t = now()
     y = (state.get('days') or {}).get(f'{t - timedelta(days=1):%Y-%m-%d}') or {}
@@ -754,8 +796,13 @@ class Telegram:
         return {'ok': False, 'description': 'لا جواب من تيليغرام'}
 
     def send(self, text, silent=False):
-        r = self.call('sendMessage', {'text': text, 'parse_mode': 'HTML', 'disable_notification': silent,
-                                      'link_preview_options': {'is_disabled': True}})
+        p = {'text': text, 'parse_mode': 'HTML', 'disable_notification': silent, 'link_preview_options': {'is_disabled': True}}
+        r = self.call('sendMessage', p)
+        if not r.get('ok') and re.search(r"too long|can't parse", r.get('description') or ''):      # لا تنفعها الإعادة: تُرسل نصًّا بلا وسوم، مقصوصةً إن طالت
+            print('send refused:', r.get('description'), file=sys.stderr)
+            plain = html.unescape(re.sub(r'<[^>]+>', '', text))
+            p.pop('parse_mode')
+            r = self.call('sendMessage', dict(p, text=plain if len(plain) < 3800 else plain[:3800] + ' …'))
         if not r.get('ok'):
             print('send failed:', r.get('description'), file=sys.stderr)
         return r['result']['message_id'] if r.get('ok') else None
@@ -781,7 +828,29 @@ class Telegram:
 
 
 # ------------------------------------------------------------------ التشغيل
-def run_radar(state, cfg, root, tg, t, dry=None):
+OUTBOX_HOURS = 48
+
+
+def post(state, tg, t, texts, silent=False):
+    """يرسل، وما لم يصل يبقى في state['outbox'] ويُعاد كلّ ساعة: فالقيمة الجديدة حُفظت، ولن يُكتب تنبيهها مرّةً ثانية."""
+    box = state.setdefault('outbox', [])
+    box += [{'text': x, 'at': t.isoformat(timespec='minutes'), 'silent': silent} for x in texts]
+    left = []
+    for m in box:
+        at = datetime.fromisoformat(m['at'])
+        note = f'\n\n<i>تأخّر إرساله: كُتب في {at:%d-%m} الساعة {at:%H:%M}.</i>' if t - at > timedelta(minutes=30) else ''
+        if tg.send(m['text'] + note, silent=m.get('silent', False)):
+            continue
+        if t - at < timedelta(hours=OUTBOX_HOURS):
+            left.append(m)
+        else:
+            print('alert dropped after two days without delivery', file=sys.stderr)
+    state['outbox'] = left
+    if not left:
+        state.pop('outbox')
+
+
+def run_radar(state, cfg, root, tg, t, dry=None, keep=lambda: None):
     """رادار المصادر (radar.py): كلّ تشغيلٍ يسحب ردود «أضف/تجاهل» من تطبيق الويب ويطبّقها؛ ومرّةً في اليوم بعد الأدلّة
     يرصد الجهات الرسميّة الجديدة ويضيف الواضح منها إلى sources.json بلا سؤال (قراره 2026-11-27). تعطّله لا يمسّ شيئًا."""
     try:
@@ -790,26 +859,38 @@ def run_radar(state, cfg, root, tg, t, dry=None):
         srcs = load(src_path if src_path.exists() else BASE / 'sources.json', {})
         if not srcs.get('telegram'):
             return
-        changed, ack = False, []
         url, key = os.environ.get('SYRIA_PUSH_URL'), os.environ.get('SYRIA_PUSH_KEY')
         if url and key and not dry:
-            dec = radar.pull(url, key)
-            if dec:
-                msg, ch = radar.apply(state, srcs, dec, root)
-                changed |= ch
-                if msg:
-                    tg.send(msg, silent=True)
-                ack = [d['id'] for d in dec if 'id' in d]
-        if t.hour >= cfg.get('bulletin_hour', 7) and (state.get('radar') or {}).get('day') != f'{t:%Y-%m-%d}':
+            try:
+                run_decisions(state, srcs, src_path, root, tg, t, url, key, keep)
+            except Exception as ex:                       # تطبيق الويب لا يُجيب: يمضي الرصد اليوميّ
+                print(f'radar decisions failed: {type(ex).__name__}: {ex}', file=sys.stderr)
+        if t.hour >= cfg.get('bulletin_hour', 7) - 1 and (state.get('radar') or {}).get('day') != f'{t:%Y-%m-%d}':
             res = radar.daily(root, state, srcs, t)
-            changed |= res['sources']
             print('radar:', res['log'])
-        if changed:
-            radar.save_sources(src_path, srcs, eol_from=BASE / 'sources.json')
-        if ack:
-            radar.pull(url, key, ack)
+            if res['sources']:
+                radar.save_sources(src_path, srcs, eol_from=BASE / 'sources.json')
     except Exception as ex:
         print(f'radar failed: {type(ex).__name__}: {ex}', file=sys.stderr)
+
+
+def run_decisions(state, srcs, src_path, root, tg, t, url, key, keep):
+    """ردود «أضف/تجاهل»: تُطبَّق وتُحفظ ثمّ يُؤكَّد سحبها. وما طُبّق يُذكر معرّفه، فإن لم يصل التأكيد لم يُطبَّق ثانيةً."""
+    import radar
+    dec = radar.pull(url, key)
+    if not dec:
+        return
+    R = state.setdefault('radar', {})
+    fresh = [d for d in dec if d.get('id') not in R.get('applied', [])]
+    if fresh:
+        msg, changed = radar.apply(state, srcs, fresh, root)
+        if changed:
+            radar.save_sources(src_path, srcs, eol_from=BASE / 'sources.json')
+        R['applied'] = (R.get('applied', []) + [d['id'] for d in fresh if 'id' in d])[-60:]
+        if msg:
+            post(state, tg, t, [msg], silent=True)
+        keep()
+    radar.pull(url, key, [d['id'] for d in dec if 'id' in d])
 
 
 def run_radar_weekly(state, cfg, root, tg, t):
@@ -818,11 +899,13 @@ def run_radar_weekly(state, cfg, root, tg, t):
         import copy, radar
         if 'radar' not in state:
             return
-        trial = {'radar': copy.deepcopy(state['radar'])}
+        trial = {'radar': copy.deepcopy(state['radar']), 'news': state.get('news') or {}}
         src_path = root / 'sources.json'
         text = radar.weekly(trial, load(src_path if src_path.exists() else BASE / 'sources.json', {}), root, cfg, t)
-        if text and tg.send(text, silent=True):
+        parts = split_html(text) if text else []
+        if parts and tg.send(parts[0], silent=True):
             state['radar'] = trial['radar']
+            post(state, tg, t, parts[1:], silent=True)
     except Exception as ex:
         print(f'radar weekly failed: {type(ex).__name__}: {ex}', file=sys.stderr)
 
@@ -866,14 +949,14 @@ def run(dry=None, bulletin_now=False, basket_now=False):
     facts = build_facts(data, state)
     rule_moves(facts, state, alerts, first, cfg)
 
-    new_basket = False
     basket = state.setdefault('basket', {})
     if t.hour >= cfg.get('bulletin_hour', 7) and basket.get('checked') != f'{t:%Y-%m-%d}':
         try:
             got = src_wfp(cfg, basket.get('stamp', ''))
             if got:
                 months = pick_months(basket.get('months'), got['months'])
-                new_basket = bool(basket.get('months')) and max(months) != max(basket['months'])
+                if basket.get('months') and max(months) != max(basket['months']):
+                    basket['unsent'] = True               # يبقى حتّى تصل نشرةٌ فيها السلّة
                 newest = max(got['months'])               # شهرٌ أحدث في الملفّ لم يُعدّ سلّة لنقصه
                 basket.update(stamp=got['stamp'], months=months, thin=newest if newest > max(months) else '')
             basket['checked'] = f'{t:%Y-%m-%d}'
@@ -883,18 +966,6 @@ def run(dry=None, bulletin_now=False, basket_now=False):
             print(f'source wfp failed: {ex}', file=sys.stderr)
 
     ok = tg.board(state, board_text(facts, cfg))
-
-    # الأدلّة (هواتف، جهات، سير، تطبيقات…): تُجلب مرّةً في اليوم إلى directory/ ليقرأها مستقبِل السؤال والجواب.
-    if t.hour >= cfg.get('bulletin_hour', 7) and state.get('directory_day') != f'{t:%Y-%m-%d}':
-        try:
-            import directory
-            print('directory:', directory.build(root))
-            state['directory_day'] = f'{t:%Y-%m-%d}'
-        except Exception as ex:
-            print(f'directory failed: {type(ex).__name__}: {ex}', file=sys.stderr)
-
-    if not first:
-        run_radar(state, cfg, root, tg, t, dry)
 
     if basket_now and not first:
         b = basket_text(basket, cfg)
@@ -907,24 +978,54 @@ def run(dry=None, bulletin_now=False, basket_now=False):
         if b:
             tg.send(b, silent=True)
     if state.pop('run_failing', None):                  # يكتبها ملفّ التشغيل حين يفشل تشغيلٌ وينبّه
-        tg.send('✅ عاد مراقب سوريا يعمل.')
-    for a in alerts:
-        tg.send(a)
+        alerts.insert(0, '✅ عاد مراقب سوريا يعمل.')
     today = f'{t:%Y-%m-%d}'
-    if bulletin_now or (t.hour >= cfg.get('bulletin_hour', 7) and state.get('bulletin') != today and not first):
+
+    def keep():
+        save(state_path, state)
+
+    # التنبيهات ثمّ النشرة قبل كلّ بطيء (الأدلّة، الرادار، البصمات)، والحالة تُحفظ بعد كلٍّ منهما: فلو قُطع التشغيل لم يضع شيءٌ ولم يتكرّر.
+    post(state, tg, t, alerts)
+    days = state.setdefault('days', {})
+    days[today] = snapshot(facts)
+    for d in sorted(days)[:-45]:
+        del days[d]
+    state['started'] = True
+    state['last_run'] = t.isoformat(timespec='seconds')
+    if first:
+        state['bulletin'] = today                       # يوم البدء: اللوحة تكفي، والنشرة من الغد
+    keep()
+    if bulletin_now or (t.hour >= cfg.get('bulletin_hour', 7) and state.get('bulletin') != today):
         dg = None
         try:
             import news
             dg = news.digest(root, cfg, t.timestamp())           # None بلا مفتاح Gemini أو عند تعذّره
         except Exception as ex:
             print(f'digest failed: {type(ex).__name__}: {ex}', file=sys.stderr)
-        if tg.send(bulletin_text(facts, state, cfg, new_basket, dg)):
-            state['bulletin'] = today
-            (state.get('radar') or {}).pop('urgent', None)
-    elif first:
-        state['bulletin'] = today                       # يوم البدء: اللوحة تكفي، والنشرة من الغد
+        try:
+            parts = split_html(bulletin_text(facts, state, cfg, basket.get('unsent'), dg))
+            if tg.send(parts[0]):
+                state['bulletin'] = today
+                basket.pop('unsent', None)
+                (state.get('radar') or {}).pop('urgent', None)
+                post(state, tg, t, parts[1:])
+        except Exception as ex:
+            print(f'bulletin failed: {type(ex).__name__}: {ex}', file=sys.stderr)
+        keep()
+
+    # الأدلّة (هواتف، جهات، سير، تطبيقات…): تُجلب مرّةً في اليوم إلى directory/ ليقرأها مستقبِل السؤال والجواب. وهي والرادار
+    # في الساعة التي قبل النشرة، ليدخلها ما وجده الرادار.
+    if t.hour >= cfg.get('bulletin_hour', 7) - 1 and state.get('directory_day') != today:
+        try:
+            import directory
+            print('directory:', directory.build(root))
+            state['directory_day'] = today
+        except Exception as ex:
+            print(f'directory failed: {type(ex).__name__}: {ex}', file=sys.stderr)
     if not first:
+        run_radar(state, cfg, root, tg, t, dry, keep)
         run_radar_weekly(state, cfg, root, tg, t)
+        keep()
     # بصمات المعنى لأخبار الأيّام الأخيرة (embed.py): آخر الخطوات لأنّها قد تنتظر حدّ الدقيقة. تعطّلها لا يمسّ شيئًا.
     if os.environ.get('GEMINI_API_KEY') and not dry:
         try:
@@ -932,13 +1033,7 @@ def run(dry=None, bulletin_now=False, basket_now=False):
             print('emb:', embed.fill_news(root, os.environ['GEMINI_API_KEY'], t.timestamp()))
         except Exception as ex:
             print(f'emb failed: {type(ex).__name__}: {ex}', file=sys.stderr)
-    days = state.setdefault('days', {})
-    days[today] = snapshot(facts)
-    for d in sorted(days)[:-45]:
-        del days[d]
-    state['started'] = True
-    state['last_run'] = t.isoformat(timespec='seconds')
-    save(state_path, state)
+    keep()
     print(f'done: board {"ok" if ok else "FAILED"}, {len(alerts)} alert(s), sources failing: '
           f'{[k for k, v in state["fail"].items() if v] or "none"}')
     return 0 if ok else 1

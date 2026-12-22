@@ -41,9 +41,8 @@ check('telegram: three posts in order', [p['n'] for p in ps] == [5, 6, 7])
 check('telegram: text survives a nested element, line break kept', ps[0]['text'] == 'عنوان الخبر\nتفصيل أوّل مهمّ الرابط\nداخل عنصر\nوبعده نصّ', repr(ps[0]['text']))
 check('telegram: link, time, media, forward flags', ps[0]['links'] == ['https://moh.gov.sy/x'] and ps[0]['ts'] == 1796104800.0 and ps[1]['media'] and ps[2]['fwd'] and not ps[0]['media'])
 check('telegram: reply quote is not the text, entities decoded', ps[2]['text'] == 'منشور & ثالث', repr(ps[2]['text']))
-if (FX / 'tg_channel.html').exists():
-    live = news.tg_parse((FX / 'tg_channel.html').read_text(encoding='utf-8'))
-    check('telegram: saved live page parses', len(live) >= 5 and all(p['ts'] for p in live) and sum(len(p['text']) > 40 for p in live) >= 3, len(live))
+live = news.tg_parse((FX / 'tg_channel.html').read_text(encoding='utf-8'))
+check('telegram: saved live page parses', len(live) >= 5 and all(p['ts'] for p in live) and sum(len(p['text']) > 40 for p in live) >= 3, len(live))
 
 SRC = {'id': 'chan', 'name': 'وزارة التجربة', 'kind': 'وزارة', 'tier': 1, 'hama': False}
 NOW = 1796104800.0 + 3 * 3600                     # 2026-12-01 09:00 UTC
@@ -73,6 +72,24 @@ news.fetch = fake_pages({'': '<html>' + post(30, '2026-12-01T08:00:00+00:00', '�
 items, newest = news.read_channel(SRC, 26, NOW)
 check('channel gap: older pages read until the last seen, photo-only post skipped', [i['id'].split('/')[1] for i in items] == ['27', '29', '30', '31'] and newest == 31 and len(calls) == 2, ([i['id'] for i in items], calls))
 
+# انقطاعٌ طويل: يُقرأ ما فات كلّه لا أربع صفحات؛ وقناةٌ حُذفت أو أُعيد إنشاؤها
+calls.clear()
+chain = {str(k * 10) if k < 12 else '': '<html>' + ''.join(post(n, '2026-12-01T06:00:00+00:00', f'خبر رقم {n}') for n in range(k * 10 - 10, k * 10)) + '</html>' for k in range(2, 13)}
+news.fetch = fake_pages(chain)
+items, newest = news.read_channel(SRC, 14, NOW)
+check('channel after a long outage: every page back to the last seen post', len(items) == 119 - 14 and newest == 119, (len(items), newest, len(calls)))
+news.fetch = lambda url, timeout=40: '<html>لا قناة</html>'
+try:
+    news.read_channel(SRC, 14, NOW); check('channel that was read and is now empty: a failure', False)
+except RuntimeError:
+    check('channel that was read and is now empty: a failure', True)
+check('new channel with no posts yet: not a failure', news.read_channel(SRC, None, NOW) == ([], None))
+news.fetch = fake_pages({'': '<html>' + post(3, '2026-12-01T08:00:00+00:00', 'أوّل القناة الجديدة') + '</html>'})
+items, newest = news.read_channel(SRC, 900, NOW)
+check('channel made anew under the same name: its low numbers are read', len(items) == 1 and newest == 3, (items, newest))
+items, newest = news.read_channel(SRC, 4, NOW)
+check('last post deleted: not taken for a new channel', items == [] and newest == 4)
+
 # ---------- الخلاصات
 rss = '''<rss><channel><item><title><![CDATA[المرسوم رقم (210) لعام 2026: تعيين محافظ جديد لحماة]]></title><link>https://sana.sy/p/1/</link><guid isPermaLink="false">https://sana.sy/?p=1</guid>
 <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate><category><![CDATA[رئاسة]]></category><description><![CDATA[<p>موجز</p>]]></description>
@@ -86,6 +103,11 @@ got, guids = news.read_rss(RS, set(), NOW)
 check('rss first time: only the last 48 hours; all guids remembered', [g['title'][:7] for g in got] == ['المرسوم'] and len(guids) == 2)
 got, guids = news.read_rss(RS, {'https://sana.sy/?p=1', 'https://sana.sy/?p=0'}, NOW)
 check('rss: seen items are not returned', got == [])
+news.fetch = lambda url, timeout=40: '<html>صيانة</html>'
+try:
+    news.read_rss(RS, {'g'}, NOW); check('rss: a page with no items is a failure', False)
+except RuntimeError:
+    check('rss: a page with no items is a failure', True)
 
 # ---------- الجمع والحفظ
 tmp = Path(tempfile.mkdtemp())

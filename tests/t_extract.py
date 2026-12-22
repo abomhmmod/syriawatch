@@ -121,7 +121,9 @@ facts = extract.extract([G], CUR, asker(dirty, ANS))
 check('a refused fact sends the question to the next model, verified ones are kept', len(facts) == 4 and asked == extract.MODELS[:2], asked)
 asked.clear()
 check('no model answers: None, to be asked again', extract.extract([G], CUR, asker()) is None and asked == extract.MODELS)
-check('prompt carries the post text without hidden marks', True)
+seen_p = []
+extract.extract([dict(G, text=G['text'].replace('الذهب', 'الذ\u200fهب'))], CUR, lambda prompt, model: (seen_p.append(prompt), ANS)[1])
+check('prompt carries the post text without hidden marks', '15900' in seen_p[0] and '\u200f' not in seen_p[0] and 'الذهب' in seen_p[0], seen_p[0][-300:])
 
 tmp = Path(tempfile.mkdtemp())
 old = item(7, 'انخفاض سعر الذهب في السوق السورية', GOLD_TEXT.replace('15900', '15800').replace('15600', '15500'), ts=TS - 30 * 3600)
@@ -130,12 +132,20 @@ state = {'adopted': {k: {'value': CUR[k], 'date': '2026-11-15', 'single': False}
 asked.clear()
 got = extract.run(tmp, state, [], TS + 600, ask=asker(None, None))
 check('first run seeds the queue from the archive; model down keeps the queue', got == [] and state['extract']['queue'] == ['rss:sana:7', 'rss:sana:1'], state['extract'])
-got = extract.run(tmp, state, [], TS + 4200, ask=asker(ANS if False else {'facts': [fact(2, 'gold21_sell', 15900, 'بلغ سعر غرام الذهب عيار 21 قيراطاً 15900 ليرة سورية للمبيع'),
+got = extract.run(tmp, state, [], TS + 4200, ask=asker({'facts': [fact(2, 'gold21_sell', 15900, 'بلغ سعر غرام الذهب عيار 21 قيراطاً 15900 ليرة سورية للمبيع'),
                                                                                fact(2, 'gold21_buy', 15600, 'و15600 ليرة للشراء.'),
                                                                                fact(1, 'gold21_sell', 15800, 'بلغ سعر غرام الذهب عيار 21 قيراطاً 15800 ليرة سورية للمبيع')]}))
 ex = state.get('extracted', {})
 check('next run: queue answered and emptied, the newest post wins each key', len(got) == 3 and state['extract']['queue'] == [] and ex['gold21_sell']['value'] == 15900
       and ex['gold21_sell']['id'] == 'rss:sana:1' and ex['gold21_buy']['value'] == 15600, ex)
+many = [item(100 + k, 'سعر الذهب في السوق السورية', GOLD_TEXT, ts=TS + 60 * k) for k in range(20)]
+news.store(tmp, many, today=sb.now())
+st20 = copy.deepcopy(state); st20['extract']['queue'] = ['rss:sana:gone']
+extract.run(tmp, st20, many, TS + 7200, ask=asker({'facts': []}))
+check('a crowded queue: the twelve newest are asked about, the other eight stay, a post out of the archive goes',
+      st20['extract']['queue'] == [f'rss:sana:{100 + k}' for k in range(8)], st20['extract']['queue'])
+extract.run(tmp, st20, [], TS + 10800, ask=asker({'facts': []}))
+check('and they are asked about the next hour', st20['extract']['queue'] == [])
 os.environ.pop('GEMINI_API_KEY', None)
 check('nothing new and no key: no call', extract.run(tmp, state, [], TS + 7800) == [])
 shutil.rmtree(tmp, ignore_errors=True)

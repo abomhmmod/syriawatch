@@ -9,7 +9,7 @@
 
 المراحل:
   tg        tg_discover.py (بمفسّر MsgKeeper): قنوات الجهات → تُرسل إلى الرادار بدرجة دليلها، وهو يحكم كما يحكم على غيرها
-            (3 موثّقة أو في وصفها gov.sy: تُضاف · 2 أعادت نشرها قناةٌ رسميّة: تُضاف غير موثّقة إن وصفت نفسها بالرسميّة · 1 مرجَّحة: تُعرض عليه برقم)
+            (3 موثّقة، أو في وصفها موقعٌ حكوميّ والموقع نفسه يربط إليها: تُضاف · 2 أعادت نشرها قناةٌ رسميّة: تُضاف غير موثّقة إن وصفت نفسها بالرسميّة · 1 مرجَّحة: تُعرض عليه برقم)
   search    fb_search.py deep: 120 عبارة في الشهر بالتناوب، دفعات 20 تحت قفل SocialWatch، وفحصٌ له بين كلّ دفعتين
   pages     fb_search.py pages: نشاط المرشّحين (fb_rank.rank مع الجهات الوطنيّة، ونطاق الرادار: لا ريف حماة ولا محافظةٌ أخرى ولا خاصّ ولا أجنبيّ)
   follow    fb_follow.py: ما نشر في 45 يومًا وصنّفه فيسبوك جهةً حكوميّة واسمه اسم جهة؛ حتّى 40 في الشهر، دفعات 20.
@@ -176,6 +176,21 @@ def queries(offset):
 
 
 # ------------------------------------------------------------------ المراحل
+def site_links_back(desc, handle):
+    """الموقع الحكوميّ (gov.sy / edu.sy) المكتوب في وصف القناة إن كانت صفحته الأولى تربط إليها هي، وإلّا ''. الوصف يكتبه
+    صاحب القناة أيًّا كان، فلا يكفي وحده دليلًا؛ والموقع لا يكتب فيه إلّا جهته."""
+    for host in dict.fromkeys(m.lower() for m in re.findall(r'[\w.-]+\.(?:gov|edu)\.sy', desc or '', re.I)):
+        for scheme in ('https://', 'http://'):
+            try:
+                _, page = radar.fetch(scheme + host + '/')
+            except Exception:
+                continue
+            if re.search(r'(?:t\.me|telegram\.me)/(?:s/)?' + re.escape(handle) + r'(?![A-Za-z0-9_])', page, re.I):
+                return host
+            break
+    return ''
+
+
 def stage_tg(R, d, st):
     if 'tg_known' not in st:                      # بذرة: ما رُوجع باليد في جولة 2026-11-23 (قبل أن يُكتب فوقه)
         st['tg_known'] = sorted({x['id'].lower() for x in load(HERE / 'tg_candidates.json', {}).get('channels', [])})
@@ -187,14 +202,18 @@ def stage_tg(R, d, st):
     rc, out = run([MK_PY, HERE / 'tg_discover.py'], timeout=3600)
     data = load(HERE / 'tg_candidates.json', {})
     fresh = (HERE / 'tg_candidates.json').exists() and (HERE / 'tg_candidates.json').stat().st_mtime >= t0
-    if rc != 0 or not fresh:
+    if rc not in (0, 3) or not fresh:
         R['notes'].append('تيليغرام: تعذّر البحث')
         log(f'tg failed rc={rc}: {out[-400:]}')
         return
     shutil.copy(HERE / 'tg_candidates.json', d / 'tg_candidates.json')
     chans = data.get('channels', [])
     R['tg_seen'] = len(chans)
-    if 'flood wait' in out:
+    if rc == 3:
+        m = re.search(r'search: (\d+) of (\d+) queries', out)
+        R['notes'].append('تيليغرام: بحثٌ ناقص' + (f' ({m.group(1)} عبارة من {m.group(2)})' if m else ''))
+        log(f'tg incomplete: {out[-400:]}')
+    elif 'flood wait' in out:
         R['notes'].append('تيليغرام: أوقف البحث قبل تمامه (حدّ تيليغرام)')
     sent = []
     for x in chans:
@@ -202,23 +221,33 @@ def stage_tg(R, d, st):
             continue
         if radar.scope(x.get('name', ''), x.get('desc', '') + ' ' + x['id']):
             continue
-        if x.get('verified') or x.get('gov_link'):
-            proof, via = 3, 'موثّقة من تيليغرام' if x.get('verified') else 'في وصفها موقعٌ حكوميّ (gov.sy)'
+        site = site_links_back(x.get('desc'), x['id']) if x.get('gov_link') and not x.get('verified') else ''
+        if x.get('verified') or site:
+            proof, via = 3, 'موثّقة من تيليغرام' if x.get('verified') else f'يربط إليها موقعها الحكوميّ {site}'
         elif x.get('referred_by'):
             proof, via = 2, 'أعادت نشرها ' + x['referred_by'][0]
-        elif x['level'] == 'مرجَّح' and x['id'].lower() not in known:     # الضعيف يُعرض عليه مرّةً واحدة
-            proof, via = 1, 'وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة'
+        elif (x['level'] == 'مرجَّح' or x.get('gov_link')) and x['id'].lower() not in known:     # الضعيف يُعرض عليه مرّةً واحدة
+            proof, via = 1, ('في وصفها موقعٌ حكوميّ، ولم أجد في الموقع رابطًا إليها' if x.get('gov_link')
+                             else 'وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة')
         else:
             continue
         sent.append({'id': x['id'], 'name': x.get('name', ''), 'proof': proof, 'via': via, 'url': f'https://t.me/{x["id"]}'})
     R['tg'] = sent
-    st['tg_known'] = sorted(known | {x['id'].lower() for x in chans})
+    st['tg_known'] = sorted(known | {x['id'].lower() for x in sent})      # المعروض وحده: الصامتة والصغيرة تُعرض يوم تنشط
     log(f'tg: {len(chans)} channels seen, {len(sent)} sent to the radar')
 
 
-def fb_stopped(res_notes):
-    bad = [n for n in res_notes if n in ('logged out', 'another account or unknown', 'lock busy') or n.startswith('stopped') or n.startswith('STOPPED')]
+def fb_stopped(out, before, rc=0):
+    """سببُ توقّفٍ قاله هذا الاستدعاء نفسه: before عدد ملاحظات الملفّ قبله، فلا يُحسب عليه توقّفٌ قديم."""
+    if rc == 2:
+        return 'مراقب الصفحات ظلّ يعمل ساعات'
+    bad = [n for n in load(out, {}).get('notes', [])[before:]
+           if n in ('logged out', 'another account or unknown') or n.startswith('stopped') or n.startswith('STOPPED')]
     return bad[-1] if bad else None
+
+
+def notes_n(out):
+    return len(load(out, {}).get('notes', []))
 
 
 def stage_search(R, d, st):
@@ -237,8 +266,9 @@ def stage_search(R, d, st):
         qf = d / f'q_{k}.json'
         save(qf, ch)
         for attempt in range(4):                   # الشبكة تنقطع أحيانًا: يُكمل من حيث وقف
+            n0 = notes_n(out)
             rc, txt = fb(['fb_search.py', 'deep', out, qf])
-            bad = fb_stopped(load(out, {}).get('notes', [])[-3:])
+            bad = fb_stopped(out, n0, rc)
             if bad:
                 R['notes'].append(f'فيسبوك: توقّف البحث ({bad})')
                 log(f'fb search stopped at chunk {k}: {bad} {txt[-300:]}')
@@ -333,8 +363,9 @@ def stage_pages(R, d, st):
         uf = d / f'urls_{k // PAGE_CHUNK}.json'
         save(uf, part)
         for attempt in range(4):                   # الشبكة تنقطع أحيانًا: يُكمل من حيث وقف
+            n0 = notes_n(out)
             rc, txt = fb(['fb_search.py', 'pages', out, uf])
-            bad = fb_stopped(load(out, {}).get('notes', [])[-3:])
+            bad = fb_stopped(out, n0, rc)
             if bad:
                 R['notes'].append(f'فيسبوك: توقّف فحص الصفحات ({bad})')
                 log(f'fb pages stopped: {bad}')
@@ -344,12 +375,12 @@ def stage_pages(R, d, st):
             if attempt == 3 or (rc != 0 and BROKEN.search(txt)):
                 fb_failed(R, 'تعطّل فحص الصفحات', 'fb_search.py', rc, txt)
                 for u in load(out, {}).get('pages', {}):          # ما زِير قبل التعطّل لا يُزار ثانيةً
-                    st['fb_visited'][u] = R['id']
+                    st['fb_visited'][u] = R['id'][:10]
                 return False
             log(f'fb pages chunk {k // PAGE_CHUNK + 1} incomplete (rc {rc}), retrying: {txt[-200:]}')
             time.sleep(120)
     for u in load(out, {}).get('pages', {}):
-        st['fb_visited'][u] = R['id']
+        st['fb_visited'][u] = R['id'][:10]
     return True
 
 
@@ -391,9 +422,9 @@ def stage_follow(R, d, st):
         todo = part
         for attempt in range(3):                   # الخطّ ينقطع أحيانًا: ما لم تُفتح صفحته يُعاد وحده، مرّتين
             save(sf, todo)
+            n0 = notes_n(out)
             rc, txt = fb(['fb_follow.py', out, sf], timeout=3600)
-            notes = load(out, {}).get('notes', [])
-            stop = next((n for n in reversed(notes) if n.startswith('STOPPED') or n == 'lock busy'), None)
+            stop = fb_stopped(out, n0, rc)
             todo = [s for s in todo if unopened(load(out, {}).get('pages', {}).get(s))]
             if stop or rc != 0 or not todo or attempt == 2:
                 break
@@ -487,7 +518,6 @@ def main():
         print(json.dumps({k: v for k, v in st.items() if k != 'run'}, ensure_ascii=False), '| run:',
               json.dumps({k: v for k, v in (st.get('run') or {}).items() if k in ('id', 'stage', 'notes')}, ensure_ascii=False))
         return
-    today = datetime.now().strftime('%Y-%m-%d')
     due = not st.get('last_done') or datetime.strptime(st['last_done'], '%Y-%m-%d') + timedelta(days=EVERY_DAYS) <= datetime.now()
     if not st.get('run') and not due and '--now' not in sys.argv:
         return
@@ -496,9 +526,9 @@ def main():
     try:
         R = st.get('run')
         if not R:
-            R = st['run'] = {'id': today, 'stage': 'tg', 'notes': [], 'offset': st.get('offset', 0)}
+            R = st['run'] = {'id': f'{datetime.now():%Y-%m-%d-%H%M}', 'stage': 'tg', 'notes': [], 'offset': st.get('offset', 0)}
             save(STATE, st)
-            log(f'monthly search {today} started')
+            log(f'monthly search {R["id"]} started')
         d = HERE / 'monthly' / R['id']
         d.mkdir(parents=True, exist_ok=True)
         refresh_sources(d)
@@ -517,7 +547,7 @@ def main():
                     continue
                 return                                # الرفع لم يتمّ: يُعاد غدًا من هذه المرحلة
         st['offset'] = R.get('next_offset', st.get('offset', 0))
-        st['last_done'] = R['id']
+        st['last_done'] = R['id'][:10]                # اليوم وحده؛ والمعرّف فيه الساعة، فجولتان في يومٍ لا تختلطان
         st['last'] = {k: R.get(k) for k in ('id', 'tg_seen', 'fb_seen', 'notes')} | {'tg': len(R.get('tg', [])), 'fb': len(R.get('fb', []))}
         st['run'] = None
         save(STATE, st)
