@@ -1,153 +1,153 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
     "market": {
      "AED": {
-      "buy": 38.95,
-      "sell": 39.75,
-      "at": "2026-12-22T12:15:10.601668Z"
+      "buy": 39.08,
+      "sell": 39.88,
+      "at": "2026-12-22T13:53:50.355077Z"
      },
      "AUD": {
-      "buy": 93.4389,
-      "sell": 94.8795,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 93.7605,
+      "sell": 95.2061,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "BHD": {
-      "buy": 383.348,
-      "sell": 389.2584,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 384.6676,
+      "sell": 390.5984,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "BRL": {
-      "buy": 25.3967,
-      "sell": 25.7882,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 25.4841,
+      "sell": 25.877,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "CAD": {
-      "buy": 100.0131,
-      "sell": 101.5551,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 100.3573,
+      "sell": 101.9047,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "CHF": {
-      "buy": 166.3576,
-      "sell": 168.9224,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 166.9302,
+      "sell": 169.5039,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "DKK": {
-      "buy": 20.6441,
-      "sell": 20.9623,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 20.7151,
+      "sell": 21.0345,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "DZD": {
-      "buy": 1.0284,
-      "sell": 1.0443,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 1.0298,
+      "sell": 1.0457,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "EGP": {
-      "buy": 2.64,
-      "sell": 2.69,
-      "at": "2026-12-22T12:15:10.601676Z"
+      "buy": 2.65,
+      "sell": 2.7,
+      "at": "2026-12-22T13:53:50.355083Z"
      },
      "EUR": {
-      "buy": 157.2,
-      "sell": 160.1,
-      "at": "2026-12-22T12:15:10.601638Z"
+      "buy": 157.7,
+      "sell": 160.6,
+      "at": "2026-12-22T13:53:50.355057Z"
      },
      "GBP": {
-      "buy": 184.2901,
-      "sell": 187.1315,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 184.9245,
+      "sell": 187.7757,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "IQD": {
-      "buy": 0.0949,
-      "sell": 0.0964,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 0.0951,
+      "sell": 0.0965,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "JOD": {
-      "buy": 203.2988,
-      "sell": 206.4332,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 203.9986,
+      "sell": 207.1438,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "KWD": {
-      "buy": 462.2774,
-      "sell": 469.4047,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 468.0142,
+      "sell": 475.23,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "LYD": {
-      "buy": 21.976,
-      "sell": 22.3149,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 22.0776,
+      "sell": 22.418,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "MAD": {
-      "buy": 13.9174,
-      "sell": 14.132,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 13.9327,
+      "sell": 14.1475,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "MYR": {
-      "buy": 34.4253,
-      "sell": 34.9561,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 34.5438,
+      "sell": 35.0764,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "NOK": {
-      "buy": 14.4863,
-      "sell": 14.7097,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 14.5362,
+      "sell": 14.7603,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "NZD": {
-      "buy": 77.3485,
-      "sell": 78.541,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 77.6147,
+      "sell": 78.8114,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "OMR": {
-      "buy": 374.8734,
-      "sell": 380.6532,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 376.1639,
+      "sell": 381.9636,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "QAR": {
-      "buy": 39.5986,
-      "sell": 40.2091,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 39.7349,
+      "sell": 40.3475,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "RUB": {
-      "buy": 1.7419,
-      "sell": 1.7688,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 1.7331,
+      "sell": 1.7598,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "SAR": {
-      "buy": 38.12,
-      "sell": 38.91,
-      "at": "2026-12-22T12:15:10.601652Z"
+      "buy": 38.25,
+      "sell": 39.04,
+      "at": "2026-12-22T13:53:50.355071Z"
      },
      "SEK": {
-      "buy": 13.7224,
-      "sell": 13.934,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 13.7696,
+      "sell": 13.9819,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "SGD": {
-      "buy": 110.7568,
-      "sell": 112.4644,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 111.138,
+      "sell": 112.8515,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "TND": {
-      "buy": 46.3627,
-      "sell": 47.0775,
-      "at": "2026-12-22T12:37:23.826784Z"
+      "buy": 46.7554,
+      "sell": 47.4763,
+      "at": "2026-12-22T13:57:26.957468Z"
      },
      "TRY": {
-      "buy": 2.83,
-      "sell": 2.88,
-      "at": "2026-12-22T12:15:10.601646Z"
+      "buy": 2.84,
+      "sell": 2.89,
+      "at": "2026-12-22T13:53:50.355065Z"
      },
      "USD": {
-      "buy": 144.5,
-      "sell": 146.0,
-      "at": "2026-12-22T12:15:10.601599Z"
+      "buy": 145.0,
+      "sell": 146.5,
+      "at": "2026-12-22T13:53:50.355003Z"
      },
      "ZAR": {
-      "buy": 8.1304,
-      "sell": 8.2558,
-      "at": "2026-12-22T12:17:23.181305Z"
+      "buy": 8.1584,
+      "sell": 8.2842,
+      "at": "2026-12-22T13:57:26.957468Z"
      }
     },
     "cbs": {
@@ -157,35 +157,35 @@
      "14K": 67.0,
      "18K": 87.5,
      "21K": 102.5,
-     "22K": 105.0,
+     "22K": 106.0,
      "24K": 118.0
     },
-    "usdt_usd": 0.99884564
+    "usdt_usd": 0.99891025
    }
   },
   "sptoday": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
     "market": {
      "USD": {
-      "buy": 144.5,
-      "sell": 146.0
+      "buy": 145.0,
+      "sell": 146.5
      },
      "EUR": {
-      "buy": 157.2,
-      "sell": 160.1
+      "buy": 157.7,
+      "sell": 160.6
      },
      "TRY": {
-      "buy": 2.83,
-      "sell": 2.88
+      "buy": 2.84,
+      "sell": 2.89
      },
      "SAR": {
-      "buy": 38.12,
-      "sell": 38.91
+      "buy": 38.25,
+      "sell": 39.04
      },
      "AED": {
-      "buy": 38.95,
-      "sell": 39.75
+      "buy": 39.08,
+      "sell": 39.88
      }
     },
     "fuel": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
     "date": "2026-12-22",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -258,18 +258,18 @@
      "source_name": "رصد جهات سورية",
      "attribution": "جهات سورية — jihat.org",
      "unit": "الليرة السورية الجديدة",
-     "updated_at": "2026-12-22T15:59:21+03:00",
-     "market_updated": "2026-12-22 15:17",
+     "updated_at": "2026-12-22T16:59:17+03:00",
+     "market_updated": "2026-12-22 16:53",
      "currencies": {
       "USD": {
        "name_ar": "الدولار الأمريكي",
-       "buy": 144.5,
-       "sell": 146,
-       "avg": 145.25,
+       "buy": 145,
+       "sell": 146.5,
+       "avg": 145.75,
        "prev_close": 148.5,
        "day_high": 148.5,
        "day_low": 143.5,
-       "change_day_pct": -2.69,
+       "change_day_pct": -2.36,
        "change_week_pct": -5.56,
        "change_month_pct": -1,
        "change_year_pct": 29.58,
@@ -277,13 +277,13 @@
       },
       "EUR": {
        "name_ar": "اليورو",
-       "buy": 155.73,
-       "sell": 158.12,
-       "avg": 156.92,
+       "buy": 156.28,
+       "sell": 158.68,
+       "avg": 157.48,
        "prev_close": 161.5,
        "day_high": 161.5,
        "day_low": 156.1,
-       "change_day_pct": -2.66,
+       "change_day_pct": -2.35,
        "change_week_pct": -5.56,
        "change_month_pct": -1.04,
        "change_year_pct": 20.33,
@@ -291,13 +291,13 @@
       },
       "TRY": {
        "name_ar": "الليرة التركية",
-       "buy": 2.82,
-       "sell": 2.86,
-       "avg": 2.84,
+       "buy": 2.83,
+       "sell": 2.87,
+       "avg": 2.85,
        "prev_close": 2.91,
        "day_high": 2.91,
        "day_low": 2.81,
-       "change_day_pct": -2.75,
+       "change_day_pct": -2.41,
        "change_week_pct": -5.52,
        "change_month_pct": -1.36,
        "change_year_pct": 8.58,
@@ -305,13 +305,13 @@
       },
       "SAR": {
        "name_ar": "الريال السعودي",
-       "buy": 38.23,
-       "sell": 38.92,
-       "avg": 38.57,
+       "buy": 38.35,
+       "sell": 39.05,
+       "avg": 38.7,
        "prev_close": 39.18,
        "day_high": 39.18,
        "day_low": 37.86,
-       "change_day_pct": -2.71,
+       "change_day_pct": -2.37,
        "change_week_pct": -5.57,
        "change_month_pct": -1.01,
        "change_year_pct": 28.25,
@@ -319,9 +319,9 @@
       },
       "GBP": {
        "name_ar": "الجنيه الإسترليني",
-       "buy": 183.78,
-       "sell": 186.68,
-       "avg": 185.23,
+       "buy": 184.61,
+       "sell": 187.52,
+       "avg": 186.06,
        "prev_close": null,
        "day_high": null,
        "day_low": null,
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-22T13:22:22+00:00"
+    "generated_at": "2026-12-22T14:23:43+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
     "date": "2026-12-22",
     "method": "جدول وزارة الأوقاف",
@@ -359,9 +359,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
-    "now": 11.0,
+    "now": 10.1,
     "days": [
      {
       "date": "2026-12-22",
@@ -383,15 +383,15 @@
    }
   },
   "pma": {
-   "at": "2026-12-22T16:22+03:00",
+   "at": "2026-12-22T17:23+03:00",
    "data": {
-    "at": "2026-12-22 07:23:51",
+    "at": "2026-12-22 14:23:27",
     "g24": {
      "syp": {
-      "buy": 17200.0,
-      "sell": 17500.0,
-      "buy_old": 17850.0,
-      "sell_old": 18150.0
+      "buy": 16800.0,
+      "sell": 17100.0,
+      "buy_old": 17200.0,
+      "sell_old": 17500.0
      },
      "usd": {
       "buy": 116.0,
@@ -402,10 +402,10 @@
     },
     "g21": {
      "syp": {
-      "buy": 14950.0,
-      "sell": 15250.0,
-      "buy_old": 15500.0,
-      "sell_old": 15800.0
+      "buy": 14550.0,
+      "sell": 14850.0,
+      "buy_old": 14950.0,
+      "sell_old": 15250.0
      },
      "usd": {
       "buy": 100.5,
@@ -416,10 +416,10 @@
     },
     "g18": {
      "syp": {
-      "buy": 12750.0,
-      "sell": 13050.0,
-      "buy_old": 13200.0,
-      "sell_old": 13500.0
+      "buy": 12400.0,
+      "sell": 12700.0,
+      "buy_old": 12750.0,
+      "sell_old": 13050.0
      },
      "usd": {
       "buy": 85.5,
@@ -430,10 +430,10 @@
     },
     "silver": {
      "syp": {
-      "buy": 205.0,
-      "sell": 215.0,
-      "buy_old": 220.0,
-      "sell_old": 230.0
+      "buy": 200.0,
+      "sell": 210.0,
+      "buy_old": 205.0,
+      "sell_old": 215.0
      },
      "usd": {
       "buy": 1.35,
@@ -456,7 +456,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3570.48999
+    "ounce": 3587.419922
    }
   }
  },
@@ -511,7 +511,7 @@
  },
  "ref": {
   "market_usd": 145.5,
-  "gold21": 15250.0
+  "gold21": 14850.0
  },
  "basket": {
   "stamp": "[2011-04-15T00:00:00 TO 2026-11-15T23:59:59]|2026-12-06T09:21:46.594282",
@@ -1314,10 +1314,10 @@
    "bread": 40.0
   },
   "2026-12-22": {
-   "usd_sell": 146.0,
+   "usd_sell": 146.5,
    "official_usd": 134.5,
-   "gold": 15250.0,
-   "silver": 215.0,
+   "gold": 14850.0,
+   "silver": 210.0,
    "gasoline_95": 195.0,
    "gasoline_90": 185.0,
    "diesel": 150.0,
@@ -1327,7 +1327,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-22T16:22:19+03:00",
+ "last_run": "2026-12-22T17:23:38+03:00",
  "news": {
   "tg": {
    "bunatmoad": 584,
@@ -1337,22 +1337,22 @@
    "hasakahmd": 17562,
    "raqqaagov1": 3881,
    "sweidagov1": 13248,
-   "quneitragov1": 6372,
+   "quneitragov1": 6373,
    "latakiagov1": 21367,
    "aleppogov1": 15638,
    "hamagov1": 25969,
    "homsgov1": 9150,
-   "daraagov1": 10995,
-   "damascusgov1": 17212,
+   "daraagov1": 10996,
+   "damascusgov1": 17213,
    "deirezzorgov1": 16293,
-   "rdamascusgov1": 19487,
+   "rdamascusgov1": 19497,
    "tartusgov1": 26761,
    "homsculture": 1007,
    "mhd_alskaf": 168,
    "moisyriaspox": 1131,
    "qtdmoisy": 1184,
    "dedmoisy": 936,
-   "symoiitacp": 981,
+   "symoiitacp": 983,
    "syrianairlinesgo": 528,
    "syhioc": 94,
    "syrgaca": 4500,
@@ -1363,46 +1363,46 @@
    "sycbos": 5815,
    "syrianlagov": 7042,
    "gsvsbshsn": 396,
-   "mopwah": 2247,
+   "mopwah": 2255,
    "symofe": 11771,
    "symolaae": 15919,
    "symoigov": 71206,
    "symoeai": 8691,
-   "syrmoegov": 2480,
+   "syrmoegov": 2485,
    "symoheasr": 14425,
    "symoad": 10135,
-   "syrsmoc": 5515,
+   "syrsmoc": 5516,
    "syrianmoi": 32118,
    "syrmofa": 6692,
    "sysmoft": 2070,
    "symosaal": 9397,
    "syrmofh": 17778,
-   "syrmofe": 13478,
+   "syrmofe": 13479,
    "symoeadm": 10163,
    "syrmofj": 4081,
    "syrmoff": 10450,
    "syrsmot": 12006,
-   "alekhbariahsy": 246868,
-   "sana_gov": 196530,
-   "alsouriyatv": 14506,
+   "alekhbariahsy": 246876,
+   "sana_gov": 196539,
+   "alsouriyatv": 14507,
    "sypresidency": 3012,
    "sy_defense": 2328,
    "z_hama_z": 4336,
-   "shouon2024": 2428,
+   "shouon2024": 2429,
    "HamaEmergency": 1236,
    "alriyada_hama": 215,
    "makhabiz_hama": 175,
    "HamaUniversity2014": 1461,
    "hamah_medical_association": 2245,
    "HamaChamberOfIndustry": 2172,
-   "jewelers2021": 1932,
+   "jewelers2021": 1933,
    "Syredcrescent": 10810,
    "damascus122021": 4630,
    "syriapam": 9765,
    "syrianGASP": 307,
    "SecSyria": 1188,
    "gdca_sy": 864,
-   "fedaa7": 102297,
+   "fedaa7": 102303,
    "mashf_alwatani_hama": 1935,
    "CivilAffairsSy": 606,
    "SyrianVirtualUniversity": 1286,
@@ -1420,7 +1420,7 @@
    "alsiyaha_hama": 756,
    "syrmoyas": 5225,
    "almawarid_almayiya_hama": 400,
-   "HaamaMD": 2695,
+   "HaamaMD": 2696,
    "dgam_sy": 802,
    "synafmp": 650,
    "agrighab": 1594,
@@ -1438,13 +1438,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2668609",
-    "https://sana.sy/?p=2668603",
-    "https://sana.sy/?p=2668606",
-    "https://sana.sy/?p=2668657",
-    "https://sana.sy/?p=2668650",
-    "https://sana.sy/?p=2668652",
-    "https://sana.sy/?p=2668615",
     "https://sana.sy/?p=2668674",
     "https://sana.sy/?p=2668678",
     "https://sana.sy/?p=2668660",
@@ -2037,7 +2030,14 @@
     "https://sana.sy/?p=2672172",
     "https://sana.sy/?p=2672170",
     "https://sana.sy/?p=2672162",
-    "https://sana.sy/?p=2672142"
+    "https://sana.sy/?p=2672142",
+    "https://sana.sy/?p=2672245",
+    "https://sana.sy/?p=2672247",
+    "https://sana.sy/?p=2672241",
+    "https://sana.sy/?p=2672237",
+    "https://sana.sy/?p=2672231",
+    "https://sana.sy/?p=2672228",
+    "https://sana.sy/?p=2672200"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2395,12 +2395,6 @@
     "https://fedaa.alwehda.gov.sy/?p=133610"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2492789",
-    "https://alwatan.sy/?p=2492785",
-    "https://alwatan.sy/?p=2492818",
-    "https://alwatan.sy/?p=2492814",
-    "https://alwatan.sy/?p=2492808",
-    "https://alwatan.sy/?p=2492805",
     "https://alwatan.sy/?p=2492803",
     "https://alwatan.sy/?p=2492800",
     "https://alwatan.sy/?p=2492797",
@@ -2994,12 +2988,15 @@
     "https://alwatan.sy/?p=2494989",
     "https://alwatan.sy/?p=2494986",
     "https://alwatan.sy/?p=2494984",
-    "https://alwatan.sy/?p=2494981"
+    "https://alwatan.sy/?p=2494981",
+    "https://alwatan.sy/?p=2495008",
+    "https://alwatan.sy/?p=2495005",
+    "https://alwatan.sy/?p=2495002",
+    "https://alwatan.sy/?p=2495000",
+    "https://alwatan.sy/?p=2494997",
+    "https://alwatan.sy/?p=2494994"
    ],
    "enab": [
-    "https://www.enabbaladi.net/?p=834634",
-    "https://www.enabbaladi.net/?p=834598",
-    "https://www.enabbaladi.net/?p=834591",
     "https://www.enabbaladi.net/?p=834556",
     "https://www.enabbaladi.net/?p=834393",
     "https://www.enabbaladi.net/?p=834334",
@@ -3596,7 +3593,10 @@
     "https://www.enabbaladi.net/?p=839496",
     "https://www.enabbaladi.net/?p=839479",
     "https://www.enabbaladi.net/?p=839513",
-    "https://www.enabbaladi.net/?p=839503"
+    "https://www.enabbaladi.net/?p=839503",
+    "https://www.enabbaladi.net/?p=839532",
+    "https://www.enabbaladi.net/?p=839478",
+    "https://www.enabbaladi.net/?p=839192"
    ],
    "alsouriya": [
     "https://alsouriya.tv/?p=19410",
@@ -3983,7 +3983,7 @@
    ]
   },
   "fail": {
-   "z_hama_z": 3
+   "z_hama_z": 4
   },
   "decrees": [
    "2026-200",
@@ -4014,7 +4014,7 @@
  },
  "gold": {
   "date": "2026-12-22",
-  "time": "07:23",
+  "time": "14:23",
   "src": "هيئة المعادن الثمينة",
   "url": "https://pma.gov.sy/prices",
   "issuer": true,
@@ -4050,17 +4050,17 @@
     "sell_old": 45.0
    }
   },
-  "g24_sell": 17500.0,
-  "g24_buy": 17200.0,
-  "g21_sell": 15250.0,
-  "g21_buy": 14950.0,
-  "g18_sell": 13050.0,
-  "g18_buy": 12750.0,
-  "silver_sell": 215.0,
-  "silver_buy": 205.0,
+  "g24_sell": 17100.0,
+  "g24_buy": 16800.0,
+  "g21_sell": 14850.0,
+  "g21_buy": 14550.0,
+  "g18_sell": 12700.0,
+  "g18_buy": 12400.0,
+  "silver_sell": 210.0,
+  "silver_buy": 200.0,
   "platinum_sell": 6500.0,
   "platinum_buy": 6000.0,
-  "ounce_usd": 3570.48999
+  "ounce_usd": 3587.419922
  },
  "extract": {
   "queue": [],
