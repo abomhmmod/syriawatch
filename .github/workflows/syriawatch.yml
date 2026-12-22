@@ -71,15 +71,6 @@ jobs:
         timeout-minutes: 12            # دون حدّ المهمّة (15): فالتشغيل البطيء يُعدّ فاشلًا ويُنبَّه عليه وتُحفظ الحالة، ولا يُلغى بصمت
         run: python3 syriawatch.py ${{ inputs.send_basket == true && '--basket-now' || '' }} ${{ inputs.send_bulletin == true && '--bulletin-now' || '' }}
 
-      - name: نبضة حياة
-        if: success() && steps.check.outputs.ready == 'true'
-        run: |
-          if [ -n "$HEALTHCHECK_URL" ]; then
-            curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL" && echo 'أُرسلت النبضة.' || echo 'لم تصل النبضة (لا يؤثّر في البوت).'
-          else
-            echo 'لا HEALTHCHECK_URL؛ لا نبضة.'
-          fi
-
       # إن فشل الفحص نُبّه تيليغرام مرّةً واحدة (العلامة run_failing في state.json تمنع التكرار)،
       # وأوّل تشغيلٍ ناجح بعدها يرسل «عاد مراقب سوريا يعمل» ويمحوها.
       - name: تنبيه عند فشل الفحص
@@ -120,6 +111,15 @@ jobs:
           git commit -q -m "state: $(date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
           exit 1
+
+      - name: نبضة حياة
+        if: success() && steps.check.outputs.ready == 'true'
+        run: |
+          if [ -n "$HEALTHCHECK_URL" ]; then
+            curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL" && echo 'أُرسلت النبضة.' || echo 'لم تصل النبضة (لا يؤثّر في البوت).'
+          else
+            echo 'لا HEALTHCHECK_URL؛ لا نبضة.'
+          fi
 
   wake:
     # الإيقاظ الذاتيّ: بعد انتهاء النبضة ينتظر GitHub مدّة مؤقّت البيئة wake-60 (60 دقيقة؛ تُضبط من
