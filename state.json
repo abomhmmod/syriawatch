@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-22T08:56+03:00",
+   "at": "2026-12-22T09:57+03:00",
    "data": {
     "market": {
      "AED": {
@@ -154,17 +154,17 @@
      "USD": 134.5
     },
     "gold_usd": {
-     "14K": 68.0,
+     "14K": 67.0,
      "18K": 89.0,
      "21K": 104.0,
      "22K": 106.0,
      "24K": 119.5
     },
-    "usdt_usd": 0.99892053
+    "usdt_usd": 0.99874011
    }
   },
   "sptoday": {
-   "at": "2026-12-22T08:56+03:00",
+   "at": "2026-12-22T09:57+03:00",
    "data": {
     "market": {
      "USD": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-22T08:56+03:00",
+   "at": "2026-12-22T09:59+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -258,7 +258,7 @@
      "source_name": "رصد جهات سورية",
      "attribution": "جهات سورية — jihat.org",
      "unit": "الليرة السورية الجديدة",
-     "updated_at": "2026-12-22T08:00:18+03:00",
+     "updated_at": "2026-12-22T08:59:26+03:00",
      "market_updated": "2026-12-22 00:11",
      "currencies": {
       "USD": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-22T05:55:37+00:00"
+    "generated_at": "2026-12-22T06:59:54+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-22T08:56+03:00",
+   "at": "2026-12-22T10:04+03:00",
    "data": {
     "date": "2026-12-22",
     "method": "جدول وزارة الأوقاف",
@@ -359,9 +359,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-22T08:56+03:00",
+   "at": "2026-12-22T10:02+03:00",
    "data": {
-    "now": 3.0,
+    "now": 3.4,
     "days": [
      {
       "date": "2026-12-22",
@@ -463,12 +463,12 @@
  "fail": {
   "lirascope": 0,
   "sptoday": 0,
-  "cbs": 0,
+  "cbs": 1,
   "sytra": 0,
   "weather": 0,
   "prayer": 0,
   "wfp": 0,
-  "pma": 0
+  "pma": 1
  },
  "adopted": {
   "gasoline_95": {
@@ -1327,10 +1327,10 @@
   }
  },
  "started": true,
- "last_run": "2026-12-22T08:56:21+03:00",
+ "last_run": "2026-12-22T09:57:18+03:00",
  "news": {
   "tg": {
-   "bunatmoad": 581,
+   "bunatmoad": 582,
    "hamaendowments": 2351,
    "syrararmy": 734,
    "idlibgov1": 34765,
@@ -1343,9 +1343,9 @@
    "hamagov1": 25962,
    "homsgov1": 9146,
    "daraagov1": 10988,
-   "damascusgov1": 17204,
+   "damascusgov1": 17205,
    "deirezzorgov1": 16268,
-   "rdamascusgov1": 19468,
+   "rdamascusgov1": 19474,
    "tartusgov1": 26759,
    "homsculture": 1006,
    "mhd_alskaf": 168,
@@ -1361,7 +1361,7 @@
    "ecleansy": 10061,
    "hamahelth": 8217,
    "sycbos": 5814,
-   "syrianlagov": 7036,
+   "syrianlagov": 7041,
    "gsvsbshsn": 396,
    "mopwah": 2247,
    "symofe": 11771,
@@ -1379,12 +1379,12 @@
    "syrmofh": 17778,
    "syrmofe": 13478,
    "symoeadm": 10163,
-   "syrmofj": 4072,
+   "syrmofj": 4075,
    "syrmoff": 10446,
    "syrsmot": 12006,
-   "alekhbariahsy": 246800,
-   "sana_gov": 196485,
-   "alsouriyatv": 14485,
+   "alekhbariahsy": 246819,
+   "sana_gov": 196487,
+   "alsouriyatv": 14487,
    "sypresidency": 3012,
    "sy_defense": 2328,
    "z_hama_z": 4336,
@@ -1400,9 +1400,9 @@
    "damascus122021": 4627,
    "syriapam": 9764,
    "syrianGASP": 307,
-   "SecSyria": 1178,
+   "SecSyria": 1182,
    "gdca_sy": 863,
-   "fedaa7": 102259,
+   "fedaa7": 102266,
    "mashf_alwatani_hama": 1931,
    "CivilAffairsSy": 605,
    "SyrianVirtualUniversity": 1286,
@@ -1421,7 +1421,7 @@
    "syrmoyas": 5225,
    "almawarid_almayiya_hama": 400,
    "HaamaMD": 2693,
-   "dgam_sy": 801,
+   "dgam_sy": 802,
    "synafmp": 650,
    "agrighab": 1594,
    "hamachamber": 1773,
@@ -1438,8 +1438,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2668390",
-    "https://sana.sy/?p=2668395",
     "https://sana.sy/?p=2668380",
     "https://sana.sy/?p=2668387",
     "https://sana.sy/?p=2668379",
@@ -2037,7 +2035,9 @@
     "https://sana.sy/?p=2671865",
     "https://sana.sy/?p=2671882",
     "https://sana.sy/?p=2671877",
-    "https://sana.sy/?p=2671886"
+    "https://sana.sy/?p=2671886",
+    "https://sana.sy/?p=2671895",
+    "https://sana.sy/?p=2671900"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
