@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:29+03:00",
    "data": {
     "market": {
      "AED": {
@@ -154,17 +154,17 @@
      "USD": 134.5
     },
     "gold_usd": {
-     "14K": 68.0,
+     "14K": 69.0,
      "18K": 88.0,
      "21K": 103.0,
      "22K": 108.0,
      "24K": 118.5
     },
-    "usdt_usd": 0.9988267
+    "usdt_usd": 0.99891307
    }
   },
   "sptoday": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:29+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:30+03:00",
    "data": {
     "date": "2026-12-23",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:30+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -258,7 +258,7 @@
      "source_name": "رصد جهات سورية",
      "attribution": "جهات سورية — jihat.org",
      "unit": "الليرة السورية الجديدة",
-     "updated_at": "2026-12-24T08:00:12+03:00",
+     "updated_at": "2026-12-24T08:59:48+03:00",
      "market_updated": "2026-12-24 00:11",
      "currencies": {
       "USD": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-24T05:28:40+00:00"
+    "generated_at": "2026-12-24T06:30:00+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:30+03:00",
    "data": {
     "date": "2026-12-24",
     "method": "جدول وزارة الأوقاف",
@@ -359,13 +359,13 @@
    }
   },
   "weather": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:30+03:00",
    "data": {
-    "now": 2.8,
+    "now": 4.8,
     "days": [
      {
       "date": "2026-12-24",
-      "max": 14.9,
+      "max": 15.1,
       "min": 2.7,
       "rain": 0.0,
       "prob": 0,
@@ -373,8 +373,8 @@
      },
      {
       "date": "2026-12-25",
-      "max": 15.0,
-      "min": 5.3,
+      "max": 14.9,
+      "min": 5.7,
       "rain": 0.0,
       "prob": 0,
       "code": 3
@@ -383,7 +383,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-24T08:28+03:00",
+   "at": "2026-12-24T09:30+03:00",
    "data": {
     "at": "2026-12-23 07:41:05",
     "g24": {
@@ -456,7 +456,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3645.419922
+    "ounce": 3650.350098
    }
   }
  },
@@ -1351,7 +1351,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-24T08:28:35+03:00",
+ "last_run": "2026-12-24T09:29:57+03:00",
  "news": {
   "tg": {
    "bunatmoad": 586,
@@ -1367,7 +1367,7 @@
    "hamagov1": 26010,
    "homsgov1": 9179,
    "daraagov1": 11004,
-   "damascusgov1": 17244,
+   "damascusgov1": 17252,
    "deirezzorgov1": 16331,
    "rdamascusgov1": 19523,
    "tartusgov1": 26802,
@@ -1406,8 +1406,8 @@
    "syrmofj": 4090,
    "syrmoff": 10460,
    "syrsmot": 12027,
-   "alekhbariahsy": 247091,
-   "sana_gov": 196690,
+   "alekhbariahsy": 247092,
+   "sana_gov": 196691,
    "alsouriyatv": 14582,
    "sypresidency": 3018,
    "sy_defense": 2331,
@@ -1426,7 +1426,7 @@
    "syrianGASP": 308,
    "SecSyria": 1202,
    "gdca_sy": 865,
-   "fedaa7": 102440,
+   "fedaa7": 102442,
    "mashf_alwatani_hama": 1949,
    "CivilAffairsSy": 606,
    "SyrianVirtualUniversity": 1286,
@@ -1462,9 +1462,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2670400",
-    "https://sana.sy/?p=2670387",
-    "https://sana.sy/?p=2670382",
     "https://sana.sy/?p=2670379",
     "https://sana.sy/?p=2670375",
     "https://sana.sy/?p=2670100",
@@ -2061,7 +2058,10 @@
     "https://sana.sy/?p=2673791",
     "https://sana.sy/?p=2673788",
     "https://sana.sy/?p=2673797",
-    "https://sana.sy/?p=2673794"
+    "https://sana.sy/?p=2673794",
+    "https://sana.sy/?p=2673802",
+    "https://sana.sy/?p=2673803",
+    "https://sana.sy/?p=2673800"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -4063,7 +4063,7 @@
    ]
   },
   "fail": {
-   "z_hama_z": 45
+   "z_hama_z": 46
   },
   "decrees": [
    "2026-200",
@@ -4140,7 +4140,7 @@
   "silver_buy": 200.0,
   "platinum_sell": 6250.0,
   "platinum_buy": 5750.0,
-  "ounce_usd": 3645.419922
+  "ounce_usd": 3650.350098
  },
  "extract": {
   "queue": [],
