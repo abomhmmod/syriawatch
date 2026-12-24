@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
     "market": {
      "AED": {
@@ -156,15 +156,15 @@
     "gold_usd": {
      "14K": 68.0,
      "18K": 89.5,
-     "21K": 104.5,
+     "21K": 104.0,
      "22K": 107.0,
-     "24K": 120.0
+     "24K": 119.5
     },
-    "usdt_usd": 0.99895304
+    "usdt_usd": 0.99897318
    }
   },
   "sptoday": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
     "date": "2026-12-23",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -258,7 +258,7 @@
      "source_name": "رصد جهات سورية",
      "attribution": "جهات سورية — jihat.org",
      "unit": "الليرة السورية الجديدة",
-     "updated_at": "2026-12-24T15:59:19+03:00",
+     "updated_at": "2026-12-24T16:59:01+03:00",
      "market_updated": "2026-12-24 10:44",
      "currencies": {
       "USD": {
@@ -277,9 +277,9 @@
       },
       "EUR": {
        "name_ar": "اليورو",
-       "buy": 153.29,
-       "sell": 155.97,
-       "avg": 154.63,
+       "buy": 153.34,
+       "sell": 156.01,
+       "avg": 154.67,
        "prev_close": 155.5,
        "day_high": 155.5,
        "day_low": 154.4,
@@ -319,9 +319,9 @@
       },
       "GBP": {
        "name_ar": "الجنيه الإسترليني",
-       "buy": 181.12,
-       "sell": 183.97,
-       "avg": 182.54,
+       "buy": 181.26,
+       "sell": 184.12,
+       "avg": 182.69,
        "prev_close": null,
        "day_high": null,
        "day_low": null,
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-24T13:48:56+00:00"
+    "generated_at": "2026-12-24T14:50:19+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-24T16:49+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
     "date": "2026-12-24",
     "method": "جدول وزارة الأوقاف",
@@ -359,9 +359,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
-    "now": 13.5,
+    "now": 12.1,
     "days": [
      {
       "date": "2026-12-24",
@@ -383,49 +383,49 @@
    }
   },
   "pma": {
-   "at": "2026-12-24T16:48+03:00",
+   "at": "2026-12-24T17:50+03:00",
    "data": {
-    "at": "2026-12-24 07:50:25",
+    "at": "2026-12-24 14:48:50",
     "g24": {
      "syp": {
-      "buy": 16900.0,
-      "sell": 17200.0,
-      "buy_old": 16550.0,
-      "sell_old": 16850.0
+      "buy": 16800.0,
+      "sell": 17100.0,
+      "buy_old": 16900.0,
+      "sell_old": 17200.0
      },
      "usd": {
-      "buy": 118.0,
-      "sell": 120.0,
-      "buy_old": 116.5,
-      "sell_old": 118.5
+      "buy": 117.5,
+      "sell": 119.5,
+      "buy_old": 118.0,
+      "sell_old": 120.0
      }
     },
     "g21": {
      "syp": {
-      "buy": 14700.0,
-      "sell": 15000.0,
-      "buy_old": 14350.0,
-      "sell_old": 14650.0
+      "buy": 14600.0,
+      "sell": 14900.0,
+      "buy_old": 14700.0,
+      "sell_old": 15000.0
      },
      "usd": {
-      "buy": 102.5,
-      "sell": 104.5,
-      "buy_old": 101.0,
-      "sell_old": 103.0
+      "buy": 102.0,
+      "sell": 104.0,
+      "buy_old": 102.5,
+      "sell_old": 104.5
      }
     },
     "g18": {
      "syp": {
-      "buy": 12550.0,
-      "sell": 12850.0,
-      "buy_old": 12300.0,
-      "sell_old": 12500.0
+      "buy": 12400.0,
+      "sell": 12700.0,
+      "buy_old": 12550.0,
+      "sell_old": 12850.0
      },
      "usd": {
-      "buy": 87.5,
-      "sell": 89.5,
-      "buy_old": 86.0,
-      "sell_old": 88.0
+      "buy": 87.0,
+      "sell": 89.0,
+      "buy_old": 87.5,
+      "sell_old": 89.5
      }
     },
     "silver": {
@@ -456,7 +456,7 @@
       "sell_old": 44.0
      }
     },
-    "ounce": 3643.659912
+    "ounce": 3632.639893
    }
   }
  },
@@ -1340,7 +1340,7 @@
   "2026-12-24": {
    "usd_sell": 144.0,
    "official_usd": 134.5,
-   "gold": 15000.0,
+   "gold": 14900.0,
    "silver": 215.0,
    "gasoline_95": 195.0,
    "gasoline_90": 185.0,
@@ -1351,13 +1351,13 @@
   }
  },
  "started": true,
- "last_run": "2026-12-24T16:48:52+03:00",
+ "last_run": "2026-12-24T17:50:14+03:00",
  "news": {
   "tg": {
    "bunatmoad": 590,
    "hamaendowments": 2383,
    "syrararmy": 744,
-   "idlibgov1": 34819,
+   "idlibgov1": 34825,
    "hasakahmd": 17606,
    "raqqaagov1": 3896,
    "sweidagov1": 13291,
@@ -1370,7 +1370,7 @@
    "damascusgov1": 17267,
    "deirezzorgov1": 16343,
    "rdamascusgov1": 19532,
-   "tartusgov1": 26807,
+   "tartusgov1": 26808,
    "homsculture": 1008,
    "mhd_alskaf": 169,
    "moisyriaspox": 1131,
@@ -1393,11 +1393,11 @@
    "symoigov": 71213,
    "symoeai": 8714,
    "syrmoegov": 2505,
-   "symoheasr": 14452,
+   "symoheasr": 14453,
    "symoad": 10150,
    "syrsmoc": 5520,
    "syrianmoi": 32118,
-   "syrmofa": 6729,
+   "syrmofa": 6734,
    "sysmoft": 2073,
    "symosaal": 9398,
    "syrmofh": 17823,
@@ -1406,9 +1406,9 @@
    "syrmofj": 4092,
    "syrmoff": 10460,
    "syrsmot": 12027,
-   "alekhbariahsy": 247136,
-   "sana_gov": 196742,
-   "alsouriyatv": 14617,
+   "alekhbariahsy": 247149,
+   "sana_gov": 196747,
+   "alsouriyatv": 14620,
    "sypresidency": 3018,
    "sy_defense": 2331,
    "z_hama_z": 4336,
@@ -1419,14 +1419,14 @@
    "HamaUniversity2014": 1510,
    "hamah_medical_association": 2246,
    "HamaChamberOfIndustry": 2174,
-   "jewelers2021": 1936,
+   "jewelers2021": 1937,
    "Syredcrescent": 10819,
    "damascus122021": 4640,
    "syriapam": 9785,
-   "syrianGASP": 308,
+   "syrianGASP": 309,
    "SecSyria": 1203,
    "gdca_sy": 875,
-   "fedaa7": 102474,
+   "fedaa7": 102480,
    "mashf_alwatani_hama": 1949,
    "CivilAffairsSy": 606,
    "SyrianVirtualUniversity": 1287,
@@ -1462,13 +1462,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2670683",
-    "https://sana.sy/?p=2670676",
-    "https://sana.sy/?p=2670675",
-    "https://sana.sy/?p=2670723",
-    "https://sana.sy/?p=2670747",
-    "https://sana.sy/?p=2670729",
-    "https://sana.sy/?p=2670770",
     "https://sana.sy/?p=2670765",
     "https://sana.sy/?p=2670768",
     "https://sana.sy/?p=2670784",
@@ -2061,7 +2054,14 @@
     "https://sana.sy/?p=2674119",
     "https://sana.sy/?p=2674114",
     "https://sana.sy/?p=2674104",
-    "https://sana.sy/?p=2673992"
+    "https://sana.sy/?p=2673992",
+    "https://sana.sy/?p=2674212",
+    "https://sana.sy/?p=2674201",
+    "https://sana.sy/?p=2674189",
+    "https://sana.sy/?p=2674195",
+    "https://sana.sy/?p=2674179",
+    "https://sana.sy/?p=2674166",
+    "https://sana.sy/?p=2674171"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -2441,13 +2441,10 @@
     "https://fedaa.alwehda.gov.sy/?p=133688",
     "https://fedaa.alwehda.gov.sy/?p=133695",
     "https://fedaa.alwehda.gov.sy/?p=133703",
-    "https://fedaa.alwehda.gov.sy/?p=133700"
+    "https://fedaa.alwehda.gov.sy/?p=133700",
+    "https://fedaa.alwehda.gov.sy/?p=133731"
    ],
    "alwatan": [
-    "https://alwatan.sy/?p=2493101",
-    "https://alwatan.sy/?p=2493097",
-    "https://alwatan.sy/?p=2493095",
-    "https://alwatan.sy/?p=2493092",
     "https://alwatan.sy/?p=2493089",
     "https://alwatan.sy/?p=2493117",
     "https://alwatan.sy/?p=2493108",
@@ -3043,7 +3040,11 @@
     "https://alwatan.sy/?p=2495280",
     "https://alwatan.sy/?p=2495301",
     "https://alwatan.sy/?p=2495298",
-    "https://alwatan.sy/?p=2495296"
+    "https://alwatan.sy/?p=2495296",
+    "https://alwatan.sy/?p=2495313",
+    "https://alwatan.sy/?p=2495309",
+    "https://alwatan.sy/?p=2495305",
+    "https://alwatan.sy/?p=2495303"
    ],
    "enab": [
     "https://www.enabbaladi.net/?p=834804",
@@ -4074,11 +4075,13 @@
     "https://alsouriya.tv/?p=21296",
     "https://alsouriya.tv/?p=21298",
     "https://alsouriya.tv/?p=21326",
-    "https://alsouriya.tv/?p=21322"
+    "https://alsouriya.tv/?p=21322",
+    "https://alsouriya.tv/?p=21334",
+    "https://alsouriya.tv/?p=21331"
    ]
   },
   "fail": {
-   "z_hama_z": 54
+   "z_hama_z": 55
   },
   "decrees": [
    "2026-200",
@@ -4110,28 +4113,28 @@
  },
  "gold": {
   "date": "2026-12-24",
-  "time": "07:50",
+  "time": "14:48",
   "src": "هيئة المعادن الثمينة",
   "url": "https://pma.gov.sy/prices",
   "issuer": true,
   "usd": {
    "g24": {
-    "buy": 118.0,
-    "sell": 120.0,
-    "buy_old": 116.5,
-    "sell_old": 118.5
+    "buy": 117.5,
+    "sell": 119.5,
+    "buy_old": 118.0,
+    "sell_old": 120.0
    },
    "g21": {
-    "buy": 102.5,
-    "sell": 104.5,
-    "buy_old": 101.0,
-    "sell_old": 103.0
+    "buy": 102.0,
+    "sell": 104.0,
+    "buy_old": 102.5,
+    "sell_old": 104.5
    },
    "g18": {
-    "buy": 87.5,
-    "sell": 89.5,
-    "buy_old": 86.0,
-    "sell_old": 88.0
+    "buy": 87.0,
+    "sell": 89.0,
+    "buy_old": 87.5,
+    "sell_old": 89.5
    },
    "silver": {
     "buy": 1.4,
@@ -4146,17 +4149,17 @@
     "sell_old": 44.0
    }
   },
-  "g24_sell": 17200.0,
-  "g24_buy": 16900.0,
-  "g21_sell": 15000.0,
-  "g21_buy": 14700.0,
-  "g18_sell": 12850.0,
-  "g18_buy": 12550.0,
+  "g24_sell": 17100.0,
+  "g24_buy": 16800.0,
+  "g21_sell": 14900.0,
+  "g21_buy": 14600.0,
+  "g18_sell": 12700.0,
+  "g18_buy": 12400.0,
   "silver_sell": 215.0,
   "silver_buy": 205.0,
   "platinum_sell": 6700.0,
   "platinum_buy": 6200.0,
-  "ounce_usd": 3643.659912
+  "ounce_usd": 3632.639893
  },
  "extract": {
   "queue": [],
