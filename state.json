@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "market": {
      "AED": {
@@ -157,14 +157,14 @@
      "14K": 68.0,
      "18K": 88.0,
      "21K": 103.0,
-     "22K": 106.0,
+     "22K": 107.0,
      "24K": 118.5
     },
-    "usdt_usd": 0.998883
+    "usdt_usd": 0.998773
    }
   },
   "sptoday": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "date": "2026-12-23",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-24T01:22:23+00:00"
+    "generated_at": "2026-12-24T02:23:35+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "date": "2026-12-24",
     "method": "جدول وزارة الأوقاف",
@@ -359,9 +359,9 @@
    }
   },
   "weather": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
-    "now": 2.9,
+    "now": 2.8,
     "days": [
      {
       "date": "2026-12-24",
@@ -383,7 +383,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-24T04:22+03:00",
+   "at": "2026-12-24T05:23+03:00",
    "data": {
     "at": "2026-12-23 07:41:05",
     "g24": {
@@ -456,7 +456,7 @@
       "sell_old": 45.0
      }
     },
-    "ounce": 3613.080078
+    "ounce": 3624.139893
    }
   }
  },
@@ -1351,7 +1351,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-24T04:22:19+03:00",
+ "last_run": "2026-12-24T05:23:29+03:00",
  "news": {
   "tg": {
    "bunatmoad": 586,
@@ -3041,14 +3041,6 @@
     "https://alwatan.sy/?p=2495240"
    ],
    "enab": [
-    "https://www.enabbaladi.net/?p=834670",
-    "https://www.enabbaladi.net/?p=834713",
-    "https://www.enabbaladi.net/?p=834698",
-    "https://www.enabbaladi.net/?p=834694",
-    "https://www.enabbaladi.net/?p=834669",
-    "https://www.enabbaladi.net/?p=834685",
-    "https://www.enabbaladi.net/?p=834674",
-    "https://www.enabbaladi.net/?p=834658",
     "https://www.enabbaladi.net/?p=834782",
     "https://www.enabbaladi.net/?p=834789",
     "https://www.enabbaladi.net/?p=834855",
@@ -3640,7 +3632,15 @@
     "https://www.enabbaladi.net/?p=839700",
     "https://www.enabbaladi.net/?p=839680",
     "https://www.enabbaladi.net/?p=839654",
-    "https://www.enabbaladi.net/?p=839706"
+    "https://www.enabbaladi.net/?p=839706",
+    "https://www.enabbaladi.net/?p=839802",
+    "https://www.enabbaladi.net/?p=839803",
+    "https://www.enabbaladi.net/?p=839807",
+    "https://www.enabbaladi.net/?p=839770",
+    "https://www.enabbaladi.net/?p=839744",
+    "https://www.enabbaladi.net/?p=839723",
+    "https://www.enabbaladi.net/?p=839717",
+    "https://www.enabbaladi.net/?p=839720"
    ],
    "alsouriya": [
     "https://alsouriya.tv/?p=19410",
@@ -4063,7 +4063,7 @@
    ]
   },
   "fail": {
-   "z_hama_z": 41
+   "z_hama_z": 42
   },
   "decrees": [
    "2026-200",
@@ -4140,7 +4140,7 @@
   "silver_buy": 200.0,
   "platinum_sell": 6250.0,
   "platinum_buy": 5750.0,
-  "ounce_usd": 3613.080078
+  "ounce_usd": 3624.139893
  },
  "extract": {
   "queue": [],
