@@ -7,7 +7,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools' / 'discovery')]
-import build_hay, hay_week, tg_discover, vault_import
+import build_hay, hay_week, push_private, tg_discover, vault_import
 
 fails = []
 
@@ -125,6 +125,45 @@ with tempfile.TemporaryDirectory() as tmpdir:
     finally:
         asyncio.sleep = real_sleep
     check('telegram search: a short wait repeats the same query; an error is not a search', asked == ['أ', 'ب', 'ب', 'ج'] and done == 2 and len(found) == 2, (asked, done))
+
+# ---------- رفع القسم الخاصّ: ملفًّا ملفًّا، وما وصل لا يُعاد، وخبرُ التوقّف مرّة
+with tempfile.TemporaryDirectory() as tmpdir:
+    pp = push_private
+    pp.LOCAL = Path(tmpdir)
+    got, down = [], set()
+
+    def fake_post(url, body, timeout=0):
+        name = body['files'][0]['name']
+        got.append(name)
+        if name in down:
+            raise TimeoutError('slow')
+        return {'ok': True, 'saved': [name]}
+    real_post, real_tell, pp.post = pp.post, pp.tell, fake_post
+    names = ['hay.jsonl', 'social-2026-12-24.jsonl', 'social-2026-12-25.jsonl', 'social-2026-12-26.jsonl']
+    files, sums = {n: 'x' for n in names}, {n: 's' for n in names}
+    st, cfg = {}, {'url': 'u', 'key': 'k'}
+    down.add('social-2026-12-24.jsonl')
+    n, err = pp.send(cfg, st, files, sums, names)
+    saved = json.loads((pp.LOCAL / 'push_state.json').read_text(encoding='utf-8'))['sums']
+    check('push: newest day first, one file per request, a failed one tried twice; what arrived is kept',
+          got == names[:0:-1] + ['social-2026-12-24.jsonl'] and n == 2 and 'TimeoutError' in err and set(saved) == set(names[2:]), (got, n, err, saved))
+    down.clear(); got.clear()
+    n, err = pp.send(cfg, st, files, sums, [x for x in names if st['sums'].get(x) != 's'])
+    check('push: the next hour sends only what is left', (n, err) == (2, '') and got == ['social-2026-12-24.jsonl', 'hay.jsonl'], (n, err, got))
+    ticks = iter([0, 9999, 9999])
+    n, err = pp.send(cfg, {}, files, sums, names, began=0.0001, clock=lambda: next(ticks))
+    check('push: no new file is started after the time limit', n == 1 and 'وقت' in err, (n, err))
+    told = []
+    pp.tell = lambda t: (told.append(t), True)[1]
+    st = {'ok_at': ts('2026-12-22', '20:23')}
+    for _ in range(9):
+        pp.judge(st, False)
+    check('push: six failed hours tell once, with the last good time', len(told) == 1 and '22/12 20:23' in told[0], told)
+    pp.judge(st, True); pp.judge(st, True)
+    check('push: and once when it is back', len(told) == 2 and 'عاد' in told[1] and st['fails'] == 0, told)
+    pp.post, pp.tell = real_post, real_tell
+    a, b = pp.day_before(ts('2026-12-26', '00:10'), 9), pp.day_before(ts('2026-12-26', '23:50'), 9)
+    check('push: the limits move by the day, not by the hour', a == b == '2026-12-17', (a, b))
 
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

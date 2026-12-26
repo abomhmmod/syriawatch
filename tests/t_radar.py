@@ -58,7 +58,7 @@ SITES = {'stats.gov.sy': {'title': 'الهيئة العامة للإحصاء', '
          'new-platform.sy': {'title': 'منصّة الخدمات الحكوميّة', 'rss': None, 'tg': [], 'data': False, 'url': 'https://new-platform.sy/', 'board': False}}
 CHANS = {'statsy': {'title': 'الهيئة العامة للإحصاء', 'desc': 'القناة الرسمية', 'last': T0.timestamp() - 86400},
          'officialnew': {'title': 'مديرية الطاقة في حماة', 'desc': 'القناة الرسمية لمديرية الطاقة في حماة', 'last': T0.timestamp() - 3600},
-         'maybechan': {'title': 'أخبار الخدمات', 'desc': 'متابعة يومية', 'last': T0.timestamp() - 3600},
+         'maybechan': {'title': 'مديرية الخدمات', 'desc': 'متابعة يومية', 'last': T0.timestamp() - 3600},
          'deadchan': {'title': 'مديرية قديمة', 'desc': 'القناة الرسمية', 'last': T0.timestamp() - 90 * 86400}}
 calls = []
 
@@ -113,6 +113,14 @@ check('day 2: weak ones numbered for approval (channel without «official», non
 check('day 2: decree creating a body is noted', any('الهيئة العامة للمواصفات والمقاييس' in b['name'] for b in R['bodies']), R['bodies'])
 res = radar.daily(tmp, state, srcs, T1 + timedelta(hours=1), crt=crt, tg_lookup=tg_lookup, site_lookup=site_lookup)
 check('same posts again: nothing proposed twice', len(R['pending']) == 2)
+
+# ---------- ما لا يستحقّ أن يُسأل عنه
+for kind, value, name, desc, want in [
+        ('site', 'pdftolink.com', 'PDF to Link', '', False), ('site', 'rawdaeye.com', 'مشفى الروضة للعيون', '', False),
+        ('site', 'nationalday.sy', 'لوحة التحكم', '', False), ('tg', 'almftshea', 'المفتشية في الحشد الشعبي', '', False),
+        ('tg', 'jalad', 'جلاد المفسدين', '', False), ('site', 'new-platform.sy', 'منصّة الخدمات', '', True),
+        ('tg', 'quality', 'الهيئة الوطنية للجودة', '', True), ('tg', 'chan', 'أخبار', 'القناة الرسمية', True)]:
+    check(f'worth asking: {value} → {want}', radar.worth_asking(kind, value, name, desc) == want)
 
 # ---------- الموافقة
 n_ch, n_site = pend['maybechan'], pend['new-platform.sy']
@@ -181,10 +189,10 @@ check('certificate log that hangs: 150 seconds at most, both domains tried', clo
 cfg = {'bulletin_hour': 7}
 FRI = datetime(2026, 12, 4, 9, 0, tzinfo=TZ)
 check('weekly: not on another day', radar.weekly(copy.deepcopy(state), srcs, tmp, cfg, T1) is None)
-radar.propose(R, {'key': 'tg:later1', 'kind': 'tg', 'value': 'later1', 'url': '', 'via': 'ذكرته جهة'}, 'قناة تنتظر', 'نقل', 'https://t.me/later1')
+radar.propose(R, {'key': 'tg:later1', 'kind': 'tg', 'value': 'later1', 'url': '', 'via': 'ذكرته جهة'}, 'مديرية تنتظر', 'نقل', 'https://t.me/later1')
 w = radar.weekly(state, srcs, tmp, cfg, FRI)
 check('weekly: folded sections, numbered approvals with the reply to send, data sites, decrees',
-      all(x in w for x in ('رادار المصادر', 'أُضيف تلقائيًّا', 'يحتاج موافقتك (1)', '«أضف 3» أو «تجاهل 3»', 'قناة تنتظر', 'تحتاج قارئ', 'للمواصفات والمقاييس'))
+      all(x in w for x in ('رادار المصادر', 'أُضيف تلقائيًّا', 'يحتاج موافقتك (1)', '«أضف 3» أو «تجاهل 3»', 'مديرية تنتظر', 'تحتاج قارئ', 'للمواصفات والمقاييس'))
       and w.count('<blockquote expandable>') == w.count('</blockquote>') >= 4, w)
 check('weekly: lists emptied after it, pending kept', R['added'] == [] and R['needs_reader'] == [] and R['bodies'] == [] and len(R['pending']) == 1)
 check('weekly: once a week', radar.weekly(state, srcs, tmp, cfg, FRI + timedelta(hours=1)) is None)

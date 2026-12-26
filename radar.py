@@ -37,7 +37,7 @@ SOCIAL = re.compile(r'(^|\.)(facebook|fb|instagram|twitter|x|youtube|youtu|tikto
 LAUNCH = re.compile(r'أطلق|إطلاق|اطلاق|منصّ?ة|تطبيق|الموقع الرسمي|الموقع الإلكتروني|موقعها الإلكتروني|القناة الرسمية|قناتها|رابط')
 RASMI = re.compile(r'رسمي|الرسمية|الرسميّة|official', re.I)
 SYRIA = re.compile(r'سوري|سورية|سوريا|السوري|الجمهورية العربية|حماة|حماه|دمشق|Syria|Hama', re.I)
-FOREIGN = re.compile(r'العراق|عراقي|اليمن|يمني|ليبيا|الليبي|الأردن|الأردني|لبنان|اللبناني|مصر\b|المصري|السعودي|فلسطين|تونس|الجزائر|'
+FOREIGN = re.compile(r'العراق|عراقي|الحشد الشعبي|اليمن|يمني|ليبيا|الليبي|الأردن|الأردني|لبنان|اللبناني|مصر\b|المصري|السعودي|فلسطين|تونس|الجزائر|'
                      r'المغرب|السودان|الكويت|قطر\b|الإمارات|Iraq|Yemen|Libya|Jordan|Leban|Egypt|Saudi', re.I)
 HAMA = re.compile(r'حماة|حماه|hama', re.I)
 # قراره (2026-11-23): صفحات نواحي حماة وحدها لا تُتابع، تكفي أخبارها من الصفحات العامّة
@@ -276,6 +276,9 @@ def daily(base, state, srcs, t=None, crt=crt_hosts, tg_lookup=tg_info, site_look
     seen_h |= hosts
     seen_t |= tgs
     pending = R.setdefault('pending', {})
+    for num, c in list(pending.items()):           # ما عُرض قبل أن تضيق القاعدة
+        if not worth_asking(c['kind'], c['value'], c['name'], c.get('desc', ''), c.get('link', '')):
+            del pending[num]
     in_pending = {c['key'] for c in pending.values()}
     later = R.setdefault('later', {})                  # مواقع ردّت بصفحةٍ افتراضيّة أو «قريبًا»: تُعاد بعد أسبوعين
     wait_until = f'{t - timedelta(days=14):%Y-%m-%d}'
@@ -439,7 +442,7 @@ def inbox_runs(base, R):
 
 
 JUNK = re.compile(r'default|index of|it works|welcome to nginx|apache|iis windows|coming soon|under construction|قريبا|قريبًا|قيد الإنشاء|'
-                  r'تحت الإنشاء|login|log in|sign in|تسجيل الدخول|webutil|frmservlet|\berp\b|xmpp|^home$|^test|^الرئيسية$', re.I)
+                  r'تحت الإنشاء|لوحة التحكم|لوحة تحكم|/admin\b|wp-admin|login|log in|sign in|تسجيل الدخول|webutil|frmservlet|\berp\b|xmpp|^home$|^test|^الرئيسية$', re.I)
 
 
 def junk(title, host, url=''):
@@ -457,7 +460,20 @@ def safe(fn, *a):
         return None
 
 
+def worth_asking(kind, value, name, desc='', link=''):
+    """أيُعرض على صاحب البوت؟ أن تذكره جهةٌ رسميّة لا يكفي (12-19: «جلاد المفسدين»، محوّل PDF، مشفى عيون): الموقع سوريٌّ بنطاقه
+    أو باسمه، والقناة تصف نفسها بجهةٍ أو بالرسميّة. ولا يُعرض غير السوريّ ولا صفحة دخولٍ إداريّة."""
+    text = f'{name} {desc}'
+    if scope(name, desc, host=value if kind == 'site' else '') or (kind == 'site' and junk(name, value, link)):
+        return False
+    if kind == 'site':
+        return value.endswith('.sy') or bool(SYRIA.search(text) or PUBLIC.search(name))
+    return bool(TIER1.search(text) or RASMI.search(text))
+
+
 def propose(R, c, name, fld, link, desc=''):
+    if not worth_asking(c['kind'], c['value'], name, desc, link):
+        return
     n = R.get('next_num', 1)
     R['next_num'] = n + 1
     R['pending'][str(n)] = {'key': c['key'], 'kind': c['kind'], 'value': c['value'], 'name': name[:120], 'field': fld, 'link': link,
@@ -634,10 +650,13 @@ def weekly(state, srcs, base, cfg, t=None):
     crt_late = (t.date() - datetime.strptime(crt_day, '%Y-%m-%d').date()).days > 7
     fails = ((state.get('news') or {}).get('fail') or {})
     dead = [s['name'] for s in srcs.get('telegram', []) + srcs.get('rss', []) if fails.get(s['id'], 0) >= FAILS_SHOWN]
+    import directory
+    stuck = [f'{directory.NAMES.get(k, k)} (منذ {d[8:10]}/{d[5:7]})' for k, d in (state.get('dir_fail') or {}).items()
+             if (t.date() - datetime.strptime(d, '%Y-%m-%d').date()).days >= 3]
     late = (t.date() - datetime.strptime(last, '%Y-%m-%d').date()).days >= MONTHLY_LATE
     a = lambda x: f'<a href="{H.escape(x["link"])}">{H.escape(x["name"])}</a>'
     L = [f'🛰 <b>رادار المصادر · أسبوع {t:%d-%m}</b>']
-    if not (added or needs or bodies or pend or silent or mo or late or dead):
+    if not (added or needs or bodies or pend or silent or mo or late or dead or stuck):
         L.append('لا جديد هذا الأسبوع: لم تظهر جهةٌ رسميّة جديدة، ولم تصمت أيّ مصدر.')
     if added:
         L.append(f'✅ <b>أُضيف تلقائيًّا ({len(added)})</b> · يجمع البوت أخباره بصمت ويجيب عنه\n<blockquote expandable>'
@@ -664,6 +683,8 @@ def weekly(state, srcs, base, cfg, t=None):
     if dead:
         L.append(f'🔌 <b>مصادر لا تُقرأ منذ أيّام ({len(dead)})</b> · حُذفت أو غُيّر اسمها أو تعطّلت\n<blockquote expandable>' + '\n'.join('• ' + H.escape(x) for x in dead)
                  + '</blockquote>')
+    if stuck:
+        L.append('📇 <b>أدلّةٌ لم تتحدّث منذ أيّام</b>: ' + '، '.join(stuck) + ' · يجيب البوت من نسختها السابقة؛ اطلب من Claude أن ينظر فيها')
     if silent:
         L.append(f'💤 <b>مصادر صامتة منذ {SILENT_DAYS} يومًا ({len(silent)})</b>\n<blockquote expandable>' + '\n'.join('• ' + H.escape(x) for x in silent)
                  + '</blockquote>')

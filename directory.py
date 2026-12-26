@@ -5,7 +5,7 @@ directory/<النوع>.jsonl، كلّ مدخلٍ سطر: {id, kind, source, titl
 
   المساحة السوريّة (syrian.zone): دليل الهاتف، التطبيقات الحكوميّة، الحسابات الرسميّة، السير الذاتيّة للمسؤولين، دليل
   المواقع، عدّاد الوعود. بياناتها مضمّنة في صفحاتها (data-page).
-  سيترا (sytra.me، CC BY 4.0): دليل الجهات بمواقعها وهواتفها وحساباتها.
+  سيترا (jihat.org، وكانت sytra.me، CC BY 4.0): دليل الجهات بمواقعها وهواتفها وحساباتها.
 
   python directory.py [DIR]     يبني الأدلّة في DIR (الأصل: مجلّد البوت) ويطبع عدد كلّ نوع
 """
@@ -110,10 +110,12 @@ SOCIAL = {'telegram': 'تيليغرام', 'facebook': 'فيسبوك', 'twitter':
 
 
 def build_entities():
-    d = json.loads(fetch('https://sytra.me/downloads/entities.json'))
+    d = json.loads(fetch('https://jihat.org/downloads/entities.json'))
     rows = d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list))
     out = []
     for r in rows:
+        if not (r.get('slug') and r.get('name_ar')):      # سطرٌ ناقص عند المصدر (12-13: سطران من 843) لا يُسقط الدليل كلّه
+            continue
         parts = [TYPES.get(r.get('type'), r.get('type') or '')]
         if r.get('description_ar'):
             parts.append(r['description_ar'])
@@ -134,7 +136,7 @@ def build_entities():
         if subs:
             parts.append('بوّابات تابعة: ' + ' ، '.join(subs))
         out.append(entry('entity', 'دليل الجهات · سيترا', r['slug'], r['name_ar'], ' · '.join(p for p in parts if p),
-                         r.get('website') or 'https://sytra.me/search?q=' + urllib.request.quote(r['name_ar'])))
+                         r.get('website') or 'https://jihat.org/search?q=' + urllib.request.quote(r['name_ar'])))
     return out
 
 
@@ -232,6 +234,14 @@ def build_sources():
 
 BUILDERS = {'phone': build_phonebook, 'app': build_apps, 'account': build_official, 'cv': build_cvs, 'site': build_sites,
             'promise': build_promises, 'entity': build_entities, 'source': build_sources, 'hama': build_hama}
+NAMES = {'phone': 'الهواتف', 'app': 'التطبيقات', 'account': 'الحسابات الرسميّة', 'cv': 'السير الذاتيّة', 'site': 'المواقع', 'promise': 'الوعود',
+         'entity': 'الجهات', 'source': 'مصادر البوت', 'hama': 'خدمات حماة'}
+
+
+def track(state, res, today):
+    """منذ متى لم يُبنَ كلّ دليلٍ متعطّل: state['dir_fail'] = {النوع: يوم أوّل تعذّر}. ما عاد يُبنى يخرج منها."""
+    old = state.get('dir_fail') or {}
+    state['dir_fail'] = {k: old.get(k, today) for k, v in res.items() if isinstance(v, str)}
 
 
 def build(base):

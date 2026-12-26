@@ -281,6 +281,12 @@ sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T07:05:00+03:00'; sb.run
 bul = sent[-1][1] if sent else ''
 check('07:05: bulletin once, with change since yesterday', [k for k, _, _ in sent] == ['edit', 'send'] and 'نشرة الأربعاء 2 كانون الأوّل' in bul and '152.00 (+0.7% عن أمس)' in bul and 'لا تغيّر في المحروقات' in bul and 'الشروق 07:20' in bul and 'غدًا' in bul, bul)
 sent.clear(); os.environ['SYRIAWATCH_NOW'] = '2026-12-02T08:05:00+03:00'; sb.run()
+os.environ['SYRIAWATCH_NOW'] = '2026-12-03T07:00:00+03:00'
+nums = {'day': '2026-12-02', 'usd_sell': 150.0}
+b1 = sb.bulletin_text({'adopted': {}, 'usd_sell': 153.0}, {'bulletin_nums': nums, 'days': {'2026-12-02': {'usd_sell': 153.0}}}, cfg, False)
+b2 = sb.bulletin_text({'adopted': {}, 'usd_sell': 153.0}, {'bulletin_nums': {**nums, 'day': '2026-12-01'}}, cfg, False)
+check("bulletin: compared with yesterday's bulletin, not with the evening's number; none yesterday: no comparison", '+2.0% عن أمس' in b1 and 'أمس' not in b2, (b1, b2))
+os.environ['SYRIAWATCH_NOW'] = '2026-12-02T08:05:00+03:00'
 check('08:05: no second bulletin', [k for k, _, _ in sent] == ['edit'])
 cur['down'] = {'lirascope'}
 for h in (9, 10):

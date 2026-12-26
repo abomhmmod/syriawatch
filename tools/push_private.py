@@ -3,7 +3,8 @@
   - أرشيف منشورات فيسبوك وX التي يحفظها SocialWatch في archive/  ← ملفٌّ لكلّ يوم  social-YYYY-MM-DD.jsonl
     (مع بصمة معنًى لمنشورات آخر عشرة أيّام، حقل e، إن كان GEMINI_API_KEY في بيئة الحاسوب؛ انظر embed.py)
   - مداخل دليل الحيّ local/hay.jsonl (يبنيها tools/build_hay.py)      ← hay.jsonl
-يُرفع ما تغيّر فقط (ببصمة كلّ ملفّ)، ومرّةً في الساعة على الأكثر إلّا مع --force.
+يُرفع ما تغيّر فقط (ببصمة كلّ ملفّ)، كلّ ملفٍّ في طلبٍ وحده والأحدث أوّلًا، ومرّةً في الساعة على الأكثر إلّا مع --force.
+وإن لم يتمّ الرفع ستّ ساعاتٍ متتالية أخبر صاحب البوت مرّةً، ومرّةً حين يعود (الرمز ورقم المحادثة في secrets/).
 
 الإعداد في local/push.json (خارج المستودع): {"url": "عنوان تطبيق الويب", "key": "مفتاح الرفع"}. المفتاح يولَّد هنا أوّل مرّة،
 ويسجّله المستقبِل عند أوّل رفع ثمّ لا يقبل غيره.
@@ -19,9 +20,12 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 LOCAL, ARCHIVE = BASE / 'local', BASE / 'archive'
 TZ = timezone(timedelta(hours=3))
-KEEP_DAYS, TEXT_MAX, BATCH = 45, 1500, 3_000_000
+KEEP_DAYS, TEXT_MAX = 45, 1500
+TIMEOUT, RUN_MAX = 360, 780   # مهلة الطلب (ثانية)، وبعد RUN_MAX لا يبدأ رفع ملفٍّ جديد (حدّ المهمّة 20 دقيقة)
+TELL_AFTER = 6                # محاولاتٌ ساعيّة متتالية لم يتمّ فيها الرفع، يُخبر بعدها صاحب البوت مرّةً
 EMB_DAYS, EMB_MAX, EMB_DAY_CAP = 10, 600, 900   # 900: من حصّة التضمين المجّانيّة اليوميّة (1000 لمشروع مفتاح الحاسوب)
 #      # بصمات المعنى لآخر عشرة أيّام (ما يقرؤه مستقبِل الأسئلة)، و600 جديدٍ في الرفع على الأكثر (نحو ستّ دقائق)
+EMB_SHORT = 60                                  # منشورٌ أقصر منه لا بصمة له: تجده الكلمات، والحصّة دون عدد المنشورات
 NET = {'facebook': 'فيسبوك', 'x': 'X', 'instagram': 'إنستغرام', 'reddit': 'ريديت'}
 
 
@@ -63,9 +67,22 @@ def compact(r):
             'u': r.get('u') or '', 'ts': int(ts)}
 
 
+def worth(r):
+    """رتبة المنشور في البصمات (الأصغر أوّلًا)، أو None لما لا يستحقّها: المنشورات أكثر من الحصّة اليوميّة، فيتقدّم ما يُسأل عنه."""
+    t = r['t'].strip()
+    if len(t) < EMB_SHORT:
+        return None
+    return 0 if re.search('حماة|حماه', r['n'] + ' ' + t) else 1 if len(t) >= 140 else 2
+
+
+def day_before(now, n):
+    """اليوم الذي قبل n يومًا (نصًّا). الحدود بالأيّام لا بالساعات: حدٌّ يتحرّك مع الساعة يغيّر ملفّ يومه القديم فيُعاد رفعه كلّ ساعة."""
+    return (datetime.fromtimestamp(now, TZ) - timedelta(days=n)).strftime('%Y-%m-%d')
+
+
 def add_vectors(days, now=None, embed_fn=None, cache_path=None, limit=EMB_MAX):
     """بصمة معنًى (حقل e) لكلّ منشورٍ من آخر EMB_DAYS يومًا، يحسبها embed.py بمفتاح Gemini الذي في بيئة الحاسوب. المحسوب
-    يُحفظ في local/social_emb.json فلا يُعاد، وlimit منشورًا جديدًا في الرفع على الأكثر (الأحدث أوّلًا)؛ والباقي في الرفع التالي.
+    يُحفظ في local/social_emb.json فلا يُعاد، وlimit منشورًا جديدًا في الرفع على الأكثر (بترتيب worth ثمّ الأحدث)؛ والباقي في الرفع التالي.
     بلا مفتاح أو عند التعذّر تُرفع المنشورات بلا بصمة، ويبقى البحث بالكلمات. يعيد سطر سجلّ أو ''."""
     now = now or time.time()
     cache_path = cache_path or LOCAL / 'social_emb.json'
@@ -76,8 +93,9 @@ def add_vectors(days, now=None, embed_fn=None, cache_path=None, limit=EMB_MAX):
     pday = _e.pacific_day(now)
     used = use.get('n', 0) if use.get('day') == pday else 0
     limit = max(0, min(limit, EMB_DAY_CAP - used))
-    recent = [r for d in sorted(days, reverse=True) for r in sorted(days[d], key=lambda r: -r['ts']) if r['ts'] >= now - EMB_DAYS * 86400]
-    todo = [r for r in recent if r['id'] and r['id'] not in cache][:limit]
+    first = day_before(now, EMB_DAYS - 1)
+    todo = [r for d in days if d >= first for r in days[d] if r['id'] and r['id'] not in cache and worth(r) is not None]
+    todo = sorted(todo, key=lambda r: (worth(r), -r['ts']))[:limit]
     msg = ''
     if todo:
         key = os.environ.get('GEMINI_API_KEY')
@@ -106,9 +124,9 @@ def add_vectors(days, now=None, embed_fn=None, cache_path=None, limit=EMB_MAX):
         Path(cache_path).write_text(json.dumps(cache), encoding='utf-8')
         cache.pop('_usage')
         msg = msg or f'بصمات معنًى لـ{done} منشورًا'
-    for d in days.values():
-        for r in d:
-            if r['id'] in cache and r['ts'] >= now - EMB_DAYS * 86400:
+    for d in days:
+        for r in days[d] if d >= first else []:
+            if r['id'] in cache:
                 r['e'] = cache[r['id']]
     return msg
 
@@ -116,14 +134,14 @@ def add_vectors(days, now=None, embed_fn=None, cache_path=None, limit=EMB_MAX):
 def day_files(archive=ARCHIVE, now=None, vectors=False):
     """{اسم الملفّ: نصّه} لأيّام آخر KEEP_DAYS يومًا، بلا تكرار (المعرّف، ثمّ الصفحة مع أوّل النصّ)."""
     now = now or time.time()
-    days, seen = {}, set()
+    days, seen, first = {}, set(), day_before(now, KEEP_DAYS)
     for f in sorted(Path(archive).glob('social-*.jsonl')):
         for line in f.read_text(encoding='utf-8').splitlines():
             try:
                 c = compact(json.loads(line))
             except ValueError:
                 continue
-            if not c or c['ts'] < now - KEEP_DAYS * 86400:
+            if not c or day_before(c['ts'], 0) < first:
                 continue
             twin = (c['n'], re.sub(r'\W+', '', c['t'])[:120])
             if c['id'] in seen or twin in seen:
@@ -138,10 +156,68 @@ def day_files(archive=ARCHIVE, now=None, vectors=False):
             for d, rows in days.items()}
 
 
-def post(url, body, timeout=180):
-    req = urllib.request.Request(url, json.dumps(body).encode('utf-8'), {'Content-Type': 'application/json'})
+def post(url, body, timeout=TIMEOUT):
+    data = json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode('utf-8')      # العربيّة بحروفها: نصف حجم \uXXXX
+    req = urllib.request.Request(url, data, {'Content-Type': 'application/json; charset=utf-8'})
     with urllib.request.urlopen(req, timeout=timeout) as r:        # تطبيق الويب يجيب بتحويلٍ يتبعه urllib
         return json.loads(r.read().decode('utf-8'))
+
+
+def tell(text):
+    """رسالةٌ إلى صاحب البوت ببوته نفسه (secrets/token.txt وsecrets/chat_id.txt). True إن وصلت."""
+    try:
+        token, chat = ((BASE / 'secrets' / f).read_text(encoding='utf-8').strip() for f in ('token.txt', 'chat_id.txt'))
+        req = urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', json.dumps({'chat_id': chat, 'text': text}).encode('utf-8'),
+                                     {'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return bool(json.loads(r.read())['ok'])
+    except Exception as ex:
+        note(f'لم تصل رسالة حال الرفع: {type(ex).__name__}')      # نصّ الخطأ قد يحمل الرمز في عنوانه، فلا يُكتب
+        return False
+
+
+def stamp(at):
+    return f'{datetime.fromtimestamp(at, TZ):%d/%m %H:%M}'
+
+
+def judge(state, done, now=None):
+    """يعدّ الرفعات المتتالية التي لم تتمّ، ويُخبر مرّةً حين تبلغ TELL_AFTER، ومرّةً حين يعود."""
+    now = now or time.time()
+    if done:
+        if state.get('told') and tell('✅ عاد رفع منشورات فيسبوك وX من حاسوبك، وأجوبتي منها محدَّثة.'):
+            state.pop('told')
+        state.update(ok_at=now, fails=0)
+        return
+    state['fails'] = state.get('fails', 0) + 1
+    if state['fails'] >= TELL_AFTER and not state.get('told'):
+        last = state.get('ok_at') or state.get('at')
+        if tell('⚠️ منشورات فيسبوك وX لا تُرفع من حاسوبك' + (f' كاملةً منذ {stamp(last)}' if last else '')
+                + '، فأجوبتي منها قد تكون قديمة. السبب غالبًا بطء الإنترنت؛ أعيد المحاولة كلّ ساعة، وسأخبرك حين تعود.'):
+            state['told'] = now
+
+
+def send(cfg, state, files, sums, todo, began=None, clock=time.time):
+    """يرفع كلّ ملفٍّ وحده، الأحدث أوّلًا، ويحفظ ما وصل بعد كلٍّ منها: انقطاعٌ لا يُضيع إلّا الملفّ الذي كان يُرفع. يعيد (ما رُفع، الخطأ)."""
+    began, known, sent, err = began or clock(), state.setdefault('sums', {}), 0, ''
+    for name in sorted(todo, key=lambda n: (n != 'hay.jsonl', n), reverse=True):
+        for attempt in (1, 2):
+            if clock() - began > RUN_MAX:
+                return sent, err or 'انتهى وقت الرفع'
+            try:
+                r = post(cfg['url'], {'key': cfg['key'], 'files': [{'name': name, 'text': files[name]}], 'keep': sorted(files)})
+            except Exception as ex:
+                err = f'{type(ex).__name__}: {str(ex)[:160]}'
+                continue
+            if not r.get('ok') or name not in r.get('saved', []):
+                return sent, f'رُفض {name}: {r.get("error") or "لم يُحفظ"}'
+            known[name], err = sums[name], ''
+            sent += 1
+            state['at'] = began
+            (LOCAL / 'push_state.json').write_text(json.dumps(state, ensure_ascii=False), encoding='utf-8')
+            break
+        else:
+            return sent, err                                        # مرّتان: الخطّ مقطوعٌ الآن، والباقي في الساعة القادمة
+    return sent, ''
 
 
 def main(argv):
@@ -149,6 +225,7 @@ def main(argv):
         sys.stdout.reconfigure(encoding='utf-8')
     except Exception:
         pass
+    began = time.time()                             # من بدء التشغيل لا من نهايته: وإلّا فاتت الساعة التالية بعد رفعٍ طويل
     dry = Path(argv[argv.index('--dry') + 1]) if '--dry' in argv else None
     cfg, state = load(LOCAL / 'push.json', {}), load(LOCAL / 'push_state.json', {})
     if not dry and not cfg.get('url'):
@@ -172,29 +249,19 @@ def main(argv):
             (dry / name).write_text(files[name], encoding='utf-8', newline='\n')
         print(f'{len(todo)} ملفًّا في {dry} ({sum(len(files[n]) for n in todo):,} حرفًا)')
         return 0
-    sent, batch, size = 0, [], 0
-    for name in todo + [None]:
-        if batch and (name is None or size + len(files[name]) > BATCH):
-            r = post(cfg['url'], {'key': cfg['key'], 'files': [{'name': n, 'text': files[n]} for n in batch], 'keep': sorted(files)})
-            if not r.get('ok'):
-                note(f'رُفض الرفع: {r.get("error")}')
-                return 1
-            for n in r.get('saved', []):
-                known[n] = sums[n]
-            sent += len(r.get('saved', []))
-            state.update(sums=known, at=time.time())
-            (LOCAL / 'push_state.json').write_text(json.dumps(state, ensure_ascii=False), encoding='utf-8')
-            batch, size = [], 0
-        if name is not None:
-            batch.append(name)
-            size += len(files[name])
-    state.update(sums={n: s for n, s in known.items() if n in files}, at=time.time())
-    (LOCAL / 'push_state.json').write_text(json.dumps(state, ensure_ascii=False), encoding='utf-8')
+    sent, err = send(cfg, state, files, sums, todo, began)
+    state['sums'] = {n: s for n, s in state.get('sums', {}).items() if n in files}
+    if not todo:
+        state['at'] = began
     if sent:
         note(f'رُفع {sent} ملفًّا من {len(files)}.')
-    else:
+    if err:
+        note(f'تعذّر الرفع: {err}' + (f' (بقي {len(todo) - sent})' if sent else ''))
+    if not todo:
         print('لا جديد يُرفع.')
-    return 0
+    judge(state, not err)
+    (LOCAL / 'push_state.json').write_text(json.dumps(state, ensure_ascii=False), encoding='utf-8')
+    return 1 if err else 0
 
 
 if __name__ == '__main__':

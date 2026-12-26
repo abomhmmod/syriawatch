@@ -879,11 +879,24 @@ function botStatus_() {
   L.push('🤖 النموذج: ' + (P.getProperty('AI_LAST') || '—') + ' · أسئلة اليوم ' + used_('AI_DAY') + '/' + AI_DAY_MAX);
   var err = P.getProperty('AI_ERR');
   if (err) L.push('آخر تعذّرٍ للنموذج: ' + esc_(err.slice(0, 16)));
-  L.push('🔐 الملفّات الخاصّة في Drive: ' + Object.keys(privIndex_()).length);
+  var pushed = lastPush_();
+  L.push('🔐 منشورات فيسبوك وX: ' + (pushed ? 'آخر رفعٍ من الحاسوب ' + stamp_(pushed / 1000) + ' (' + ago_(Math.round((Date.now() - pushed) / 60000)) + ')'
+    + (Date.now() - pushed > 6 * 3600000 ? ' ⚠️ قد تكون الأجوبة منها قديمة' : '') : 'لا وقت رفعٍ يُعرف') + ' · الملفّات ' + Object.keys(privIndex_()).length);
+  var stuck = Object.keys(s.dir_fail || {});
+  if (stuck.length) L.push('📇 أدلّة لم تُحدَّث في آخر جولة: ' + stuck.map(esc_).join('، '));
   L.push('🌐 البحث في النت: ' + (P.getProperty('TAVILY_KEY') ? 'يعمل (Tavily) · بحوث اليوم ' + used_('WEB_DAY') + '/' + WEB_DAY_MAX : 'لا مفتاح بحثٍ بعد'));
   var e2 = P.getProperty('EMB_ERR');
   if (e2) L.push('آخر تعذّرٍ لبصمة المعنى: ' + esc_(e2.slice(0, 16)));
   return L.join('\n');
+}
+
+/** وقت آخر ملفّ منشوراتٍ وصل من الحاسوب (بالمللي ثانية)، من مجلّد البوت في Drive نفسه؛ 0 إن لم يُعرف. */
+function lastPush_() {
+  try {
+    var q = encodeURIComponent("'" + folder_() + "' in parents and trashed = false and name contains 'social-'");
+    var r = drive_('get', DRIVE + '?q=' + q + '&orderBy=modifiedTime%20desc&pageSize=1&fields=files(modifiedTime)');
+    return Date.parse(JSON.parse(r.getContentText()).files[0].modifiedTime) || 0;
+  } catch (e) { return 0; }
 }
 
 function used_(name) {

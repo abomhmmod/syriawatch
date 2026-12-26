@@ -147,6 +147,16 @@ check('appointment without a number: from SANA only, once', len(a) == 1 and b ==
 neg = [it('وزير الصحة يبحث مع نظيره الأردني تعزيز التعاون'), it('إعفاء المستوردين من الرسوم بموجب المرسوم رقم 100 لعام 2025'),
        it('في ذكرى صدور المرسوم رقم 5'), it('مرسوم رقم 300 لعام 2026', tier=3, src='enab'), it('المحافظ يتفقد أعمال تأهيل طريق حماة'),
        it('خبر عادي', text='وكان المرسوم رقم 9 قد صدر سابقًا')]
+x = it('الرئيس الشرع يصدر مرسوماً بإحداث هيئة جديدة', src='sana', tier=2)
+x['text'] = 'المرسوم رقم (247) لعام 2026 القاضي بإحداث الهيئة العامة للمواصفات'
+a = news.decree_alerts([x], d, 2026)
+y = it('المرسوم رقم 247 لعام 2026', src='presidency', tier=1)
+check('decree whose number is only in the text: one alert with its number', len(a) == 1 and '2026-247' in d['decrees'] and news.decree_alerts([y], d, 2026) == [], (a, d['decrees']))
+z = it('لجنة الاستثمار تبحث مع وزارة الطوارئ مرسوم سوريا بلا مخيمات', src='sana', tier=2)
+z['text'] = 'بحثت اللجنة تنفيذ المرسوم رقم (59) لعام 2026'
+check('a meeting about a decree, its number in the text only: silent', news.decree_alerts([z], d, 2026) == [])
+old = [it('الناشط فلان: المرسوم 13 كان الخطوة الأولى'), it('ما واقع عودة النازحين منذ صدور المرسوم 59؟'), it('معاون الوزير: المرسوم 59 وتوجيهات القيادة', src='moe', tier=1)]
+check('talk about a decree already in force: silent', news.decree_alerts(old, {}, 2026) == [])
 a = news.decree_alerts(neg, d, 2026)
 check('not decrees: meetings, "by decree", anniversaries, private media, body-only mentions', a == [], a)
 

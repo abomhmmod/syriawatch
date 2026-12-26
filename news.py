@@ -179,6 +179,9 @@ def collect(sources, st, now=None, workers=6):
     """يقرأ كلّ المصادر. تعطّل مصدرٍ لا يوقف غيره. يعيد المنشورات الجديدة، وعدد ما تعذّر من القنوات والخلاصات."""
     now = now or time.time()
     tg_last, rss_seen, fails = st.setdefault('tg', {}), st.setdefault('rss', {}), st.setdefault('fail', {})
+    ids = {s['id'] for s in list(sources.get('telegram', [])) + list(sources.get('rss', []))}
+    for gone in set(fails) - ids:                       # مصدرٌ أُخرج من القائمة لا يبقى «متعطّلًا»
+        del fails[gone]
 
     def one(src):
         try:
@@ -253,14 +256,17 @@ def recent(base, since_ts, until_ts=None):
 
 # ------------------------------------------------------------------ تنبيه المراسيم والتعيينات
 AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
-DECREE = re.compile(r'(?:ال)?مرسوم(?:ا)?(?: (?:ال)?(?:تشريعي|رئاسي)(?:ا)?)? ?(?:رقم|ذي الرقم)? ?[\(/]? ?(\d{1,4})(?!\d)')
+DECREE = re.compile(r'(?:ال)?مرسوم(?:ا|ين|ان)?(?: (?:ال)?(?:تشريعي|رئاسي)(?:ا)?)? ?(?:رقم|ذي الرقم)? ?[\(/]? ?(\d{1,4})(?!\d)')
 YEAR = re.compile(r'لعام ?(\d{4})')
 APPOINT = re.compile(r'تعيين .{2,70}?(وزير|محافظ|حاكم|رئيس(?:اً|ًا)? (?:ل|تنفيذي|مجلس|هيئة|جامعة))')
-NOT_NEW = re.compile(r'بموجب|وفق(?:اً|ًا)? ل|استناد|تطبيق(?:اً|ًا)? ل|تنفيذ(?:اً|ًا)? ل|ذكرى|عملاً ب|المحدث(?:ة)? ب|الصادر عام|تعديل الدليل')
+NOT_NEW = re.compile(r'بموجب|وفق(?:اً|ًا)? ل|استناد|تطبيق(?:اً|ًا)? ل|تنفيذ|منذ (?:صدور|اصدار)|ذكرى|عملاً ب|المحدث(?:ة)? ب|الصادر عام|تعديل الدليل|(?:ضمن|مشاريع|حزمة) [^.]{0,25}مرسوم')
+
+# عنوانٌ يعلن صدور مرسوم، لا اجتماعٌ أو تصريحٌ عن مرسومٍ قائم. (العنوان بعد norm: الهمزات ألِفات بلا تشكيل)
+ISSUED = re.compile(r'(?:اصدر|يصدر|صدر|صدور|اصدار|يوقع|وقع|توقيع)\b.{0,60}مرسوم|^\W*(?:ال)?مرسوم|مرسوم.{0,40}(?:يقضي|القاضي)')
 
 
 def norm(t):
-    t = re.sub('[ً-ْٰـ]', '', (t or '').translate(AR_DIGITS))
+    t = re.sub('[\u200b-\u200f\u202a-\u202eً-ْٰـ]', '', (t or '').translate(AR_DIGITS))
     return re.sub(r'\s+', ' ', re.sub('[إأآٱ]', 'ا', t)).strip()
 
 
@@ -277,10 +283,15 @@ def decree_alerts(items, st, year=None):
         if NOT_NEW.search(title):
             continue
         m = DECREE.search(title)
+        fresh = ISSUED.search(title)
+        if not m and fresh:                             # سانا تكتب العنوان بلا رقم، والرقم في أوّل النصّ
+            m = DECREE.search(norm(it['text'])[:350])
+        if m and not fresh and not (it['tier'] == 1 and YEAR.search(title)):
+            continue                                    # حديثٌ عن مرسومٍ قائم (المرسوم 13، المرسوم 59)، لا صدورُ مرسوم
         if m:
             y = YEAR.search(title) or YEAR.search(norm(it['text'])[:400])
             key = f'{y.group(1) if y else year}-{int(m.group(1))}'
-        elif it['src'] == 'sana' and ('مرسوم' in title or APPOINT.search(title)):
+        elif it['src'] == 'sana' and (fresh or APPOINT.search(title)):
             key = 't:' + hashlib.sha1(re.sub(r'[\W_]+', '', title).encode()).hexdigest()[:12]
         else:
             continue

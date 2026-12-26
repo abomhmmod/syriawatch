@@ -189,7 +189,7 @@ def src_cbs(cfg):
 
 
 def src_sytra(cfg):
-    d = jget('https://sytra.me/api/v1/prices')['data']
+    d = jget('https://jihat.org/api/v1/prices')['data']
     if not (d.get('fuel') or {}).get('prices'):
         raise RuntimeError('sytra: لا أسعار محروقات في الجواب')
     return d
@@ -723,7 +723,9 @@ def split_html(text, limit=3800):
 
 def bulletin_text(f, state, cfg, new_basket, digest=None):
     t = now()
-    y = (state.get('days') or {}).get(f'{t - timedelta(days=1):%Y-%m-%d}') or {}
+    y = state.get('bulletin_nums') or {}                 # أرقام نشرة أمس نفسها، لا آخر رقمٍ في ليلتها: السوق مغلقٌ بينه وبين الصباح
+    if y.get('day') != f'{t - timedelta(days=1):%Y-%m-%d}':
+        y = {}
     a, L = f['adopted'], [f'☀️ <b>نشرة {day_title(t)}</b>']
     rows = []
     if f.get('usd_sell'):
@@ -899,7 +901,7 @@ def run_radar_weekly(state, cfg, root, tg, t):
         import copy, radar
         if 'radar' not in state:
             return
-        trial = {'radar': copy.deepcopy(state['radar']), 'news': state.get('news') or {}}
+        trial = {'radar': copy.deepcopy(state['radar']), 'news': state.get('news') or {}, 'dir_fail': state.get('dir_fail') or {}}
         src_path = root / 'sources.json'
         text = radar.weekly(trial, load(src_path if src_path.exists() else BASE / 'sources.json', {}), root, cfg, t)
         parts = split_html(text) if text else []
@@ -994,6 +996,8 @@ def run(dry=None, bulletin_now=False, basket_now=False):
     state['last_run'] = t.isoformat(timespec='seconds')
     if first:
         state['bulletin'] = today                       # يوم البدء: اللوحة تكفي، والنشرة من الغد
+    if state.get('bulletin') == today and 'bulletin_nums' not in state:
+        state['bulletin_nums'] = {'day': today, **snapshot(facts)}
     keep()
     if bulletin_now or (t.hour >= cfg.get('bulletin_hour', 7) and state.get('bulletin') != today):
         dg = None
@@ -1006,6 +1010,7 @@ def run(dry=None, bulletin_now=False, basket_now=False):
             parts = split_html(bulletin_text(facts, state, cfg, basket.get('unsent'), dg))
             if tg.send(parts[0]):
                 state['bulletin'] = today
+                state['bulletin_nums'] = {'day': today, **snapshot(facts)}
                 basket.pop('unsent', None)
                 (state.get('radar') or {}).pop('urgent', None)
                 post(state, tg, t, parts[1:])
@@ -1018,7 +1023,9 @@ def run(dry=None, bulletin_now=False, basket_now=False):
     if t.hour >= cfg.get('bulletin_hour', 7) - 1 and state.get('directory_day') != today:
         try:
             import directory
-            print('directory:', directory.build(root))
+            built = directory.build(root)
+            print('directory:', built)
+            directory.track(state, built, today)
             state['directory_day'] = today
         except Exception as ex:
             print(f'directory failed: {type(ex).__name__}: {ex}', file=sys.stderr)

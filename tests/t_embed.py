@@ -69,25 +69,27 @@ try:
     check('fill: the limit per run is kept', embed.fill_news(tmp, 'k', now, limit=0, post=fake_post) == '0 new')
 
     # منشورات فيسبوك: بصمةٌ لما في آخر عشرة أيّام، والمحسوب يُحفظ ولا يُعاد
-    days = {'d0': [{'id': 'f1', 'n': 'صفحة', 't': 'نصّ أوّل', 'ts': int(now)}, {'id': 'f2', 'n': 'صفحة', 't': 'نصّ ثانٍ', 'ts': int(now) - 3600}],
-            'd30': [{'id': 'f3', 'n': 'صفحة', 't': 'قديم', 'ts': int(now) - 30 * 86400}]}
+    D0, D30, more = day(0), day(30), ' كلمةٌ في منشورٍ طويلٍ بما يكفي ليستحقّ بصمة' * 2
+    days = {D0: [{'id': 'f1', 'n': 'صفحة', 't': 'نصّ أوّل' + more, 'ts': int(now)}, {'id': 'f2', 'n': 'صفحة', 't': 'نصّ ثانٍ' + more, 'ts': int(now) - 3600},
+                 {'id': 'f0', 'n': 'صفحة', 't': 'صباح الخير', 'ts': int(now)}],
+            D30: [{'id': 'f3', 'n': 'صفحة', 't': 'قديم' + more, 'ts': int(now) - 30 * 86400}]}
     seen = []
     fn = lambda texts: (seen.extend(texts), ['QUJD'] * len(texts))[1]
     cache = tmp / 'social_emb.json'
     m = push_private.add_vectors(days, now, embed_fn=fn, cache_path=cache)
-    check('social: recent posts get a vector, old ones none', days['d0'][0].get('e') == 'QUJD' and days['d0'][1].get('e') == 'QUJD'
-          and 'e' not in days['d30'][0] and len(seen) == 2 and '2' in m, (m, seen))
+    check('social: recent posts get a vector, old and very short ones none', days[D0][0].get('e') == 'QUJD' and days[D0][1].get('e') == 'QUJD'
+          and 'e' not in days[D0][2] and 'e' not in days[D30][0] and len(seen) == 2 and '2' in m, (m, seen))
     seen.clear()
-    for r in days['d0']:
-        r.pop('e')
+    for r in days[D0]:
+        r.pop('e', None)
     push_private.add_vectors(days, now, embed_fn=fn, cache_path=cache)
-    check('social: computed vectors come from the cache, not again from the model', not seen and days['d0'][0].get('e') == 'QUJD')
-    days2 = {'d0': [{'id': 'f9', 'n': 'ص', 't': 'جديد', 'ts': int(now)}]}
+    check('social: computed vectors come from the cache, not again from the model', not seen and days[D0][0].get('e') == 'QUJD')
+    days2 = {D0: [{'id': 'f9', 'n': 'ص', 't': 'جديد' + more, 'ts': int(now)}]}
 
     def fail(texts):
         raise RuntimeError('quota')
     m = push_private.add_vectors(days2, now, embed_fn=fail, cache_path=cache)
-    check('social: a failing model leaves the posts without a vector and says why', 'e' not in days2['d0'][0] and 'توقّفت' in m, m)
+    check('social: a failing model leaves the posts without a vector and says why', 'e' not in days2[D0][0] and 'توقّفت' in m, m)
     check('social: the cache drops posts no longer in the archive', set(json.loads(cache.read_text(encoding='utf-8'))) - {'_usage'} <= {'f9'}, cache.read_text(encoding='utf-8'))
     # الحصّة اليوميّة: لا يُتجاوز ما بقي منها
     (tmp / 'emb' / 'usage.json').write_text(json.dumps({'day': embed.pacific_day(now), 'n': embed.DAY_CAP}), encoding='utf-8')
@@ -95,12 +97,13 @@ try:
     check('cap: once the daily share for news is spent nothing more is asked', embed.fill_news(tmp, 'k', now, post=fake_post).startswith('0 new') and not calls)
     (tmp / 'emb' / 'usage.json').write_text(json.dumps({'day': '2000-01-01', 'n': 999}), encoding='utf-8')
     check('cap: a new quota day starts again from zero', embed.fill_news(tmp, 'k', now, post=fake_post).startswith('1 new'))
-    days3 = {'d0': [{'id': f'g{i}', 'n': 'ص', 't': 'نصّ', 'ts': int(now) - i} for i in range(5)]}
+    days3 = {D0: [{'id': f'g{i}', 'n': 'ص', 't': 'نصّ' + more, 'ts': int(now) - i} for i in range(5)]}
+    days3[D0].append({'id': 'gh', 'n': 'محافظة حماة', 't': 'خبر' + more, 'ts': int(now) - 9000})
     c3 = tmp / 'c3.json'
     c3.write_text(json.dumps({'_usage': {'day': embed.pacific_day(now), 'n': push_private.EMB_DAY_CAP - 2}}), encoding='utf-8')
     seen.clear()
     push_private.add_vectors(days3, now, embed_fn=fn, cache_path=c3)
-    check('cap: Facebook posts stop at the daily share too (newest first)', len(seen) == 2 and days3['d0'][0].get('e') and 'e' not in days3['d0'][4]
+    check('cap: Facebook posts stop at the daily share too (Hama first, then the newest)', len(seen) == 2 and days3[D0][5].get('e') and days3[D0][0].get('e') and 'e' not in days3[D0][1]
           and json.loads(c3.read_text(encoding='utf-8'))['_usage']['n'] == push_private.EMB_DAY_CAP, seen)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
