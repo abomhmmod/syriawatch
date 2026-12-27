@@ -25,6 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from directory import JIHAT_KINDS
+
 TZ = timezone(timedelta(hours=3))
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
       'Accept-Language': 'ar'}
@@ -224,6 +226,8 @@ def known(base, srcs):
     for s in srcs.get('rss', []):
         hosts.add(base_of(host_of(s['url'])))
     for f in (Path(base) / 'directory').glob('*.jsonl'):
+        if f.stem in JIHAT_KINDS:                       # رابطٌ في خطوات معاملةٍ أو شكوى أو مصدر مرسوم: لا يعني أنّ البوت يعرف الموقع
+            continue
         for line in f.read_text(encoding='utf-8').splitlines():
             try:
                 r = json.loads(line)

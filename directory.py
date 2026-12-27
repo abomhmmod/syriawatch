@@ -5,11 +5,14 @@ directory/<النوع>.jsonl، كلّ مدخلٍ سطر: {id, kind, source, titl
 
   المساحة السوريّة (syrian.zone): دليل الهاتف، التطبيقات الحكوميّة، الحسابات الرسميّة، السير الذاتيّة للمسؤولين، دليل
   المواقع، عدّاد الوعود. بياناتها مضمّنة في صفحاتها (data-page).
-  سيترا (jihat.org، وكانت sytra.me، CC BY 4.0): دليل الجهات بمواقعها وهواتفها وحساباتها.
+  سيترا (jihat.org، وكانت sytra.me، CC BY 4.0): دليل الجهات بمواقعها وهواتفها وحساباتها؛ ومنه منذ 2026-12-27
+  أدلّة المعاملات الحكوميّة، وقنوات الشكاوى، والعطل الرسميّة القادمة، وأرشيف المراسيم (للأجوبة وحدها، بلا تنبيه).
 
   python directory.py [DIR]     يبني الأدلّة في DIR (الأصل: مجلّد البوت) ويطبع عدد كلّ نوع
 """
 import html, json, re, sys, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 from pathlib import Path
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
@@ -69,8 +72,8 @@ def flat(v, key='', out=None, links=None):
     return out, links
 
 
-def entry(kind, source, uid, title, text, url):
-    return {'id': f'{kind}:{uid}', 'kind': kind, 'source': source, 'title': clean(title)[:160], 'text': clean(text)[:TEXT_MAX], 'url': url}
+def entry(kind, source, uid, title, text, url, top=TEXT_MAX):
+    return {'id': f'{kind}:{uid}', 'kind': kind, 'source': source, 'title': clean(title)[:160], 'text': clean(text)[:top], 'url': url}
 
 
 def generic(kind, source, rows, title_keys, page):
@@ -242,10 +245,163 @@ def build_sources():
     return out
 
 
+# ------------------------------------------------------------------ جهات سورية: المعاملات والشكاوى والعطل والمراسيم (للأجوبة وحدها، بلا تنبيه)
+JH, JH_SRC, LONG_MAX = 'https://jihat.org', 'جهات سورية', 3300      # Code.gs يعطي النموذج نصّ هذه الأنواع كاملًا (3500 حرف)
+DAYS = ('الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد')
+MONTHS = ('كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيّار', 'حزيران', 'تمّوز', 'آب', 'أيلول', 'تشرين الأوّل', 'تشرين الثاني', 'كانون الأوّل')
+
+
+def ar_date(d):
+    return f'{DAYS[d.weekday()]} {d.day} {MONTHS[d.month - 1]} {d.year}'
+
+
+def block_text(h):
+    """نصّ قطعةٍ من صفحة: كلّ بندٍ أو صفٍّ أو فقرةٍ يفصله «؛»، وخلايا الجدول يفصلها «—»، ورؤوس الجداول وأرقام الخطوات تُترك."""
+    h = re.sub(r'<(svg|script|style)\b.*?</\1>|<span class="num">.*?</span>|<tr>\s*<th.*?</tr>', ' ', h, flags=re.S)
+    h = re.sub(r'</td>\s*<td[^>]*>', ' — ', h)
+    h = re.sub(r'(<div class="st">.*?)</div>', r'\1: ', h, flags=re.S)
+    parts = [clean(x) for x in re.split(r'</(?:li|tr|p|h3)>|<br\s*/?>', h)]
+    return ' ؛ '.join(p for p in parts if re.search(r'\w', p))
+
+
+def sections(page):
+    """[(العنوان، القطعة)] من <main>، مقسومةً عند كلّ <h2>؛ الأولى بلا عنوان وفيها <h1>."""
+    m = re.search(r'<main\b.*?(?=</main>|<footer|\Z)', page, re.S)
+    if not m or '<h1' not in m.group(0):
+        raise RuntimeError('jihat.org: لا محتوى في الصفحة (تغيّر شكلها؟)')
+    bits = re.split(r'<h2[^>]*>(.*?)</h2>', m.group(0), flags=re.S)
+    return [('', bits[0])] + [(clean(bits[i]), bits[i + 1]) for i in range(1, len(bits), 2)]
+
+
+def pack(parts, top=LONG_MAX):
+    """يضمّ الأقسام بترتيبها في نصٍّ واحد، وما لم يتّسع له الحدّ يبدأ نصًّا ثانيًا: لا يُقطع رسمٌ ولا خطوة ولا يسقط قسم."""
+    out = ['']
+    for p in filter(None, parts):
+        if out[-1] and len(out[-1]) + len(p) + 3 > top:
+            out.append('')
+        out[-1] += (' · ' if out[-1] else '') + p
+    return out
+
+
+def entries(kind, source, uid, title, parts, url):
+    return [entry(kind, source, uid + (f'-{i}' if i else ''), title + (' (تتمّة)' if i else ''), text, url, LONG_MAX) for i, text in enumerate(pack(parts))]
+
+
+# أسماءٌ دارجة لا تذكرها عناوين الموقع، فيُسأل بها ولا تُوجد
+ALSO = {'id-card': 'الهويّة', 'id-card-replacement': 'الهويّة، هويّة ضائعة', 'vehicle-transfer': 'فراغ سيّارة', 'real-estate-transfer': 'فراغ بيت، طابو',
+        'driving-license': 'شهادة سواقة', 'criminal-record': 'سجلّ عدليّ', 'legalization': 'تصديق الخارجيّة'}
+
+
+def parse_transaction(page, slug):
+    secs = sections(page)
+    head = secs[0][1]
+    title = clean(re.search(r'<h1[^>]*>(.*?)</h1>', head, re.S).group(1))
+    starts = lambda t, key: re.sub(r'^\W+', '', t).startswith(key)            # العنوان بعد رمزه: «💰 رسوم …»، لا «نبذة عن جدول الرسوم»
+    get = lambda key: next((block_text(b) for t, b in secs if starts(t, key)), '')
+    title += f' ({ALSO[slug]})' if slug in ALSO else ''
+    papers, steps, fees = get('الأوراق المطلوبة'), get('خطوات '), get('رسوم ')
+    if not (fees or papers or steps):
+        raise RuntimeError(f'jihat.org/transactions/{slug}: لا أوراق ولا خطوات ولا رسوم (تغيّر شكل الصفحة؟)')
+    whole = clean(page)
+    seen = re.search(r'آخر تحقق من هذا الدليل:\s*([^·]{6,30}?)\s*·', whole)
+    site = next((u for t, b in secs if starts(t, 'المنصة الرسمية') for u in re.findall(r'href="(https?://[^"]+)"', b)), '')
+    parts = ['معاملة حكوميّة' + (f' (آخر تحقّقٍ من هذا الدليل: {seen.group(1)})' if seen else ''),
+                     fees and 'الرسوم: ' + fees, papers and 'الأوراق المطلوبة: ' + papers, steps and 'الخطوات بالترتيب: ' + steps,
+                     'المدّة والصلاحية: ' + get('مدة وصلاحية') if get('مدة وصلاحية') else '', site and 'المنصّة الرسميّة: ' + site,
+                     'تنبيهات: ' + get('تنبيهات مهمة') if get('تنبيهات مهمة') else '', 'نبذة: ' + get('نبذة عن') if get('نبذة عن') else '']
+    return entries('transaction', f'دليل المعاملات الحكوميّة · {JH_SRC}', slug, title, parts, f'{JH}/transactions/{slug}')
+
+
+def parse_complaint(page, slug):
+    secs = sections(page)
+    head = secs[0][1]
+    title = clean(re.search(r'<h1[^>]*>(.*?)</h1>', head, re.S).group(1))
+    pick = lambda cls: clean(m.group(1)) if (m := re.search(rf'<div class="{cls}">(.*?)</div>', head, re.S)) else ''
+    facts = [clean(x) for x in re.findall(r'<span>\s*(<b>.*?)</span>', head, re.S)]
+    get = lambda key: next((b for t, b in secs if key in t), '')
+    about, topics = get('عن هذه الشكوى'), []
+    if m := re.search(r'<div class="dc-topics">(.*?)</div>', about, re.S):
+        topics, about = [clean(x) for x in re.findall(r'<span>(.*?)</span>', m.group(1), re.S)], about.replace(m.group(0), '')
+    steps, go = block_text(get('كيف تشتكي')), get('وين تروح')
+    if not steps:
+        raise RuntimeError(f'jihat.org/complaints/{slug}: لا خطوات (تغيّر شكل الصفحة؟)')
+    link = next(iter(re.findall(r'class="dc-gobtn"[^>]*href="([^"]+)"', go)), '')
+    seen = re.search(r'فُحص[^<]{0,20}? في ([^<·]{6,30})', page)
+    need = block_text(get('المتطلبات'))
+    parts = ['قناة شكوى رسميّة', pick('dc-ent') and 'الجهة: ' + pick('dc-ent'), pick('dc-plat') and 'القناة: ' + pick('dc-plat'), ' ، '.join(facts),
+                     link and 'رابط التقديم: ' + html.unescape(link), topics and 'ما يُشتكى منه: ' + ' ، '.join(topics), 'كيف تُقدَّم: ' + steps,
+                     need and 'ما يُحضَّر: ' + need, about and 'نبذة: ' + block_text(about), seen and 'آخر فحصٍ للقناة: ' + clean(seen.group(1))]
+    return entries('complaint', f'دليل الشكاوى الحكوميّة · {JH_SRC}', slug, title, parts, f'{JH}/complaints/{slug}')
+
+
+def build_pages(section, parse):
+    """صفحات قسمٍ من الموقع، كلّ صفحةٍ مدخلٌ (أو اثنان إن طالت). صفحةٌ تعذّرت لا تُسقط الباقي؛ فإن تعذّر أكثر من خُمسها بقي الملفّ السابق كلّه."""
+    slugs = list(dict.fromkeys(re.findall(rf'href="(?:{JH})?/{section}/([a-z0-9][a-z0-9\-]*)"', fetch(f'{JH}/{section}'))))
+
+    def one(slug):
+        try:
+            return parse(fetch(f'{JH}/{section}/{slug}', 30), slug)
+        except Exception as ex:
+            print(f'jihat {section}/{slug}: {type(ex).__name__}: {str(ex)[:90]}', file=sys.stderr)
+    with ThreadPoolExecutor(4) as ex:
+        pages = [r for r in ex.map(one, slugs) if r]
+    if len(slugs) - len(pages) > len(slugs) / 5:
+        raise RuntimeError(f'jihat.org/{section}: قُرئ {len(pages)} من {len(slugs)}')
+    return [e for p in pages for e in p]
+
+
+def parse_holidays(ics):
+    """العطل والمناسبات القادمة في مدخلٍ واحد مرتّب، من ملفّ التقويم نفسه."""
+    ics, out = re.sub(r'\r?\n[ \t]', '', ics), []
+    for ev in re.findall(r'BEGIN:VEVENT(.*?)END:VEVENT', ics, re.S):
+        g = lambda k: m.group(1).strip().replace('\\,', ',').replace('\\;', ';') if (m := re.search(rf'^{k}[^:\n]*:(.*)$', ev, re.M)) else ''
+        a = datetime.strptime(g('DTSTART')[:8], '%Y%m%d').date()
+        b = datetime.strptime(g('DTEND')[:8], '%Y%m%d').date() - timedelta(days=1) if g('DTEND') else a      # DTEND اليوم التالي للأخير
+        name, why = g('SUMMARY'), g('DESCRIPTION')
+        off = not name.startswith('مناسبة:')
+        guess = re.search(r'يُثبَّت|إعلان الجهات الدينية', why)
+        out.append((a, f"{ar_date(a)}{f' حتّى {ar_date(b)} ({(b - a).days + 1} أيّام)' if b > a else ''}: {name.removeprefix('مناسبة:').strip()}"
+                       + (' — عطلة رسميّة' if off else ' — مناسبة، ليست عطلة رسميّة') + (' — التاريخ تقديريّ حتّى يصدر بلاغٌ رسميّ' if guess else '')
+                       + (f' (السند: {why.split(" — ")[0]})' if why else '')))
+    return [x for _, x in sorted(out, key=lambda x: x[0])]
+
+
+def build_holidays():
+    rows = parse_holidays(fetch(JH + '/calendar?ics=1'))
+    if not rows:
+        return []
+    return entries('holiday', f'العطل الرسميّة · {JH_SRC}', 'next', 'العطل الرسميّة والأعياد القادمة في سوريا (كلّ عطلة رسميّة ومناسبة وطنيّة، مرتّبةً من الأقرب)',
+                   rows, JH + '/calendar')
+
+
+def parse_decrees(rows):
+    out = []
+    for r in sorted(rows, key=lambda r: (str(r.get('date') or ''), r.get('number') or 0), reverse=True):      # الأحدث أوّلًا: به يُحسم التعادل في الترتيب
+        if not (r.get('title') and r.get('year')):
+            continue
+        kind, no, src = r.get('kind') or 'مرسوم', r.get('number'), r.get('source_name') or ''
+        text = ' · '.join(filter(None, [f"صدر بتاريخ {r.get('date') or 'غير معروف'}", r.get('category') and 'التصنيف: ' + r['category'], clean(r.get('summary') or ''),
+                         src and 'المصدر: ' + src + (' ' + r['source_url'] if r.get('source_url') and 'wikipedia' not in r['source_url'] else '')]))
+        out.append(entry('decree', f'أرشيف المراسيم · {JH_SRC}', f"{r['year']}-{no}", f"{kind}{f' رقم {no}' if no else ''} لعام {r['year']}: {r['title']}", text,
+                         f"{JH}/decrees/{r['year']}-{no}" if no else JH + '/decrees', LONG_MAX))
+    return out
+
+
+def build_decrees():
+    d = json.loads(fetch(JH + '/downloads/decrees.json'))
+    return parse_decrees(d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list)))
+
+
+JIHAT_KINDS = ('transaction', 'complaint', 'holiday', 'decree')
+
+
 BUILDERS = {'phone': build_phonebook, 'app': build_apps, 'account': build_official, 'cv': build_cvs, 'site': build_sites,
-            'promise': build_promises, 'entity': build_entities, 'source': build_sources, 'hama': build_hama}
+            'promise': build_promises, 'entity': build_entities, 'source': build_sources, 'hama': build_hama,
+            'transaction': lambda: build_pages('transactions', parse_transaction), 'complaint': lambda: build_pages('complaints', parse_complaint),
+            'holiday': build_holidays, 'decree': build_decrees}
 NAMES = {'phone': 'الهواتف', 'app': 'التطبيقات', 'account': 'الحسابات الرسميّة', 'cv': 'السير الذاتيّة', 'site': 'المواقع', 'promise': 'الوعود',
-         'entity': 'الجهات', 'source': 'مصادر البوت', 'hama': 'خدمات حماة'}
+         'entity': 'الجهات', 'source': 'مصادر البوت', 'hama': 'خدمات حماة', 'transaction': 'المعاملات الحكوميّة',
+         'complaint': 'قنوات الشكاوى', 'holiday': 'العطل الرسميّة', 'decree': 'أرشيف المراسيم'}
 
 
 def track(state, res, today):

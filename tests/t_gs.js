@@ -1,7 +1,7 @@
 // تجربة مستقبِل السؤال والجواب (apps-script/Code.gs) على الحاسوب، ببدائل لخدمات Apps Script.
 //   node tests/t_gs.js                 فحوص بلا نموذج ولا شبكة، على عيّنة tests/sample (تصنعها make_sample.py)
 //   node tests/t_gs.js --net           الفحوص نفسها على بيانات البوت الحيّة من GitHub
-//   node tests/t_gs.js --live "سؤال"   يجيب عن السؤال فعلًا (يحتاج GEMINI_API_KEY في البيئة)
+//   node tests/t_gs.js --live "سؤال"   يجيب عن السؤال فعلًا (يحتاج GEMINI_API_KEY في البيئة؛ وDIR_LOCAL=directory لأدلّةٍ لم تُرفع)
 const fs = require('fs'), path = require('path'), vm = require('vm'), cp = require('child_process');
 
 const NETWORK = process.argv.slice(2).some(a => ['--net', '--live', '--quick', '--plan'].includes(a));
@@ -31,6 +31,8 @@ function sample(url) {
 function fetch(url, o) {
   o = o || {};
   if (!NETWORK) return sample(url);
+  const own = process.env.DIR_LOCAL && /\/directory\/([a-z]+\.jsonl)$/.exec(url);      // أدلّةٌ بُنيت على الحاسوب ولم تُرفع بعد
+  if (own && fs.existsSync(path.join(process.env.DIR_LOCAL, own[1]))) return {getResponseCode: () => 200, getContentText: () => fs.readFileSync(path.join(process.env.DIR_LOCAL, own[1]), 'utf8')};
   const headers = Object.assign({}, o.headers || {});
   if (o.contentType) headers['Content-Type'] = o.contentType;
   const r = cp.spawnSync(PYTHON[0], [...PYTHON.slice(1), '-I', path.join(__dirname, '_fetch.py')],
@@ -648,6 +650,16 @@ const after = run('receive_({key: "k".repeat(40), radar_pull: true, radar_ack: A
 check('radar: what it applied is removed, the rest stays', after.ok && after.radar.length === 1 && after.radar[0].op === 'skip' && JSON.parse(store.RADAR_DEC).length === 1);
 check('radar: another key gets nothing', run('receive_({key: "z".repeat(40), radar_pull: true})').ok === false);
 check('radar: an ordinary sentence is not taken as a reply', run('norm_("أضف سعر الذهب").match(RADAR_RE)') === null && run('norm_("اضف 12و 3").match(RADAR_RE)') !== null);
+ctx.DEC = [['2026', '13', 'الجنسيّة'], ['2025', '13', 'الكسب غير المشروع'], ['2025', '113', 'آخر']].map(x => ({dir: true, kind: 'decree', name: 'أرشيف المراسيم', title: `مرسوم رقم ${x[1]} لعام ${x[0]}: ${x[2]}`, text: x[2], ts: 0, tier: 2, url: x[0] + '-' + x[1]}));
+const dn = q => { ctx.Q = q; return run('decreeNo_(Q, DEC)').map(p => p.url).join(); };
+check('decrees: found by number, by year, in Arabic digits; none for a year alone or another subject', dn('ما المرسوم 13؟') === '2026-13,2025-13' && dn('نصّ المرسوم رقم ١٣ لعام ٢٠٢٥') === '2025-13'
+  && dn('ما مراسيم عام 2025؟') === '' && dn('مرسوم عام 2026') === '' && dn('كم سعر 13 غرام ذهب؟') === '', [dn('ما المرسوم 13؟'), dn('نصّ المرسوم رقم ١٣ لعام ٢٠٢٥'), dn('مرسوم عام 2026')].join(' | '));
+check('decrees: the latest are the newest by date; with a subject, those about it', dn('ما آخر المراسيم الصادرة؟') === '2026-13,2025-13,2025-113' && dn('ما آخر مرسوم عن الجنسيّة؟') === '2026-13', dn('ما آخر المراسيم الصادرة؟') + ' | ' + dn('ما آخر مرسوم عن الجنسيّة؟'));
+ctx.CMP = [['شكاوى وزارة الصحة', 'المشافي'], ['شكاوى وزارة الطاقة', 'خدمات الطاقة ، الكهرباء']].map(x => ({dir: true, kind: 'complaint', name: 'دليل الشكاوى', title: x[0], text: x[0] + ' — ' + x[1], ts: 0, tier: 2, url: x[0]})).concat([{dir: true, kind: 'phone', name: 'هاتف', title: 'كهرباء حماة', text: 'طوارئ الكهرباء', ts: 0, tier: 2, url: 'ph'}]);
+const cq = q => { ctx.Q = q; return run('complaints_(Q, CMP)').map(p => p.url).join(); };
+check('complaints: the channel is found by its subject, only when the question is a complaint', cq('كيف أشتكي على الكهرباء في حماة؟') === 'شكاوى وزارة الطاقة' && cq('أريد تقديم شكوى على مشفى')  !== 'ph'
+  && cq('ما رقم طوارئ الكهرباء؟') === '' && cq('ما إشكالات الكهرباء؟') === '', cq('كيف أشتكي على الكهرباء في حماة؟'));
+check('jihat: the four directories are read and marked long', ['transaction', 'complaint', 'holiday', 'decree'].every(k => run('DIRS').includes(k) && run('loadDir_()').some(p => p.kind === k && p.long)));
 check('radar: its directory is read for answers', run('DIRS').indexOf('radar') >= 0);
 
 console.log('\nfacts sheet: ' + facts.length + ' chars · archive: ' + news.length + ' posts · top for Hama: ' + r2.slice(0, 4).map(p => p.name).join('، '));

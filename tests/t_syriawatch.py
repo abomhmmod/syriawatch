@@ -269,6 +269,27 @@ import directory
 _new = '<body><script data-page="app" type="application/json">{"props":{"initialData":[{"name":"\\u062d\\u0645\\u0627\\u0629 & <\\/b>"}]}}</script><div id="app">'
 _old = '<div id="app" data-page="{&quot;props&quot;:{&quot;initialData&quot;:[{&quot;name&quot;:&quot;حماة&quot;}]}}">'
 check('syrian.zone: script data-page', directory.parse_props(_new)['initialData'][0]['name'] == 'حماة & </b>')
+_tr = '''<main class="wrap"><h1>استخراج جواز</h1><div>الرسم: من 312,700 ليرة (عادي)</div><h2>نبذة عن جدول الرسوم</h2><p>تعريف</p>
+<h2>📋 الأوراق المطلوبة لـجواز</h2><ul><li>البطاقة</li><li>صورة</li></ul><h2>👣 خطوات جواز بالترتيب</h2><ol><li><span class="num">1</span><div><div class="st">حساب</div><div class="sd">سجّل</div></div></li></ol>
+<h2>💰 رسوم جواز</h2><table><tr><th>البند</th><th>الرسم</th></tr><tr><td>عادي</td><td class="amt">312,700 ليرة قديمة</td></tr></table>
+<h2>📚 مصادر</h2><p>آخر تحقق من هذا الدليل: 29 تشرين الثاني 2026 · تتغيّر</p></main>'''
+_t1 = directory.parse_transaction(_tr, 'passport')
+check('jihat: a transaction has its fees with their currency, papers, steps and check date', len(_t1) == 1 and all(x in _t1[0]['text'] for x in (
+    'الرسوم: عادي — 312,700 ليرة قديمة', 'البطاقة ؛ صورة', 'حساب: سجّل', '29 تشرين الثاني 2026')) and '(عادي)' not in _t1[0]['text'], _t1)
+_long = directory.parse_transaction(_tr.replace('سجّل', 'سجّل ' * 640), 'x')
+check('jihat: a long page is split, nothing dropped', len(_long) == 2 and 'نبذة: تعريف' in _long[1]['text'] and _long[1]['id'] != _long[0]['id'], [len(x['text']) for x in _long])
+for _bad in ('<html>لا شيء</html>', '<main><h1>س</h1><h2>آخر</h2></main>'):
+    try:
+        directory.parse_transaction(_bad, 'x'); check('jihat: a changed page is an error, not an empty entry', False)
+    except RuntimeError:
+        check('jihat: a changed page is an error, not an empty entry', True)
+check('jihat: the ID card is also found as «الهويّة»', 'الهويّة' in directory.parse_transaction(_tr, 'id-card')[0]['title'])
+_hol = directory.parse_holidays('BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270310\r\nDTEND;VALUE=DATE:20270313\r\nSUMMARY:عيد الفطر\r\nDESCRIPTION:المرسوم 188 — التاريخ يُثبَّت\r\n  ببلاغ رسمي\r\nEND:VEVENT\r\n'
+                                'BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270101\r\nDTEND;VALUE=DATE:20270102\r\nSUMMARY:رأس السنة\r\nDESCRIPTION:المرسوم 188\r\nEND:VEVENT\r\n')
+check('jihat: holidays sorted, last day right, estimated dates marked', _hol[0].startswith('الجمعة 1 كانون الثاني 2027: رأس السنة — عطلة رسميّة (') and 'تقديريّ' not in _hol[0]
+      and 'حتّى الجمعة 12 آذار 2027 (3 أيّام)' in _hol[1] and 'تقديريّ' in _hol[1], _hol)
+_dec = directory.parse_decrees([{'year': 2025, 'number': 13, 'kind': 'مرسوم', 'date': '2025-03-01', 'title': 'أ', 'summary': 'ب'}, {'year': 2026, 'number': 13, 'date': '2026-01-16', 'title': 'ج'}, {'year': 2026}])
+check('jihat: decrees newest first, numbered with their year', [x['title'] for x in _dec] == ['مرسوم رقم 13 لعام 2026: ج', 'مرسوم رقم 13 لعام 2025: أ'], _dec)
 check('syrian.zone: attribute data-page', directory.parse_props(_old)['initialData'][0]['name'] == 'حماة')
 directory.build = lambda base: {'stub': 0}        # الأدلّة تُجلب من الشبكة؛ اختبارها في مكانٍ آخر
 RealTG, sb.Telegram = sb.Telegram, FakeTG
