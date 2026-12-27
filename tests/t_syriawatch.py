@@ -265,6 +265,11 @@ class FakeTG:
 
 
 import directory
+# بيانات صفحات «المساحة السوريّة» المضمّنة بشكليها: الوسم الجديد (2026-12-27) والخاصّيّة القديمة
+_new = '<body><script data-page="app" type="application/json">{"props":{"initialData":[{"name":"\\u062d\\u0645\\u0627\\u0629 & <\\/b>"}]}}</script><div id="app">'
+_old = '<div id="app" data-page="{&quot;props&quot;:{&quot;initialData&quot;:[{&quot;name&quot;:&quot;حماة&quot;}]}}">'
+check('syrian.zone: script data-page', directory.parse_props(_new)['initialData'][0]['name'] == 'حماة & </b>')
+check('syrian.zone: attribute data-page', directory.parse_props(_old)['initialData'][0]['name'] == 'حماة')
 directory.build = lambda base: {'stub': 0}        # الأدلّة تُجلب من الشبكة؛ اختبارها في مكانٍ آخر
 RealTG, sb.Telegram = sb.Telegram, FakeTG
 os.environ['SYRIAWATCH_NOW'] = '2026-12-01T10:00:00+03:00'

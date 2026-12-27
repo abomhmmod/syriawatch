@@ -24,11 +24,21 @@ def fetch(url, timeout=60):
         return r.read().decode('utf-8', 'replace')
 
 
-def sz_props(path):
-    m = re.search(r'data-page="([^"]+)"', fetch(SZ + path))
-    if not m:
+def parse_props(page, path=''):
+    """بيانات الصفحة المضمّنة، بشكليها: <script data-page="app" type="application/json">{…}</script> (منذ 2026-12-27)،
+    وقبله الخاصّيّة data-page="{&quot;…}"."""
+    m = re.search(r'<script\b[^>]*\bdata-page=[^>]*>(.*?)</script>', page, re.S)
+    raw = m.group(1) if m else None
+    if raw is None:
+        m = re.search(r'data-page="(\{[^"]+)"', page)
+        raw = html.unescape(m.group(1)) if m else None
+    if raw is None:
         raise RuntimeError(f'syrian.zone{path}: لا بيانات مضمّنة في الصفحة')
-    return json.loads(html.unescape(m.group(1)))['props']
+    return json.loads(raw)['props']
+
+
+def sz_props(path):
+    return parse_props(fetch(SZ + path), path)
 
 
 def clean(s):
