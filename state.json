@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 107.0,
      "24K": 119.5
     },
-    "usdt_usd": 0.99918433
+    "usdt_usd": 0.99913444
    }
   },
   "sptoday": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "date": "2026-12-23",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-27T02:36:36+00:00"
+    "generated_at": "2026-12-27T03:36:36+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "date": "2026-12-27",
     "method": "جدول وزارة الأوقاف",
@@ -359,16 +359,16 @@
    }
   },
   "weather": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
-    "now": 5.6,
+    "now": 5.1,
     "days": [
      {
       "date": "2026-12-27",
       "max": 14.7,
       "min": 4.5,
       "rain": 0.0,
-      "prob": 3,
+      "prob": 0,
       "code": 45
      },
      {
@@ -376,14 +376,14 @@
       "max": 14.0,
       "min": 5.3,
       "rain": 0.2,
-      "prob": 38,
+      "prob": 53,
       "code": 45
      }
     ]
    }
   },
   "pma": {
-   "at": "2026-12-27T05:38+03:00",
+   "at": "2026-12-27T06:39+03:00",
    "data": {
     "at": "2026-12-26 07:14:26",
     "g24": {
@@ -1387,7 +1387,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-27T05:38:05+03:00",
+ "last_run": "2026-12-27T06:39:01+03:00",
  "news": {
   "tg": {
    "bunatmoad": 597,
@@ -1498,8 +1498,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2672712",
-    "https://sana.sy/?p=2672707",
     "https://sana.sy/?p=2672703",
     "https://sana.sy/?p=2672698",
     "https://sana.sy/?p=2672684",
@@ -2097,7 +2095,9 @@
     "https://sana.sy/?p=2675922",
     "https://sana.sy/?p=2675979",
     "https://sana.sy/?p=2675985",
-    "https://sana.sy/?p=2675982"
+    "https://sana.sy/?p=2675982",
+    "https://sana.sy/?p=2675991",
+    "https://sana.sy/?p=2675988"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -4299,117 +4299,9 @@
    "url": "https://fedaa.alwehda.gov.sy/?p=133320"
   }
  },
- "directory_day": "2026-12-26",
+ "directory_day": "2026-12-27",
  "radar": {
   "pending": {
-   "9": {
-    "key": "site:pdftolink.app",
-    "kind": "site",
-    "value": "pdftolink.app",
-    "name": "PDF to Link Converter - مشاركة ملفات PDF مجاناً عبر الإنترنت",
-    "field": "أخرى",
-    "link": "https://pdftolink.app/ar",
-    "via": "ذكره خبرٌ من غرفة صناعة حماة",
-    "via_url": "https://t.me/HamaChamberOfIndustry/2150",
-    "desc": "",
-    "shown": 3
-   },
-   "10": {
-    "key": "site:rawdaeye.pythonanywhere.com",
-    "kind": "site",
-    "value": "rawdaeye.pythonanywhere.com",
-    "name": "مركز الروضه لطب العيون",
-    "field": "صحّة",
-    "link": "https://rawdaeye.pythonanywhere.com/",
-    "via": "ذكره خبرٌ من سانا",
-    "via_url": "https://sana.sy/health/2656459/",
-    "desc": "",
-    "shown": 3
-   },
-   "11": {
-    "key": "site:national-day.momc.sy",
-    "kind": "site",
-    "value": "national-day.momc.sy",
-    "name": "لوحة التحكم — منصة الاستمارات",
-    "field": "أخرى",
-    "link": "https://national-day.momc.sy/admin",
-    "via": "ذكره خبرٌ من وزارة الإعلام",
-    "via_url": "https://t.me/symoigov/71148",
-    "desc": "",
-    "shown": 3
-   },
-   "13": {
-    "key": "tg:almftshea",
-    "kind": "tg",
-    "value": "almftshea",
-    "name": "المديرية العامة للتفتيش العسكري",
-    "field": "ثقافة وإعلام وسياحة",
-    "link": "https://t.me/almftshea",
-    "via": "وجدها البحث الشهريّ في تيليغرام وتصف نفسها بالرسميّة",
-    "via_url": "https://t.me/almftshea",
-    "desc": "المنصة الإعلامية الرسمية للمديرية العامة للتفتيش العسكري - هيئة الحشد الشعبي قناة تعنى بتوثيق ونشر أخبار ونشاطات المديرية.",
-    "shown": 3
-   },
-   "15": {
-    "key": "site:projects.worldbank.org",
-    "kind": "site",
-    "value": "projects.worldbank.org",
-    "name": "Projects & Operations | The World Bank",
-    "field": "اقتصاد ومال",
-    "link": "https://projects.worldbank.org/en/projects-operations/projects-home",
-    "via": "ذكره خبرٌ من الإخبارية السورية",
-    "via_url": "https://t.me/alekhbariahsy/245226",
-    "desc": "",
-    "shown": 2
-   },
-   "16": {
-    "key": "tg:sweidash1",
-    "kind": "tg",
-    "value": "sweidash1",
-    "name": "منطقة شهبا",
-    "field": "أخرى",
-    "link": "https://t.me/sweidash1",
-    "via": "ذكرته محافظة السويداء",
-    "via_url": "https://t.me/sweidagov1/13135",
-    "desc": "",
-    "shown": 2
-   },
-   "17": {
-    "key": "tg:mnjneq_alaqleat1",
-    "kind": "tg",
-    "value": "mnjneq_alaqleat1",
-    "name": "منجنيق أقليات الأساسية",
-    "field": "أخرى",
-    "link": "https://t.me/mnjneq_alaqleat1",
-    "via": "ذكرته محافظة درعا",
-    "via_url": "https://t.me/free_daraa_city/349",
-    "desc": "@MANJNIIQ11",
-    "shown": 2
-   },
-   "18": {
-    "key": "tg:mnjneq_aqleat3",
-    "kind": "tg",
-    "value": "mnjneq_aqleat3",
-    "name": "منجنيق أقليات احتياط",
-    "field": "أخرى",
-    "link": "https://t.me/mnjneq_aqleat3",
-    "via": "ذكرته محافظة درعا",
-    "via_url": "https://t.me/free_daraa_city/349",
-    "desc": "",
-    "shown": 2
-   },
-   "19": {
-    "key": "tg:rujzug2cfx1kytg0",
-    "kind": "tg",
-    "value": "rujzug2cfx1kytg0",
-    "name": "جلاد المفسدين",
-    "field": "أخرى",
-    "link": "https://t.me/rujzug2cfx1kytg0",
-    "via": "ذكرته محافظة درعا",
-    "via_url": "https://t.me/free_daraa_city/349",
-    "desc": "",
-    "shown": 2
-   },
    "20": {
     "key": "site:lirtek.sy",
     "kind": "site",
@@ -4448,12 +4340,18 @@
    }
   },
   "later": {
-   "tahadi.leo2b.com": "2026-12-13",
    "neuanfang-syrien.de": "2026-12-21",
    "athar.gov.sy‏": "2026-12-26"
   },
-  "bodies": [],
-  "news_ts": 1798257194,
+  "bodies": [
+   {
+    "name": "الشركة السورية القابضة ‏للزراعة والأمن الغذائي",
+    "url": "https://sana.sy/economy/syrian-economy/2675717/",
+    "src": "سانا",
+    "day": "2026-12-27"
+   }
+  ],
+  "news_ts": 1798341975,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4616,6 +4514,7 @@
    "entity:ayman-shammo",
    "entity:bab-al-hawa-border-crossing",
    "entity:baker-shakaki",
+   "entity:barq-app",
    "entity:basel-abdul-hanan",
    "entity:basel-al-suweydan",
    "entity:basel-asaad",
@@ -4646,7 +4545,10 @@
    "entity:consulate-general-of-syria-in-bonn",
    "entity:consulate-general-of-syria-in-dubai",
    "entity:consulate-general-of-syria-in-gaziantep",
+   "entity:consulate-general-of-syria-in-geneva",
    "entity:consulate-general-of-syria-in-istanbul",
+   "entity:consulate-general-of-syria-in-jeddah",
+   "entity:consulate-general-of-syria-in-sao-paulo",
    "entity:cordoba-private-university",
    "entity:cotton-office",
    "entity:council-of-state",
@@ -4964,6 +4866,7 @@
    "entity:latakia-port-company",
    "entity:latakia-university",
    "entity:lawyers-syndicate",
+   "entity:lirtek-app",
    "entity:local-production-exports-support-authority",
    "entity:louay-al-hamwi",
    "entity:louay-al-hamwiya",
@@ -5045,6 +4948,7 @@
    "entity:mohammad-baraa-shukri",
    "entity:mohammad-dabbas-al-humaid",
    "entity:mohammad-haidar",
+   "entity:mohammad-hassan-marwan-idlibi",
    "entity:mohammad-hossam-ramez-al-sheikh-fattouh",
    "entity:mohammad-ibrahim-al-daghim",
    "entity:mohammad-kamal-al-fahl",
@@ -5095,6 +4999,7 @@
    "entity:munir-al-aroud",
    "entity:munir-al-habib-al-ared",
    "entity:murhaf-abu-qasra",
+   "entity:musa-mahmoud-albakr",
    "entity:musaab-ahmad-badawi",
    "entity:musaab-al-aswad",
    "entity:musaab-nazzal-al-ali",
@@ -5224,6 +5129,7 @@
    "entity:sufyan-suleiman-al-qudah",
    "entity:suleiman-mousalli",
    "entity:supreme-constitutional-court",
+   "entity:supreme-health-council",
    "entity:sust",
    "entity:swo",
    "entity:syrfund",
@@ -5305,6 +5211,7 @@
    "entity:youssef-sattouf-anan",
    "entity:zafer-mohammad-al-omar",
    "entity:zahra-najeeb-al-barazi",
+   "entity:zain-syria",
    "entity:zakaria-lababidi",
    "entity:zaytouna-international-university",
    "entity:zeina-shahla",
@@ -5718,6 +5625,7 @@
    "ana.hsoub.com",
    "analysense.net",
    "anjez.gov.sy",
+   "anjez.gov.sy،",
    "antoniotahhan.com",
    "app.alamanaa.biz",
    "arabay.online",
@@ -5746,6 +5654,7 @@
    "bs-uni.com",
    "bsu.edu.sy",
    "bud.edu.sy",
+   "bunat.moad.gov.sy،",
    "cash.mtnsyr.com",
    "casi.gov.sy",
    "catalysttechs.com",
@@ -5800,6 +5709,7 @@
    "devigncreatives.com",
    "dgam.gov.sy",
    "digitalsyria.sy",
+   "dimashq.gov.sy",
    "diwan.net",
    "docstream.co",
    "doctorbook.ai",
@@ -5877,6 +5787,7 @@
    "hcd.sy",
    "hcepa.gov.sy",
    "headteacherapp.education-syria.com",
+   "health.moh.gov.sy،",
    "hep.edu.sy",
    "hiast-cie.sy",
    "hiast.edu.sy",
@@ -5917,6 +5828,7 @@
    "iusr.university",
    "iust.edu.sy",
    "jard.chat",
+   "jihat.org",
    "joory.chat",
    "jude.edu.sy",
    "kemlu.go.id",
@@ -6004,6 +5916,7 @@
    "mow.gov.sy",
    "msaaq.com",
    "mtn.com.sy",
+   "mtnsyr.com",
    "muhammadhijazi.com",
    "muhsenalmustafa.com",
    "mukhtar.edu.sy",
@@ -6026,6 +5939,7 @@
    "ndu.edu.sy",
    "nerc.gov.sy",
    "netherlandsandyou.nl",
+   "netherlandsworldwide.nl",
    "news.dcc.sy",
    "nextgensy.org",
    "ngo.gov.sy",
@@ -6102,6 +6016,7 @@
    "seb.gov.sy",
    "seb.gov.sy،",
    "seb.gov.sy؛",
+   "seg.moenergy.gov.sy،",
    "seife.gov.sy",
    "sem.edu.sy",
    "sep.com.sy",
@@ -6124,6 +6039,7 @@
    "skills.gov.sy",
    "skratsh.com",
    "slp.gov.sy",
+   "slp.gov.sy،",
    "smartware.me",
    "smeda.gov.sy",
    "smedc.gov.sy",
@@ -6280,6 +6196,7 @@
    "alsuwria_lilhubub_hama",
    "altarbia_hama",
    "altejara_aldakhilia_hama",
+   "alziraa5401",
    "barid_hama",
    "bunatmoad",
    "civilaffairssy",
@@ -6395,7 +6312,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "week": "2026-W52",
   "monthly_last": "2026-12-10",
   "inbox_done": [
@@ -6410,7 +6327,8 @@
     1
    ]
   },
-  "crt_ok": "2026-12-26"
+  "crt_ok": "2026-12-27",
+  "urgent": []
  },
  "bulletin_nums": {
   "day": "2026-12-26",
@@ -6424,5 +6342,13 @@
   "diesel_heating": 115.0,
   "gas_home": 1600.0,
   "bread": 40.0
+ },
+ "dir_fail": {
+  "phone": "2026-12-27",
+  "app": "2026-12-27",
+  "account": "2026-12-27",
+  "cv": "2026-12-27",
+  "site": "2026-12-27",
+  "promise": "2026-12-27"
  }
 }
