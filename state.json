@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "market": {
      "AED": {
@@ -154,17 +154,17 @@
      "USD": 138.0
     },
     "gold_usd": {
-     "14K": 68.0,
+     "14K": 67.0,
      "18K": 89.0,
      "21K": 104.0,
      "22K": 106.0,
      "24K": 119.5
     },
-    "usdt_usd": 0.99922445
+    "usdt_usd": 0.99910208
    }
   },
   "sptoday": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "date": "2026-12-27",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-28T02:48:04+00:00"
+    "generated_at": "2026-12-28T03:49:23+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "date": "2026-12-28",
     "method": "جدول وزارة الأوقاف",
@@ -359,16 +359,16 @@
    }
   },
   "weather": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
-    "now": 5.1,
+    "now": 5.0,
     "days": [
      {
       "date": "2026-12-28",
       "max": 14.4,
       "min": 4.8,
       "rain": 0.6,
-      "prob": 58,
+      "prob": 55,
       "code": 61
      },
      {
@@ -376,14 +376,14 @@
       "max": 14.9,
       "min": 10.6,
       "rain": 0.6,
-      "prob": 55,
+      "prob": 75,
       "code": 61
      }
     ]
    }
   },
   "pma": {
-   "at": "2026-12-28T05:48+03:00",
+   "at": "2026-12-28T06:49+03:00",
    "data": {
     "at": "2026-12-27 08:13:05",
     "g24": {
@@ -456,7 +456,7 @@
       "sell_old": 44.0
      }
     },
-    "ounce": 3608.439941
+    "ounce": 3592.800049
    }
   }
  },
@@ -1399,7 +1399,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-28T05:47:59+03:00",
+ "last_run": "2026-12-28T06:49:16+03:00",
  "news": {
   "tg": {
    "bunatmoad": 598,
@@ -1511,8 +1511,6 @@
   },
   "rss": {
    "sana": [
-    "https://sana.sy/?p=2673621",
-    "https://sana.sy/?p=2673609",
     "https://sana.sy/?p=2673613",
     "https://sana.sy/?p=2673720",
     "https://sana.sy/?p=2673718",
@@ -2110,7 +2108,9 @@
     "https://sana.sy/?p=2676878",
     "https://sana.sy/?p=2676589",
     "https://sana.sy/?p=2676872",
-    "https://sana.sy/?p=2676832"
+    "https://sana.sy/?p=2676832",
+    "https://sana.sy/?p=2676903",
+    "https://sana.sy/?p=2676900"
    ],
    "fedaa": [
     "https://fedaa.alwehda.gov.sy/?p=132104",
@@ -4304,7 +4304,7 @@
   "silver_buy": 205.0,
   "platinum_sell": 6700.0,
   "platinum_buy": 6200.0,
-  "ounce_usd": 3608.439941
+  "ounce_usd": 3592.800049
  },
  "extract": {
   "queue": [],
@@ -4357,7 +4357,7 @@
    "url": "https://fedaa.alwehda.gov.sy/?p=133320"
   }
  },
- "directory_day": "2026-12-27",
+ "directory_day": "2026-12-28",
  "radar": {
   "pending": {
    "20": {
@@ -4409,7 +4409,7 @@
     "day": "2026-12-27"
    }
   ],
-  "news_ts": 1798341975,
+  "news_ts": 1798429093,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -5281,6 +5281,7 @@
    "site:aabdallh-zaaytr-3743105f",
    "site:aabdalmhymn-alagha-ea5c81e1",
    "site:aabdalrhmn-alshaaar-ce6a66d9",
+   "site:aakary-7506e84a",
    "site:aamar-alaakad-388a17a8",
    "site:aamr-yhy-25dc4361",
    "site:aamran-lldrasat-e2dea425",
@@ -5686,6 +5687,7 @@
    "anjez.gov.sy،",
    "antoniotahhan.com",
    "app.alamanaa.biz",
+   "aqary.store",
    "arabay.online",
    "arageek.com",
    "aramlab.info",
@@ -6370,7 +6372,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-27",
+  "day": "2026-12-28",
   "week": "2026-W52",
   "monthly_last": "2026-12-10",
   "inbox_done": [
@@ -6385,7 +6387,8 @@
     1
    ]
   },
-  "crt_ok": "2026-12-27"
+  "crt_ok": "2026-12-28",
+  "urgent": []
  },
  "bulletin_nums": {
   "day": "2026-12-27",
@@ -6400,12 +6403,5 @@
   "gas_home": 1600.0,
   "bread": 40.0
  },
- "dir_fail": {
-  "phone": "2026-12-27",
-  "app": "2026-12-27",
-  "account": "2026-12-27",
-  "cv": "2026-12-27",
-  "site": "2026-12-27",
-  "promise": "2026-12-27"
- }
+ "dir_fail": {}
 }
