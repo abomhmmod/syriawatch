@@ -1,7 +1,7 @@
 {
  "cache": {
   "lirascope": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "market": {
      "AED": {
@@ -160,11 +160,11 @@
      "22K": 106.0,
      "24K": 118.5
     },
-    "usdt_usd": 0.99887632
+    "usdt_usd": 0.99884759
    }
   },
   "sptoday": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "market": {
      "USD": {
@@ -197,7 +197,7 @@
    }
   },
   "cbs": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "date": "2026-12-28",
     "rates": {
@@ -213,7 +213,7 @@
    }
   },
   "sytra": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "unit": "الليرة السورية الجديدة",
     "fuel": {
@@ -334,11 +334,11 @@
      },
      "page": "https://jihat.org/exchange"
     },
-    "generated_at": "2026-12-29T01:56:37+00:00"
+    "generated_at": "2026-12-29T02:56:37+00:00"
    }
   },
   "prayer": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "date": "2026-12-29",
     "method": "جدول وزارة الأوقاف",
@@ -359,7 +359,7 @@
    }
   },
   "weather": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "now": 11.9,
     "days": [
@@ -383,7 +383,7 @@
    }
   },
   "pma": {
-   "at": "2026-12-29T05:00+03:00",
+   "at": "2026-12-29T06:01+03:00",
    "data": {
     "at": "2026-12-28 07:43:45",
     "g24": {
@@ -456,7 +456,7 @@
       "sell_old": 44.0
      }
     },
-    "ounce": 3612.580078
+    "ounce": 3604.340088
    }
   }
  },
@@ -1411,7 +1411,7 @@
   }
  },
  "started": true,
- "last_run": "2026-12-29T04:59:59+03:00",
+ "last_run": "2026-12-29T06:01:05+03:00",
  "news": {
   "tg": {
    "bunatmoad": 599,
@@ -1466,7 +1466,7 @@
    "syrmofj": 4124,
    "syrmoff": 10487,
    "syrsmot": 12052,
-   "alekhbariahsy": 247846,
+   "alekhbariahsy": 247847,
    "sana_gov": 197302,
    "alsouriyatv": 14888,
    "sypresidency": 3042,
@@ -4358,7 +4358,7 @@
   "silver_buy": 200.0,
   "platinum_sell": 6700.0,
   "platinum_buy": 6200.0,
-  "ounce_usd": 3612.580078
+  "ounce_usd": 3604.340088
  },
  "extract": {
   "queue": [],
@@ -4411,7 +4411,7 @@
    "url": "https://fedaa.alwehda.gov.sy/?p=133320"
   }
  },
- "directory_day": "2026-12-28",
+ "directory_day": "2026-12-29",
  "radar": {
   "pending": {
    "20": {
@@ -4461,9 +4461,27 @@
     "url": "https://sana.sy/economy/syrian-economy/2675717/",
     "src": "سانا",
     "day": "2026-12-27"
+   },
+   {
+    "name": "الشركة السورية القابضة للزراعة والأمن الغذائي وتحويل عدد من المؤسسات والمنشآ",
+    "url": "https://t.me/alekhbariahsy/247680",
+    "src": "الإخبارية السورية",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "الشركة السورية القابضة للزراعة والأمن الغذائي",
+    "url": "https://t.me/syrmofa/6791",
+    "src": "وزارة الزراعة",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "الهيئة العامة للمنافذ والجمارك",
+    "url": "https://sana.sy/economy/syrian-economy/2677103/",
+    "src": "سانا",
+    "day": "2026-12-29"
    }
   ],
-  "news_ts": 1798429093,
+  "news_ts": 1798510737,
   "dir_ids": [
    "app:agents",
    "app:anjez",
@@ -4560,14 +4578,17 @@
    "entity:al-andalus-medical-university",
    "entity:al-arida-border-crossing",
    "entity:al-atarib-district-administration",
+   "entity:al-baraka-syria",
    "entity:al-bukamal-border-crossing",
    "entity:al-dabousieh-border-crossing",
+   "entity:al-fouad-exchange",
    "entity:al-furat-university",
    "entity:al-hurriya-newspaper",
    "entity:al-jamahir-newspaper",
    "entity:al-jazeera-private-university",
    "entity:al-maali-private-university",
    "entity:al-mawkif-al-riyadi-newspaper",
+   "entity:al-nidal-exchange",
    "entity:al-ouruba-newspaper",
    "entity:al-rai-border-crossing",
    "entity:al-rowwad-university",
@@ -4594,6 +4615,7 @@
    "entity:ali-qiqouni",
    "entity:alikhbariah-syria",
    "entity:alsouriya-tv",
+   "entity:alwataniya-microfinance",
    "entity:amanus-private-university",
    "entity:amer-names-al-ali",
    "entity:amer-qassoum",
@@ -4614,18 +4636,24 @@
    "entity:antonio-gonz-lez-zavala-pe-a",
    "entity:anwar-akkad",
    "entity:apostolic-nunciature-in-damascus",
+   "entity:arab-bank-syria",
    "entity:arab-encyclopedia-authority",
    "entity:arab-international-university",
    "entity:aram-university",
    "entity:aref-ahmad-al-shaal",
+   "entity:arnous-exchange-office",
    "entity:asaad-al-shaibani",
    "entity:ashraf-yusuf-suliman",
+   "entity:atp-bank",
    "entity:aust-hama",
    "entity:aws-al-dbaish",
    "entity:ayman-mutlak",
    "entity:ayman-shammo",
    "entity:bab-al-hawa-border-crossing",
    "entity:baker-shakaki",
+   "entity:bank-al-sharq",
+   "entity:bank-of-jordan-syria",
+   "entity:bank-of-syria-and-overseas",
    "entity:barq-app",
    "entity:basel-abdul-hanan",
    "entity:basel-al-suweydan",
@@ -4637,15 +4665,19 @@
    "entity:bassam-alkhatib",
    "entity:bassam-darwish",
    "entity:bayan-ai-app",
+   "entity:bemo-bank",
+   "entity:bemo-microfinance",
    "entity:bilad-al-sham-university",
    "entity:bilal-abedin",
    "entity:bilal-bakour",
    "entity:bilal-turkiya",
+   "entity:blink-exchange",
    "entity:borders-customs-authority",
    "entity:british-university-in-damascus",
    "entity:bunat-volunteering-app",
    "entity:cbs-mobile-app",
    "entity:central-bank-of-syria",
+   "entity:cham-bank",
    "entity:chavdar-mitev",
    "entity:christoph-weidinger",
    "entity:citizen-service",
@@ -4665,6 +4697,7 @@
    "entity:cotton-office",
    "entity:council-of-state",
    "entity:court-of-cassation",
+   "entity:dahab-exchange",
    "entity:damascus-airport",
    "entity:damascus-chamber-of-commerce",
    "entity:damascus-chamber-of-industry",
@@ -4682,10 +4715,13 @@
    "entity:diab-sirriya",
    "entity:digital-health-gate-app",
    "entity:diwan-syrian-poets",
+   "entity:diyar-exchange",
    "entity:dmitry-nikolayevich-dogadkin",
    "entity:doctors-syndicate",
+   "entity:dou-exchange",
    "entity:drama",
    "entity:ebla-private",
+   "entity:ecash-payment-syria",
    "entity:eclean",
    "entity:ecsc-expat-portal",
    "entity:edpa",
@@ -4818,7 +4854,10 @@
    "entity:ferdinand-p-flores",
    "entity:firas-al-azm",
    "entity:firas-al-masri",
+   "entity:first-exchange-syria",
    "entity:fly-cham",
+   "entity:fmfb-syria",
+   "entity:fransabank-syria",
    "entity:frey-jackson",
    "entity:gaca",
    "entity:gasp",
@@ -4908,6 +4947,7 @@
    "entity:higher-institute-of-theatre",
    "entity:higher-judicial-institute",
    "entity:hijaz-railway-institution",
+   "entity:hijazi-samman-baroudi-exchange-office",
    "entity:hind-kabawat",
    "entity:homs-culture-directorate",
    "entity:homs-university",
@@ -4919,11 +4959,13 @@
    "entity:hussein-al-salama",
    "entity:hussein-sabbagh",
    "entity:hussein-shihab",
+   "entity:ibdaa-bank-syria",
    "entity:ibn-rushd-psychiatric-hospital",
    "entity:ibrahim-abdul-malek-olabi",
    "entity:ibrahim-al-yamani",
    "entity:ibrahim-khalil-al-hassoun",
    "entity:ibrahim-sukariya",
+   "entity:ibtf",
    "entity:idlib-university",
    "entity:iftaa",
    "entity:igcc",
@@ -4978,6 +5020,7 @@
    "entity:latakia-port-company",
    "entity:latakia-university",
    "entity:lawyers-syndicate",
+   "entity:light-exchange",
    "entity:lirtek-app",
    "entity:local-production-exports-support-authority",
    "entity:louay-al-hamwi",
@@ -5131,6 +5174,7 @@
    "entity:nasser-al-abdullah",
    "entity:nassib-border-crossing",
    "entity:national-center-meteorology-climate",
+   "entity:national-islamic-bank",
    "entity:national-library-of-syria",
    "entity:national-private",
    "entity:national-quality",
@@ -5167,6 +5211,7 @@
    "entity:precious-metals-authority",
    "entity:presidency-of-syria",
    "entity:qasyoun-private-university",
+   "entity:qnb-syria",
    "entity:qusai-thabet-mustafa",
    "entity:qutaiba-abdul-hamid-naji",
    "entity:qutaiba-ahmad-badawi",
@@ -5195,6 +5240,7 @@
    "entity:rpc",
    "entity:saad-baroud",
    "entity:saad-naasan",
+   "entity:sadadi-payment-syria",
    "entity:saeed-hijazi",
    "entity:safwat-raslan",
    "entity:sahafa-archive",
@@ -5203,6 +5249,7 @@
    "entity:salem-al-bakhit",
    "entity:salloum-al-moussa",
    "entity:sally-shoubat",
+   "entity:sama-payment-syria",
    "entity:sameh-orabi",
    "entity:samer-al-ali",
    "entity:samer-al-mohammad",
@@ -5223,13 +5270,17 @@
    "entity:sebastian-zavala",
    "entity:semalka-border-crossing",
    "entity:sgc",
+   "entity:shahba-bank",
    "entity:shahla-sayed-issa",
+   "entity:shakhashero-exchange",
    "entity:sham",
    "entity:sham-cash-app",
+   "entity:sham-exchange",
    "entity:shehadeh-al-ibrahim",
    "entity:shi-hongwei",
    "entity:shipping-agencies-company",
    "entity:shuntaro-netsu",
+   "entity:siib",
    "entity:siraj-al-hariri",
    "entity:slp",
    "entity:smeda",
@@ -5247,6 +5298,7 @@
    "entity:syrfund",
    "entity:syria-border-crossings-guide",
    "entity:syria-evisa-guide",
+   "entity:syria-gulf-bank",
    "entity:syrian-airlines",
    "entity:syrian-airlines-app",
    "entity:syrian-arab-army",
@@ -5325,11 +5377,13 @@
    "entity:zahra-najeeb-al-barazi",
    "entity:zain-syria",
    "entity:zakaria-lababidi",
+   "entity:zamzam-exchange",
    "entity:zaytouna-international-university",
    "entity:zeina-shahla",
    "entity:zerocamps",
    "entity:ziad-al-mahamid",
    "entity:ziad-hassan-abboud",
+   "entity:ziyad-hussein-exchange-office",
    "site:aabdallh-almos-957ea816",
    "site:aabdallh-markytngh-8b2e7f32",
    "site:aabdallh-zaaytr-3743105f",
@@ -5711,6 +5765,8 @@
    "ahmedtate.org",
    "aiu.edu.sy",
    "al-shamal.edu.sy",
+   "albarakasyria.com",
+   "albarakasyria.com،",
    "albukhari.com",
    "aleppo.gov.sy",
    "aleppowater.gov.sy",
@@ -5730,6 +5786,8 @@
    "alsouriya.tv",
    "altaalouf.org",
    "alwatan.sy",
+   "alwataniya.sy",
+   "alwataniya.sy،",
    "alwehda.gov.sy",
    "alzahraauniversity.edu.sy",
    "ambassadesyrie.fr",
@@ -5743,6 +5801,8 @@
    "app.alamanaa.biz",
    "aqary.store",
    "arabay.online",
+   "arabbank.com.sy",
+   "arabbank.com.sy،",
    "arageek.com",
    "aramlab.info",
    "askme-wp.com",
@@ -5755,17 +5815,23 @@
    "aust.edu.sy",
    "awqaf-damas.com",
    "baaeed.com",
+   "bankalsharq.com",
+   "bankalsharq.com،",
    "basmeh-zeitooneh.org",
    "bayan.syriatel.sy",
+   "bbsfbank.com",
    "be-elem.com",
    "beyazeller.org",
    "bit-coding.com",
+   "blink-transfer.com",
    "blog.moneeraldakkak.com",
    "blog.tareef.sy",
    "borders.gov.sy",
    "britishnutriclinics.co.uk",
    "bru.coffee",
    "bs-uni.com",
+   "bso.com.sy",
+   "bso.com.sy،",
    "bsu.edu.sy",
    "bud.edu.sy",
    "bunat.moad.gov.sy،",
@@ -5778,6 +5844,9 @@
    "cbs-cards.com",
    "ccdcp.net",
    "cfssyria.sy",
+   "chambank.com",
+   "chambank.com،",
+   "chamexchange.com",
    "children-hospital.edu.sy",
    "chile.gob.cl",
    "civilaffair-moi.gov.sy",
@@ -5793,6 +5862,7 @@
    "cyberx-1.github.io",
    "d9qoqw1mzl.ufs.sh",
    "dabbas.co.uk",
+   "dahabex.com",
    "dahliz.nasij.org",
    "dalelo.com",
    "daliluk-sy.com",
@@ -5835,6 +5905,7 @@
    "easir.cancilleria.gob.ar",
    "ebd3.net",
    "ebla.edu.sy",
+   "ecash-pay.com",
    "ecsc-expat.sy",
    "ecsc.gov.sy",
    "ed-eureka.com",
@@ -5862,7 +5933,10 @@
    "feeqdesign.com",
    "flycham.com",
    "fm.gov.om",
+   "fmfb.sy",
    "fosspost.org",
+   "fransabank.sy",
+   "fransabank.sy،",
    "fscc-liberation-day.vercel.app",
    "gabc.gov.sy",
    "gaca.gov.sy",
@@ -5919,6 +5993,7 @@
    "hpu.edu.sy",
    "hurriya.net",
    "hussamaldery.github.io",
+   "ibdaabanksyria.com.sy",
    "idlib.edu.sy",
    "idlib.gov.sy",
    "idlib.syriantec.com",
@@ -6057,6 +6132,8 @@
    "news.dcc.sy",
    "nextgensy.org",
    "ngo.gov.sy",
+   "nib.com.sy",
+   "nib.com.sy،",
    "nibras-center.org",
    "nibrasaboalzahab.com",
    "nigeriaembassydamascus.org",
@@ -6114,6 +6191,7 @@
    "sakat3sh.com",
    "salehram.com",
    "sam-be.mfa.gov.tr",
+   "samapay.sy",
    "sana.gov.sy",
    "sana.sy",
    "sarabperfumes.com",
@@ -6138,6 +6216,8 @@
    "sepel.edu.sy",
    "sewar-sy.org",
    "sfa.sy",
+   "sgbsy.com",
+   "sgbsy.com،",
    "sgc.gov.sy",
    "shaam.org",
    "shadialmilhem.com",
@@ -6146,6 +6226,8 @@
    "shoghli.sy",
    "sia.gov.sy",
    "sig-sy.com",
+   "siib.sy",
+   "siib.sy،",
    "sirajsy.net",
    "siranapp.com",
    "sisc.sy",
@@ -6426,7 +6508,7 @@
    "thaqafa_hama",
    "z_hama_z"
   ],
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "week": "2026-W52",
   "monthly_last": "2026-12-10",
   "inbox_done": [
@@ -6441,7 +6523,8 @@
     1
    ]
   },
-  "crt_ok": "2026-12-28"
+  "crt_ok": "2026-12-29",
+  "urgent": []
  },
  "bulletin_nums": {
   "day": "2026-12-28",
